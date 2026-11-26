@@ -37,7 +37,7 @@ if [ -z "$BUILD_VERBOSE" ]; then
     BUILD_VERBOSE=OFF
 fi
 
-source $(dirname $(safe_readlink ${BASH_SOURCE[0]}))/common.sh
+source "$(dirname "$(safe_readlink "${BASH_SOURCE[0]}")")/common.sh"
 
 usage_long() {
     echo "$0 [--install=<install directory>] [ [-h|--help] [-v|--verbose[=0|1]] --source=<source directory>] [--tools=<tools directory>] [--build=<build directory>]"
@@ -106,7 +106,7 @@ if command -V getopt >/dev/null; then
             shift
             break
             ;;
-        -h | -help)
+        -h | --help)
             usage_long
             shift
             ;;
@@ -181,13 +181,24 @@ fi
 
 echo_status "Download linuxdeploy ......"
 pushd "${TOOLS_DIR}"
-if [ ! -f linuxdeploy-`uname -m`.AppImage ]; then
-    wget https://github.com/linuxdeploy/linuxdeploy/releases/download/1-alpha-20251107-1/linuxdeploy-`uname -m`.AppImage
-    chmod u+x linuxdeploy-`uname -m`.AppImage
+case "$DISTRO" in
+    ubuntu|debian|linuxmint)
+        ARCH=`dpkg --print-architecture`
+        if [ "i386" != "$ARCH" ]; then
+            ARCH=`uname -m`
+        fi
+        ;;
+    *)
+        ARCH=`uname -m`
+        ;;
+esac
+if [ ! -f linuxdeploy-${ARCH}.AppImage ]; then
+    wget https://github.com/linuxdeploy/linuxdeploy/releases/download/1-alpha-20251107-1/linuxdeploy-${ARCH}.AppImage
+    chmod u+x linuxdeploy-${ARCH}.AppImage
 fi
-if [ ! -f linuxdeploy-plugin-qt-`uname -m`.AppImage ]; then
-    wget https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/1-alpha-20250213-1/linuxdeploy-plugin-qt-`uname -m`.AppImage
-    chmod u+x linuxdeploy-plugin-qt-`uname -m`.AppImage
+if [ ! -f linuxdeploy-plugin-qt-${ARCH}.AppImage ]; then
+    wget https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/1-alpha-20250213-1/linuxdeploy-plugin-qt-${ARCH}.AppImage
+    chmod u+x linuxdeploy-plugin-qt-${ARCH}.AppImage
 fi
 popd
 
@@ -235,7 +246,7 @@ echo_status "Build AppImage ......"
 # See: https://github.com/linuxdeploy/linuxdeploy-plugin-qt
 #export QMAKE=$QT_ROOT/bin/qmake6
 #export PATH=$QT_ROOT/libexec:$PATH
-export EXTRA_PLATFORM_PLUGINS="libqxcb.so;libqvnc.so;libqwayland.so"
+export EXTRA_PLATFORM_PLUGINS="libqxcb.so;libqvnc.so" #;libqwayland.so"
 #export DEPLOY_PLATFORM_THEMES=true
 # Icons from theme are not displayed in QtWidgets Application: https://github.com/linuxdeploy/linuxdeploy-plugin-qt/issues/17
 # qtmodules: https://doc.qt.io/archives/qt-6.7/qtmodules.html
@@ -277,15 +288,19 @@ esac
 make_apprun AppDir
 
 # [linuxdeploy user guide](https://docs.appimage.org/packaging-guide/from-source/linuxdeploy-user-guide.html)
-${TOOLS_DIR}/linuxdeploy-`uname -m`.AppImage --appdir=AppDir ${DEPLOY_PARA} \
+${TOOLS_DIR}/linuxdeploy-${ARCH}.AppImage --appdir=AppDir ${DEPLOY_PARA} \
     --plugin qt \
     --output appimage \
     --deploy-deps-only=${INSTALL_APP_DIR}/plugins
 
-chmod a+x Rabbit_Remote_Control-`uname -m`.AppImage
-
-cp Rabbit_Remote_Control-`uname -m`.AppImage $REPO_ROOT/RabbitRemoteControl_`uname -m`.AppImage
-echo_status "Generated AppImage: $REPO_ROOT/RabbitRemoteControl_`uname -m`.AppImage"
+for f in Rabbit_Remote_Control-*.AppImage; do
+    # 去掉前缀 "Rabbit_Remote_Control-"
+    new_file="RabbitRemoteControl_${f#Rabbit_Remote_Control-}"
+    mv "$f" "${new_file}"
+    chmod a+x "${new_file}"
+    cp "${new_file}" $REPO_ROOT/.
+    echo_status "Generated AppImage: $REPO_ROOT/${new_file}"
+done
 
 popd
 popd

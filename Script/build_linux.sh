@@ -6,7 +6,7 @@ set -e
 #set -x
 
 # 安全的 readlink 函数，兼容各种系统
-safe_readlink() {
+function safe_readlink() {
     local path="$1"
     if [ -L "$path" ]; then
         if command -v readlink >/dev/null 2>&1; then
@@ -29,31 +29,8 @@ safe_readlink() {
     fi
 }
 
-if [ -z "$BUILD_VERBOSE" ]; then
-    BUILD_VERBOSE=OFF
-fi
-
-source $(dirname $(safe_readlink ${BASH_SOURCE[0]}))/common.sh
-
-if [ "$OS" = "macOS" ]; then
-    MACOS=1
-else
-    MACOS=0
-fi
-
-DOCKER=0
-DEB=0
-RPM=0
-APPIMAGE=0
-LINT=0
-TERMUX=0
-
-if [ -z "$QT_VERSION" ]; then
-    QT_VERSION=6.10.3
-fi
-
 # Display detailed usage information
-usage_long() {
+function usage_long() {
     cat << EOF
 $(basename $0) - Build script
 
@@ -94,11 +71,11 @@ Environment variables:
   QT_VERSION        Set Qt version (default: $QT_VERSION)
 EOF
     echo ""
-    detect_os_info
+    show_os_info
     exit 0
 }
 
-parse_with_getopt() {
+function parse_with_getopt() {
     # [如何使用 getopt 和 getopts 命令解析命令行选项和参数](https://zhuanlan.zhihu.com/p/673908518)
     # [【Linux】Shell 命令 getopts/getopt 用法详解](https://blog.csdn.net/arpospf/article/details/103381621)
     if command -V getopt >/dev/null; then
@@ -161,6 +138,8 @@ parse_with_getopt() {
                 ;;
             --docker-image)
                 case $2 in
+                    "")
+                        ;;
                     *)
                         DOCKER_IMAGE=$2
                         DOCKER=1;;
@@ -233,6 +212,8 @@ parse_with_getopt() {
                 ;;
             --qt)
                 case $2 in
+                    "")
+                        ;;
                     *)
                         QT_VERSION=$2;;
                 esac
@@ -242,7 +223,7 @@ parse_with_getopt() {
                 shift
                 break
                 ;;
-            -h | -help)
+            -h | --help)
                 usage_long
                 shift
                 ;;
@@ -256,17 +237,18 @@ parse_with_getopt() {
 }
 
 # Parse command line arguments
-parse_command_line() {
+function parse_command_line() {
     # Use getopt if available, otherwise fall back to getopts
     if command -v getopt >/dev/null 2>&1; then
         parse_with_getopt "$@"
     else
         echo "Install GNU getopt"
+        exit 1
     fi
 }
 
 # Display current configuration
-show_configuration() {
+function show_configuration() {
     if [ "$BUILD_VERBOSE" = "ON" ]; then
         echo "=== Current Configuration ==="
         echo "Directory Configuration:"
@@ -292,6 +274,9 @@ show_configuration() {
         echo "  Verbose Mode: $BUILD_VERBOSE"
         echo "========================="
         echo ""
+
+        show_os_info
+
     fi
 
     echo "RabbitCommon_ROOT: $RabbitCommon_ROOT"
@@ -305,8 +290,7 @@ show_configuration() {
     echo "BUILD_LINUX_DIR: $BUILD_LINUX_DIR"
 }
 
-validate_parameters() {
-
+function validate_parameters() {
     # Validate boolean parameters
     for var in DEB RPM DOCKER APPIMAGE; do
         local value="${!var}"
@@ -320,7 +304,7 @@ validate_parameters() {
     case "$DOCKER_IMAGE" in
         "")
             ;;
-        ubuntu*|debian*|kali*|*kylin*|*deepin*|linuxmint*)
+        *ubuntu*|*debian*|kali*|*kylin*|*deepin*|linuxmint*)
             if [ $RPM -eq 1 ]; then
               echo_error "Error: Not recommended build rpm package in $DOCKER_IMAGE"
               exit 1
@@ -344,6 +328,444 @@ validate_parameters() {
         ;;
     esac
 }
+
+function build_docker() {
+    echo_status "Start docker ${DOCKER_IMAGE} $DOCKER_PLATFORM ......"
+    ARCH=`dpkg --print-architecture`
+    echo "The host arch: $ARCH"
+    if [ -z "$DOCKER_IMAGE" ]; then
+        echo_error "DOCKER_IMAGE is empty. please set --docker-image"
+        exit 1
+    fi
+    ## Copy the source code to build directory
+    pushd ${REPO_ROOT}
+    # Generated source archive
+    git archive --format=tar.gz -o RabbitRemoteControl.tar.gz --prefix RabbitRemoteControl/ HEAD
+    if [ -d ${BUILD_LINUX_DIR} ]; then
+        rm -fr ${BUILD_LINUX_DIR}
+    fi
+    mkdir -p ${BUILD_LINUX_DIR}
+    mv RabbitRemoteControl.tar.gz ${BUILD_LINUX_DIR}/
+    chmod a+rw ${BUILD_LINUX_DIR}/RabbitRemoteControl.tar.gz
+    popd
+
+    DOCKER_PARA="$DOCKER_PARA -e CI=${CI} -e BUILD_VERBOSE=${BUILD_VERBOSE}"
+    if [ -d "$RabbitCommon_ROOT" ]; then
+        DOCKER_PARA="$DOCKER_PARA --volume ${RabbitCommon_ROOT}:/home/RabbitCommon -e RabbitCommon_ROOT=/home/RabbitCommon"
+    fi
+    if [ $DEB -eq 1 ]; then
+        if [[ "$DOCKER_IMAGE" =~ (ubuntu|debian|linuxmint) ]]; then
+            DOCKER_PARA="$DOCKER_PARA -e DEBIAN_FRONTEND=noninteractive -e TZ=UTC"
+        fi
+        echo "DOCKER_PLATFORM: $DOCKER_PLATFORM"
+        if [ -n "$DOCKER_PLATFORM" ]; then
+            DOCKER_PARA="$DOCKER_PARA --platform $DOCKER_PLATFORM"
+        fi
+
+        docker run --privileged ${DOCKER_PARA} \
+            --volume ${REPO_ROOT}:/home/RabbitRemoteControl \
+            --volume ${BUILD_LINUX_DIR}:/home/build \
+            --volume ${INSTALL_DIR}:/home/install \
+            --volume ${TOOLS_DIR}:/home/tools \
+            --interactive --rm ${DOCKER_IMAGE} \
+            bash -e -x -c "
+            if [ ! \$CI ]; then
+                tar -C ~ -xf /home/build/RabbitRemoteControl.tar.gz
+                export SOURCE_CODE_DIR=~
+            else
+                export SOURCE_CODE_DIR=/home
+            fi
+            \${SOURCE_CODE_DIR}/RabbitRemoteControl/Script/build_linux.sh --deb --install=/home/install --tools=/home/tools --verbose=${BUILD_VERBOSE}
+            cp \${SOURCE_CODE_DIR}/rabbitremotecontrol*.deb /home/build/
+            "
+    fi
+
+    if [ $APPIMAGE -eq 1 ]; then
+        #if [[ "$DOCKER_IMAGE" =~ ^(ubuntu|debian|linuxmint) ]]; then
+        #    DOCKER_PARA="$DOCKER_PARA -e DEBIAN_FRONTEND=noninteractive -e TZ=UTC"
+        #fi
+        case "$DISTRO" in
+        ubuntu|debian|linuxmint)
+            DOCKER_PARA="$DOCKER_PARA -e DEBIAN_FRONTEND=noninteractive -e TZ=UTC"
+            ;;
+        fedora)
+            # Install getopt
+            dnf install -y util-linux
+            ;;
+        esac
+        docker run --privileged ${DOCKER_PARA} \
+            --volume ${REPO_ROOT}:/home/RabbitRemoteControl \
+            --volume ${BUILD_LINUX_DIR}:/home/build \
+            --volume ${INSTALL_DIR}:/home/install \
+            --volume ${TOOLS_DIR}:/home/tools \
+            --interactive --rm ${DOCKER_IMAGE} \
+            bash -e -x -c "
+            if [ ! \$CI ]; then
+                tar -C ~ -xf /home/build/RabbitRemoteControl.tar.gz
+                export SOURCE_CODE_DIR=~
+            else
+                export SOURCE_CODE_DIR=/home
+            fi
+            \${SOURCE_CODE_DIR}/RabbitRemoteControl/Script/build_linux.sh --appimage --install=/home/install --tools=/home/tools --verbose=${BUILD_VERBOSE}
+            # Create install script
+            echo \"== Create install script ......\"
+            mkdir -p /home/build/install
+            pushd /home/build/install
+            cp \${SOURCE_CODE_DIR}/RabbitRemoteControl/RabbitRemoteControl_*.AppImage .
+            chmod a+rx RabbitRemoteControl_*.AppImage
+            cp \${SOURCE_CODE_DIR}/RabbitRemoteControl/build_appimage/AppDir/usr/share/applications/io.github.KangLin.RabbitRemoteControl.desktop .
+            cp \${SOURCE_CODE_DIR}/RabbitRemoteControl/build_appimage/AppDir/usr/share/icons/hicolor/scalable/apps/io.github.KangLin.RabbitRemoteControl.svg .
+            cp \${RabbitCommon_ROOT}/Script/install_appimage.sh install.sh
+            chmod a+rx install.sh
+            mkdir -p mime/packages
+            pushd mime/packages
+            cp \${SOURCE_CODE_DIR}/RabbitRemoteControl/build_appimage/AppDir/usr/share/mime/packages/* .
+            popd
+            popd
+            "
+    fi
+
+    if [ $RPM -eq 1 ]; then
+        docker run ${DOCKER_PARA} --volume ${BUILD_LINUX_DIR}:/home/build \
+            --volume ${INSTALL_DIR}:/home/install \
+            --volume ${TOOLS_DIR}:/home/tools \
+            --privileged --interactive --rm ${DOCKER_IMAGE} \
+            bash -e -x -c "
+            mkdir -p ~/rpmbuild/SOURCES/
+            cp /home/build/RabbitRemoteControl.tar.gz ~/rpmbuild/SOURCES/
+            tar -C ~ -xf /home/build/RabbitRemoteControl.tar.gz
+            # Install getopt
+            dnf install -y util-linux
+            ~/RabbitRemoteControl/Script/build_linux.sh --rpm --install=/home/install --tools=/home/tools --verbose=${BUILD_VERBOSE}
+            cp ~/rpmbuild/RPMS/`uname -m`/rabbitremotecontrol*.rpm /home/build/
+            "
+    fi
+    exit 0
+}
+
+function build_deb() {
+    echo_status "build deb package ......"
+    pushd $REPO_ROOT/Script
+
+    ./build_depend.sh --system_update --base \
+        --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    install_debian_depend $REPO_ROOT
+
+    if [ "$DISTRO" = "deepin" ]; then
+        depend_para=--qtkeychain
+        export CMAKE_CONFIG_PARAS="$CMAKE_CONFIG_PARAS -DINSTALL_QTKEYCHAIN=ON"
+    fi
+
+    if [ -z "$RabbitCommon_ROOT" ] && [ -d "${SOURCE_DIR}/RabbitCommon" ]; then
+        export RabbitCommon_ROOT=${SOURCE_DIR}/RabbitCommon
+    fi
+    # Disable ci warn
+    if [ $CI ]; then
+        git config --global --add safe.directory $REPO_ROOT
+        git config --global --add safe.directory $RabbitCommon_ROOT
+    fi
+
+    ./build_depend.sh ${depend_para} \
+        --rabbitcommon --tigervnc --pcapplusplus --qtermwidget --qftpserver --libssh \
+        --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    export CMAKE_CONFIG_PARAS="$CMAKE_CONFIG_PARAS -DINSTALL_LIBSSH=ON -DRABBIT_ENABLE_INSTALL_TARGETS=ON -DINSTALL_QTERMWIDGET=ON -DINSTALL_QFtpServer=ON"
+    ./build_package_deb.sh --install=${INSTALL_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    popd
+}
+
+function build_appimage() {
+    echo_status "build AppImage ......"
+    local -a depend_args=()
+    pushd $REPO_ROOT/Script
+    case "$DISTRO" in
+    ubuntu|linuxmint)
+        # Base
+        depend_packages="cmake ninja-build libssl-dev libcrypt-dev libcmark-dev libpcap-dev libcurl4-openssl-dev"
+        case "$DISTRO_VERSION" in
+            "22.*")
+                # Qt6
+                depend_packages="$depend_packages qmake6 qt6-tools-dev qt6-tools-dev-tools qt6-base-dev qt6-base-dev-tools \
+                    qt6-qpa-plugins libqt6svg6-dev qt6-l10n-tools qt6-translations-l10n \
+                    libqt6sql6-mysql libqt6sql6-odbc libqt6sql6-sqlite libqt6sql6-psql \
+                    qt6-scxml-dev qt6-multimedia-dev libqt6serialport6-dev libqt6websockets6-dev \
+                    qt6-webengine-dev qt6-webengine-dev-tools qt6-webengine-private-dev \
+                    qt6-positioning-dev libqt6webchannel6-dev qt6-wayland-dev"
+                depend_packages="$depend_packages libmysqlclient-dev"
+                # X11
+                depend_packages="$depend_packages libxtst-dev libxcb1-dev libxcb-xtest0-dev libxcb-keysyms1-dev"
+                depend_packages="$depend_packages libvncserver-dev qtkeychain-qt6-dev"
+                depend_args+=(--package "$depend_packages" --freerdp)
+                ;;
+            *)
+                depend_args+=(--default)
+                ;;
+        esac
+        LIB_PATH="lib"
+        depend_args+=(--libssh --qtermwidget --qftpserver) #--freerdp --qtkeychain
+        ;;
+    debian)
+        case "$DISTRO_VERSION" in
+            "12")
+                depend_packages="cmake ninja-build \
+                    qmake6 qt6-tools-dev qt6-tools-dev-tools qt6-base-dev qt6-base-dev-tools \
+                    qt6-svg-dev qt6-qpa-plugins qt6-l10n-tools qt6-translations-l10n \
+                    libqt6sql6-mysql libqt6sql6-odbc libqt6sql6-sqlite libqt6sql6-psql \
+                    qt6-scxml-dev qt6-multimedia-dev qt6-serialport-dev qt6-websockets-dev \
+                    qt6-webengine-dev qt6-webengine-dev-tools qt6-webengine-private-dev \
+                    qml6-module-qtwebengine qml6-module-qtwebengine-controlsdelegates libqt6webenginequick6 \
+                    qt6-positioning-dev qt6-webchannel-dev qt6-speech-dev qt6-wayland-dev \
+                    libssl-dev libcrypt-dev libcmark-dev zlib1g-dev libpcap-dev libcurl4-openssl-dev \
+                    libxtst-dev libxcb1-dev libxcb-xtest0-dev libxcb-keysyms1-dev \
+                    libmariadb-dev libmariadb-dev-compat \
+                    libvncserver-dev qtkeychain-qt6-dev"
+                depend_args+=(--package "$depend_packages" --freerdp)
+                ;;
+            *)
+                depend_args+=(--default)
+                ;;
+        esac
+        LIB_PATH="lib"
+        depend_args+=(--libssh --qtermwidget --qftpserver) #--freerdp --qtkeychain
+        ;;
+    fedora)
+        LIB_PATH="lib64"
+        depend_args+=(--default --package-tool=dnf --qftpserver)
+        #dnf builddep -y ${REPO_ROOT}/Package/rpm/rabbitremotecontrol.spec
+        ;;
+    *)
+        echo_error "Don't build AppImage in $DISTRO"
+        depend_args+=(--default)
+        ;;
+    esac
+
+    ./build_depend.sh --system_update --base "${depend_args[@]}" \
+        --tigervnc --pcapplusplus \
+        --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    export BUILD_FREERDP=ON
+    export PKG_CONFIG_PATH=${INSTALL_DIR}/${LIB_PATH}/pkgconfig:$PKG_CONFIG_PATH
+    export LD_LIBRARY_PATH=${INSTALL_DIR}/${LIB_PATH}:$LD_LIBRARY_PATH
+    export CMAKE_PREFIX_PATH=${INSTALL_DIR}:${CMAKE_PREFIX_PATH}
+
+    if [ -z "$RabbitCommon_ROOT" ] && [ -d "${SOURCE_DIR}/RabbitCommon" ]; then
+        export RabbitCommon_ROOT=${SOURCE_DIR}/RabbitCommon
+    fi
+    # Disable ci warn
+    if [ $CI ]; then
+        git config --global --add safe.directory $REPO_ROOT
+        git config --global --add safe.directory $RabbitCommon_ROOT
+    fi
+
+    ./build_depend.sh \
+        --rabbitcommon \
+        --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    ./build_appimage.sh --install=${INSTALL_DIR} \
+        --tools=${TOOLS_DIR} \
+        --source=${SOURCE_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    popd
+}
+
+function build_rpm() {
+    echo_status "build rpm package ......"
+    pushd $REPO_ROOT/Script
+    #dnf builddep -y ${REPO_ROOT}/Package/rpm/rabbitremotecontrol.spec
+
+    ./build_depend.sh --system_update --base --default --package-tool=dnf \
+        --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    if [ -z "$RabbitCommon_ROOT" ] && [ -d "${SOURCE_DIR}/RabbitCommon" ]; then
+        export RabbitCommon_ROOT=${SOURCE_DIR}/RabbitCommon
+    fi
+
+    # Disable ci warn
+    if [ $CI ]; then
+        git config --global --add safe.directory $REPO_ROOT
+        git config --global --add safe.directory $RabbitCommon_ROOT
+    fi
+
+    ./build_depend.sh --package-tool=dnf \
+        --rabbitcommon --tigervnc --pcapplusplus --qftpserver \
+        --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    ./build_package_rpm.sh \
+        --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    popd
+}
+
+function build_macos() {
+    echo_status "build macos bundle package ......"
+    pushd $REPO_ROOT/Script
+    ./build_depend.sh --system_update --base --default --macos \
+        --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    # Disable ci warn
+    if [ $CI ]; then
+        git config --global --add safe.directory $REPO_ROOT
+        git config --global --add safe.directory $RabbitCommon_ROOT
+    fi
+
+    export PKG_CONFIG_PATH=${INSTALL_DIR}/${LIB_PATH}/pkgconfig:$PKG_CONFIG_PATH
+    export LD_LIBRARY_PATH=${INSTALL_DIR}/${LIB_PATH}:$LD_LIBRARY_PATH
+    export CMAKE_PREFIX_PATH=${INSTALL_DIR}:${CMAKE_PREFIX_PATH}
+
+    ./build_depend.sh --macos \
+        --rabbitcommon --tigervnc --qtermwidget --qftpserver \
+        --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    if [ -z "$RabbitCommon_ROOT" ] && [ -d "${SOURCE_DIR}/RabbitCommon" ]; then
+        export RabbitCommon_ROOT=${SOURCE_DIR}/RabbitCommon
+    fi
+
+    ./build_macos.sh --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    popd
+}
+
+function build_lint() {
+    echo_status "Lint check ......"
+    pushd $REPO_ROOT/Script
+    case "$DISTRO" in
+    ubuntu)
+        LIB_PATH="lib"
+        depend_para="$depend_para --freerdp --libssh --qtermwidget --qtkeychain --qftpserver"
+        ;;
+    fedora)
+        LIB_PATH="lib64"
+        depend_para="$depend_para --package-tool=dnf --qftpserver "
+        ;;
+    *)
+    esac
+
+    ./build_depend.sh --system_update --base --default \
+        --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    if [ -z "$RabbitCommon_ROOT" ]; then
+        export RabbitCommon_ROOT=${SOURCE_DIR}/RabbitCommon
+    fi
+    # Disable ci warn
+    if [ $CI ]; then
+        git config --global --add safe.directory $REPO_ROOT
+        git config --global --add safe.directory $RabbitCommon_ROOT
+    fi
+
+    export PKG_CONFIG_PATH=${INSTALL_DIR}/${LIB_PATH}/pkgconfig:$PKG_CONFIG_PATH
+    export LD_LIBRARY_PATH=${INSTALL_DIR}/${LIB_PATH}:$LD_LIBRARY_PATH
+    export CMAKE_PREFIX_PATH=${INSTALL_DIR}:${CMAKE_PREFIX_PATH}
+
+    ./build_depend.sh --system_update --base --default \
+        --rabbitcommon --tigervnc --pcapplusplus ${depend_para} \
+        --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    ./build_lint_check.sh
+    popd
+}
+
+function build_termux() {
+    pushd $REPO_ROOT/Script
+    if is_termux; then
+        echo_status "build in termux ......"
+
+        ./build_depend.sh --system_update --base \
+            --install=${INSTALL_DIR} \
+            --source=${SOURCE_DIR} \
+            --tools=${TOOLS_DIR} \
+            --verbose=${BUILD_VERBOSE}
+
+        if [ -z "$RabbitCommon_ROOT" ]; then
+            export RabbitCommon_ROOT=${SOURCE_DIR}/RabbitCommon
+        fi
+        # Disable ci warn
+        if [ $CI ]; then
+            git config --global --add safe.directory $REPO_ROOT
+            git config --global --add safe.directory $RabbitCommon_ROOT
+        fi
+
+        ./build_depend.sh ${depend_para} \
+            --rabbitcommon --pcapplusplus --qftpserver \
+            --install=${INSTALL_DIR} \
+            --source=${SOURCE_DIR} \
+            --tools=${TOOLS_DIR} \
+            --verbose=${BUILD_VERBOSE}
+
+        ./build_termux.sh --install=${INSTALL_DIR} \
+            --source=${SOURCE_DIR} \
+            --tools=${TOOLS_DIR} \
+            --verbose=${BUILD_VERBOSE}
+    else
+        echo_error "There are not termux"
+    fi
+    popd
+}
+
+
+############## Process ##############
+
+if [ -z "$BUILD_VERBOSE" ]; then
+    BUILD_VERBOSE=OFF
+fi
+
+source "$(dirname "$(safe_readlink "${BASH_SOURCE[0]}")")/common.sh"
+
+if [ "$OS" = "macOS" ]; then
+    MACOS=1
+else
+    MACOS=0
+fi
+
+DOCKER=0
+DEB=0
+RPM=0
+APPIMAGE=0
+LINT=0
+TERMUX=0
+
+if [ -z "$QT_VERSION" ]; then
+    QT_VERSION=6.10.3
+fi
 
 # Parse command line arguments (will override environment variables)
 parse_command_line "$@"
@@ -387,363 +809,23 @@ validate_parameters
 show_configuration
 
 if [ $DOCKER -eq 1 ]; then
-    echo_status "Start docker ${DOCKER_IMAGE} $DOCKER_PLATFORM ......"
-    ARCH=`dpkg --print-architecture`
-    echo "The host arch: $ARCH"
-    if [ -z "$DOCKER_IMAGE" ]; then
-        echo_error "DOCKER_IMAGE is empty. please set --docker-image"
-        exit 1
-    fi
-    ## Copy the source code to build directory
-    pushd ${REPO_ROOT}
-    # Generated source archive
-    git archive --format=tar.gz -o RabbitRemoteControl.tar.gz --prefix RabbitRemoteControl/ HEAD
-    if [ -d ${BUILD_LINUX_DIR} ]; then
-        rm -fr ${BUILD_LINUX_DIR}
-    fi
-    mkdir -p ${BUILD_LINUX_DIR}
-    mv RabbitRemoteControl.tar.gz ${BUILD_LINUX_DIR}/
-    chmod a+rw ${BUILD_LINUX_DIR}/RabbitRemoteControl.tar.gz
-    popd
-
-    DOCKER_PARA="$DOCKER_PARA -e CI=${CI}"
-    if [ -d "$RabbitCommon_ROOT" ]; then
-        DOCKER_PARA="$DOCKER_PARA --volume ${RabbitCommon_ROOT}:/home/RabbitCommon -e RabbitCommon_ROOT=/home/RabbitCommon"
-    fi
-    if [ $DEB -eq 1 ]; then
-        if [[ "$DOCKER_IMAGE" =~ ^(ubuntu|debian|linuxmint) ]]; then
-            DOCKER_PARA="$DOCKER_PARA -e DEBIAN_FRONTEND=noninteractive -e TZ=UTC"
-        fi
-        echo "DOCKER_PLATFORM: $DOCKER_PLATFORM"
-        if [ -n "$DOCKER_PLATFORM" ]; then
-            DOCKER_PARA="$DOCKER_PARA --platform $DOCKER_PLATFORM"
-        fi
-
-        docker run --privileged ${DOCKER_PARA} \
-            --volume ${REPO_ROOT}:/home/RabbitRemoteControl \
-            --volume ${BUILD_LINUX_DIR}:/home/build \
-            --volume ${INSTALL_DIR}:/home/install \
-            --volume ${TOOLS_DIR}:/home/tools \
-            --interactive --rm ${DOCKER_IMAGE} \
-           bash -e -x -c "
-           if [ ! \$CI ]; then
-               tar -C ~ -xf /home/build/RabbitRemoteControl.tar.gz
-               export SOURCE_CODE_DIR=~
-           else
-               export SOURCE_CODE_DIR=/home
-           fi
-           \${SOURCE_CODE_DIR}/RabbitRemoteControl/Script/build_linux.sh --deb --install=/home/install --tools=/home/tools --verbose=${BUILD_VERBOSE}
-           cp \${SOURCE_CODE_DIR}/rabbitremotecontrol*.deb /home/build/
-           "
-    fi
-
-    if [ $APPIMAGE -eq 1 ]; then
-        #if [[ "$DOCKER_IMAGE" =~ ^(ubuntu|debian|linuxmint) ]]; then
-        #    DOCKER_PARA="$DOCKER_PARA -e DEBIAN_FRONTEND=noninteractive -e TZ=UTC"
-        #fi
-        case "$DISTRO" in
-        ubuntu|debian|linuxmint)
-            DOCKER_PARA="$DOCKER_PARA -e DEBIAN_FRONTEND=noninteractive -e TZ=UTC"
-            ;;
-        fedora)
-            # Install getopt
-            dnf install -y util-linux
-            ;;
-        esac
-        docker run --privileged ${DOCKER_PARA} \
-            --volume ${REPO_ROOT}:/home/RabbitRemoteControl \
-            --volume ${BUILD_LINUX_DIR}:/home/build \
-            --volume ${INSTALL_DIR}:/home/install \
-            --volume ${TOOLS_DIR}:/home/tools \
-            --interactive --rm ${DOCKER_IMAGE} \
-            bash -e -x -c "
-            if [ ! \$CI ]; then
-                tar -C ~ -xf /home/build/RabbitRemoteControl.tar.gz
-                export SOURCE_CODE_DIR=~
-            else
-                export SOURCE_CODE_DIR=/home
-            fi
-            \${SOURCE_CODE_DIR}/RabbitRemoteControl/Script/build_linux.sh --appimage --install=/home/install --tools=/home/tools --verbose=${BUILD_VERBOSE}
-            # Create install script
-            echo \"== Create install script ......\"
-            mkdir -p /home/build/install
-            pushd /home/build/install
-            cp \${SOURCE_CODE_DIR}/RabbitRemoteControl/RabbitRemoteControl_`uname -m`.AppImage .
-            chmod a+rx RabbitRemoteControl_`uname -m`.AppImage
-            cp \${SOURCE_CODE_DIR}/RabbitRemoteControl/build_appimage/AppDir/usr/share/applications/io.github.KangLin.RabbitRemoteControl.desktop .
-            cp \${SOURCE_CODE_DIR}/RabbitRemoteControl/build_appimage/AppDir/usr/share/icons/hicolor/scalable/apps/io.github.KangLin.RabbitRemoteControl.svg .
-            cp \${RabbitCommon_ROOT}/Script/install_appimage.sh install.sh
-            chmod a+rx install.sh
-            mkdir -p mime/packages
-            pushd mime/packages
-            cp \${SOURCE_CODE_DIR}/RabbitRemoteControl/build_appimage/AppDir/usr/share/mime/packages/* .
-            popd
-            popd
-            "
-    fi
-
-    if [ $RPM -eq 1 ]; then
-        docker run ${DOCKER_PARA} --volume ${BUILD_LINUX_DIR}:/home/build \
-            --volume ${INSTALL_DIR}:/home/install \
-            --volume ${TOOLS_DIR}:/home/tools \
-            --privileged --interactive --rm ${DOCKER_IMAGE} \
-            bash -e -x -c "
-            mkdir -p ~/rpmbuild/SOURCES/
-            cp /home/build/RabbitRemoteControl.tar.gz ~/rpmbuild/SOURCES/
-            tar -C ~ -xf /home/build/RabbitRemoteControl.tar.gz
-            # Install getopt
-            dnf install -y util-linux
-            ~/RabbitRemoteControl/Script/build_linux.sh --rpm --install=/home/install --tools=/home/tools --verbose=${BUILD_VERBOSE}
-            cp ~/rpmbuild/RPMS/`uname -m`/rabbitremotecontrol*.rpm /home/build/
-            "
-    fi
-    exit 0
+    build_docker
 fi
-
-pushd $REPO_ROOT/Script
-
 if [ $DEB -eq 1 ]; then
-    echo_status "build deb package ......"
-
-    ./build_depend.sh --system_update --base \
-        --install=${INSTALL_DIR} \
-        --source=${SOURCE_DIR} \
-        --tools=${TOOLS_DIR} \
-        --verbose=${BUILD_VERBOSE}
-
-    install_debian_depend $REPO_ROOT
-
-    if [ "$DISTRO" = "deepin" ]; then
-        depend_para=--qtkeychain
-        export CMAKE_CONFIG_PARAS="$CMAKE_CONFIG_PARAS -DINSTALL_QTKEYCHAIN=ON"
-    fi
-
-    if [ -z "$RabbitCommon_ROOT" -a -d ${SOURCE_DIR}/RabbitCommon ]; then
-        export RabbitCommon_ROOT=${SOURCE_DIR}/RabbitCommon
-    fi
-    # Disable ci warn
-    if [ $CI ]; then
-        git config --global --add safe.directory $REPO_ROOT
-        git config --global --add safe.directory $RabbitCommon_ROOT
-    fi
-
-    ./build_depend.sh ${depend_para} \
-        --rabbitcommon --tigervnc --pcapplusplus --qtermwidget --qftpserver --libssh \
-        --install=${INSTALL_DIR} \
-        --source=${SOURCE_DIR} \
-        --tools=${TOOLS_DIR} \
-        --verbose=${BUILD_VERBOSE}
-
-    export CMAKE_CONFIG_PARAS="$CMAKE_CONFIG_PARAS -DINSTALL_LIBSSH=ON -DRABBIT_ENABLE_INSTALL_TARGETS=ON -DINSTALL_QTERMWIDGET=ON -DINSTALL_QFtpServer=ON"
-    ./build_package_deb.sh --install=${INSTALL_DIR} \
-        --verbose=${BUILD_VERBOSE}
+    build_deb
 fi
-
 if [ $APPIMAGE -eq 1 ]; then
-    echo_status "build AppImage ......"
-    case "$DISTRO" in
-    ubuntu|linuxmint)
-#        case "$DISTRO_VERSION" in
-#            "24.04"|"24.10")
-#                depend_para="--qt=${QT_VERSION}"
-#                export QT_ROOT=${TOOLS_DIR}/qt_`uname -m`
-#                export Qt6_DIR=$QT_ROOT
-#                export QMAKE=$QT_ROOT/bin/qmake
-#                export QT_PLUGIN_PATH=$QT_ROOT/plugins
-#                export PATH=$QT_ROOT/libexec:$PATH
-#                export CMAKE_PREFIX_PATH=$QT_ROOT:${INSTALL_DIR}:${CMAKE_PREFIX_PATH}
-#                ;;
-#        esac
-        LIB_PATH="lib"
-        depend_para="$depend_para --libssh --qtermwidget --qftpserver" #--freerdp --qtkeychain
-        ;;
-    fedora)
-        LIB_PATH="lib64"
-        depend_para="$depend_para --package-tool=dnf --qftpserver "
-        #dnf builddep -y ${REPO_ROOT}/Package/rpm/rabbitremotecontrol.spec
-        ;;
-    *)
-    esac
-
-    ./build_depend.sh --system_update --base --default \
-        --install=${INSTALL_DIR} \
-        --source=${SOURCE_DIR} \
-        --tools=${TOOLS_DIR} \
-        --verbose=${BUILD_VERBOSE}
-
-    export BUILD_FREERDP=ON
-    export PKG_CONFIG_PATH=${INSTALL_DIR}/${LIB_PATH}/pkgconfig:$PKG_CONFIG_PATH
-    export LD_LIBRARY_PATH=${INSTALL_DIR}/${LIB_PATH}:$LD_LIBRARY_PATH
-    export CMAKE_PREFIX_PATH=${INSTALL_DIR}:${CMAKE_PREFIX_PATH}
-
-    if [ -z "$RabbitCommon_ROOT" -a -d ${SOURCE_DIR}/RabbitCommon ]; then
-        export RabbitCommon_ROOT=${SOURCE_DIR}/RabbitCommon
-    fi
-    # Disable ci warn
-    if [ $CI ]; then
-        git config --global --add safe.directory $REPO_ROOT
-        git config --global --add safe.directory $RabbitCommon_ROOT
-    fi
-
-    ./build_depend.sh \
-        --rabbitcommon --tigervnc --pcapplusplus ${depend_para} \
-        --install=${INSTALL_DIR} \
-        --source=${SOURCE_DIR} \
-        --tools=${TOOLS_DIR} \
-        --verbose=${BUILD_VERBOSE}
-
-    ./build_appimage.sh --install=${INSTALL_DIR} \
-        --tools=${TOOLS_DIR} \
-        --source=${SOURCE_DIR} \
-        --verbose=${BUILD_VERBOSE}
+    build_appimage
 fi
-
 if [ $RPM -eq 1 ]; then
-    echo_status "build rpm package ......"
-    #dnf builddep -y ${REPO_ROOT}/Package/rpm/rabbitremotecontrol.spec
-
-    ./build_depend.sh --system_update --base --default --package-tool=dnf \
-        --install=${INSTALL_DIR} \
-        --source=${SOURCE_DIR} \
-        --tools=${TOOLS_DIR} \
-        --verbose=${BUILD_VERBOSE}
-
-    if [ -z "$RabbitCommon_ROOT" -a -d ${SOURCE_DIR}/RabbitCommon ]; then
-        export RabbitCommon_ROOT=${SOURCE_DIR}/RabbitCommon
-    fi
-
-    # Disable ci warn
-    if [ $CI ]; then
-        git config --global --add safe.directory $REPO_ROOT
-        git config --global --add safe.directory $RabbitCommon_ROOT
-    fi
-
-    ./build_depend.sh --package-tool=dnf \
-        --rabbitcommon --tigervnc --pcapplusplus --qftpserver \
-        --install=${INSTALL_DIR} \
-        --source=${SOURCE_DIR} \
-        --tools=${TOOLS_DIR} \
-        --verbose=${BUILD_VERBOSE}
-
-    ./build_package_rpm.sh \
-        --install=${INSTALL_DIR} \
-        --source=${SOURCE_DIR} \
-        --tools=${TOOLS_DIR} \
-        --verbose=${BUILD_VERBOSE}
+    build_rpm
 fi
-
 if [ $MACOS -eq 1 ]; then
-    echo_status "build macos bundle package ......"
-
-    ./build_depend.sh --system_update --base --default --macos \
-        --install=${INSTALL_DIR} \
-        --source=${SOURCE_DIR} \
-        --tools=${TOOLS_DIR} \
-        --verbose=${BUILD_VERBOSE}
-
-    # Disable ci warn
-    if [ $CI ]; then
-        git config --global --add safe.directory $REPO_ROOT
-        git config --global --add safe.directory $RabbitCommon_ROOT
-    fi
-
-    export PKG_CONFIG_PATH=${INSTALL_DIR}/${LIB_PATH}/pkgconfig:$PKG_CONFIG_PATH
-    export LD_LIBRARY_PATH=${INSTALL_DIR}/${LIB_PATH}:$LD_LIBRARY_PATH
-    export CMAKE_PREFIX_PATH=${INSTALL_DIR}:${CMAKE_PREFIX_PATH}
-
-    ./build_depend.sh --macos \
-        --rabbitcommon --tigervnc --qtermwidget --qftpserver \
-        --install=${INSTALL_DIR} \
-        --source=${SOURCE_DIR} \
-        --tools=${TOOLS_DIR} \
-        --verbose=${BUILD_VERBOSE}
-
-    if [ -z "$RabbitCommon_ROOT" -a -d ${SOURCE_DIR}/RabbitCommon ]; then
-        export RabbitCommon_ROOT=${SOURCE_DIR}/RabbitCommon
-    fi
-
-    ./build_macos.sh --install=${INSTALL_DIR} \
-        --source=${SOURCE_DIR} \
-        --tools=${TOOLS_DIR} \
-        --verbose=${BUILD_VERBOSE}
+    build_macos
 fi
-
 if [ $LINT -eq 1 ]; then
-    echo_status "Lint check ......"
-    case "$DISTRO" in
-    ubuntu)
-        LIB_PATH="lib"
-        depend_para="$depend_para --freerdp --libssh --qtermwidget --qtkeychain --qftpserver"
-        ;;
-    fedora)
-        LIB_PATH="lib64"
-        depend_para="$depend_para --package-tool=dnf --qftpserver "
-        ;;
-    *)
-    esac
-
-    ./build_depend.sh --system_update --base --default \
-        --install=${INSTALL_DIR} \
-        --source=${SOURCE_DIR} \
-        --tools=${TOOLS_DIR} \
-        --verbose=${BUILD_VERBOSE}
-
-    if [ -z "$RabbitCommon_ROOT" ]; then
-        export RabbitCommon_ROOT=${SOURCE_DIR}/RabbitCommon
-    fi
-    # Disable ci warn
-    if [ $CI ]; then
-        git config --global --add safe.directory $REPO_ROOT
-        git config --global --add safe.directory $RabbitCommon_ROOT
-    fi
-
-    export PKG_CONFIG_PATH=${INSTALL_DIR}/${LIB_PATH}/pkgconfig:$PKG_CONFIG_PATH
-    export LD_LIBRARY_PATH=${INSTALL_DIR}/${LIB_PATH}:$LD_LIBRARY_PATH
-    export CMAKE_PREFIX_PATH=${INSTALL_DIR}:${CMAKE_PREFIX_PATH}
-
-    ./build_depend.sh --system_update --base --default \
-        --rabbitcommon --tigervnc --pcapplusplus ${depend_para} \
-        --install=${INSTALL_DIR} \
-        --source=${SOURCE_DIR} \
-        --tools=${TOOLS_DIR} \
-        --verbose=${BUILD_VERBOSE}
-
-    ./build_lint_check.sh
+    build_lint
 fi
-
 if [ $TERMUX -eq 1 ]; then
-    if is_termux; then
-        echo_status "build in termux ......"
-
-        ./build_depend.sh --system_update --base \
-            --install=${INSTALL_DIR} \
-            --source=${SOURCE_DIR} \
-            --tools=${TOOLS_DIR} \
-            --verbose=${BUILD_VERBOSE}
-
-        if [ -z "$RabbitCommon_ROOT" ]; then
-            export RabbitCommon_ROOT=${SOURCE_DIR}/RabbitCommon
-        fi
-        # Disable ci warn
-        if [ $CI ]; then
-            git config --global --add safe.directory $REPO_ROOT
-            git config --global --add safe.directory $RabbitCommon_ROOT
-        fi
-
-        ./build_depend.sh ${depend_para} \
-            --rabbitcommon --pcapplusplus --qftpserver \
-            --install=${INSTALL_DIR} \
-            --source=${SOURCE_DIR} \
-            --tools=${TOOLS_DIR} \
-            --verbose=${BUILD_VERBOSE}
-
-        ./build_termux.sh --install=${INSTALL_DIR} \
-            --source=${SOURCE_DIR} \
-            --tools=${TOOLS_DIR} \
-            --verbose=${BUILD_VERBOSE}
-    else
-        echo_error "There are not termux"
-    fi
+    build_termux
 fi
-
-popd

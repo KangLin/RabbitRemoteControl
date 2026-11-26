@@ -38,25 +38,31 @@ jobs:
             image: debian
             lable: "12"
             os: ubuntu-24.04
-          - PACKAGE: deb
-            image: debian
-            lable: "12"
-            os: ubuntu-24.04-arm
+            id: amd64_debian12
 
           - PACKAGE: deb
             image: debian
             lable: "12"
+            os: ubuntu-24.04-arm
+            id: aarch64_debian12
+
+          - PACKAGE: deb
+            image: i386/debian
+            lable: "12"
             os: ubuntu-24.04
-            platform: linux/386
+            ARCH: i386
+            id: i386_debian12
 
           - PACKAGE: deb
             image: debian
             lable: "13"
             os: ubuntu-24.04
+            id: amd64_debian13
           - PACKAGE: deb
             image: debian
             lable: "13"
             os: ubuntu-24.04-arm
+            id: aarch64_debian13
 
           # - PACKAGE: deb
           #   image: linuxdeepin/beige
@@ -72,10 +78,14 @@ jobs:
             image: ubuntu
             lable: "26.04"
             os: ubuntu-24.04
+            ARCH: x86_64
+            id: AppImage_x86_64
           - PACKAGE: appimage
             image: ubuntu
             lable: "26.04"
             os: ubuntu-24.04-arm
+            ARCH: aarch64
+            id: AppImage_aarch64
           # - PACKAGE: appimage
           #   image: debian
           #   lable: "13"
@@ -83,6 +93,28 @@ jobs:
           # - PACKAGE: appimage
           #   image: debian
           #   lable: "13"
+          #   os: ubuntu-24.04-arm
+          # - PACKAGE: appimage
+          #   image: debian
+          #   lable: "12"
+          #   os: ubuntu-24.04
+          # - PACKAGE: appimage
+          #   image: debian
+          #   lable: "12"
+          #   os: ubuntu-24.04-arm
+          - PACKAGE: appimage
+            image: i386/debian
+            lable: "12"
+            os: ubuntu-24.04
+            ARCH: i386
+            id: AppImage_i386
+          # - PACKAGE: appimage
+          #   image: fedora
+          #   lable: "44"
+          #   os: ubuntu-24.04
+          # - PACKAGE: appimage
+          #   image: fedora
+          #   lable: "44"
           #   os: ubuntu-24.04-arm
 
           - PACKAGE: rpm
@@ -163,17 +195,18 @@ jobs:
       - name: run docker
         env:
           RabbitCommon_ROOT: ${{env.SOURCE_DIR}}/RabbitCommon
+        #continue-on-error: true
         run: |
           if [ -n "${{matrix.variant.lable}}" ]; then
             docker_image="${{matrix.variant.image}}:${{matrix.variant.lable}}"
           else
             docker_image="${{matrix.variant.image}}"
           fi
-          ./Script/build_linux.sh --install=${{env.INSTALL_DIR}} \
+          ./Script/build_linux.sh -v --install=${{env.INSTALL_DIR}} \
             --source=${{env.SOURCE_DIR}} \
             --tools=${{env.TOOLS_DIR}} \
             --docker-image="${docker_image}" \
-            --docker-platform="${{matrix.variant.platform}}" --${{matrix.variant.PACKAGE}}
+            --${{matrix.variant.PACKAGE}}
 
       - name: Rename deb file
         id: rename_deb
@@ -181,44 +214,47 @@ jobs:
         #continue-on-error: true
         working-directory: ${{env.BUILD_DIR}}/build_linux
         run: |
-          if [ -n "${{matrix.variant.lable}}" ]; then
-            docker_image="${{matrix.variant.image}}${{matrix.variant.lable}}"
-          else
-            docker_image="${{matrix.variant.image}}"
-          fi
-          deb_file=`ls rabbitremotecontrol_*.deb`
-          echo "deb_file: $deb_file"
-          file_name=$(basename "$deb_file" .deb)_${docker_image}.deb
+          for f in rabbitremotecontrol_*.deb; do
+              sudo mv "$f" rabbitremotecontrol_${{env.RabbitRemoteControl_VERSION}}_${{matrix.variant.id}}.deb
+          done
+          file_name="rabbitremotecontrol_${{env.RabbitRemoteControl_VERSION}}_${{matrix.variant.id}}.deb"
           echo "file_name: $file_name"
           echo "file_name=$file_name" >> "$GITHUB_OUTPUT"
-          mv $deb_file ${file_name}
 
       - name: Zip AppIagme file
-        if: ${{ matrix.variant.PACKAGE == 'appimage' && matrix.variant.image == 'ubuntu'}}
+        id: rename_appimage
+        if: ${{ matrix.variant.PACKAGE == 'appimage'}}
         working-directory: ${{env.BUILD_DIR}}/build_linux
         #continue-on-error: true
         run: |
-          ARCH=`uname -m`
           pushd ${{env.BUILD_DIR}}/build_linux/install
-          sudo mv -f RabbitRemoteControl_${ARCH}.AppImage RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_Linux_${ARCH}.AppImage
+          for f in RabbitRemoteControl_*.AppImage; do
+              sudo mv "$f" RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_${{matrix.variant.ARCH}}.AppImage
+          done
           popd
           pushd ${{env.BUILD_DIR}}/build_linux
-          mv install RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_Linux_${ARCH}_Setup
-          zip -r RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_Linux_${ARCH}_Setup.zip RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_Linux_${ARCH}_Setup
+          mv install RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_${{matrix.variant.id}}_Setup
+          zip -r RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_${{matrix.variant.id}}_Setup.zip RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_${{matrix.variant.id}}_Setup
+          echo "file_name=RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_${{matrix.variant.id}}_Setup.zip" >> "$GITHUB_OUTPUT"
           popd
 
       - name: update configure file
         working-directory: ${{env.BUILD_DIR}}/build_linux
         run: |
-          ARCH=`uname -m`
+          if [ -z "${{matrix.variant.ARCH}}" ]; then
+              ARCH=`uname -m`
+          else
+              ARCH="${{matrix.variant.ARCH}}"
+          fi
           OS="${{matrix.variant.image}}"
           OS_VERSIOIN="${{matrix.variant.lable}}"
           PACKAGE_NAME="rabbitremotecontrol"
           if [ -n "${{matrix.variant.lable}}" ]; then
-            docker_image="${{matrix.variant.image}}${{matrix.variant.lable}}"
+              docker_image="${{matrix.variant.image}}${{matrix.variant.lable}}"
           else
-            docker_image="${{matrix.variant.image}}"
+              docker_image="${{matrix.variant.image}}"
           fi
+          docker_image="${docker_image//\//_}"
           cd ${{env.BUILD_DIR}}/build_linux
           case ${{matrix.variant.PACKAGE}} in
             "deb")
@@ -229,7 +265,7 @@ jobs:
               FILE_NAME=rabbitremotecontrol-${RPM_VERSION}-1.fc${{matrix.variant.lable}}.${ARCH}.rpm
               ;;
             "appimage")
-              FILE_NAME=RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_Linux_${ARCH}_Setup.zip
+              FILE_NAME=${{steps.rename_appimage.outputs.file_name}}
               OS="AppImage"
               OS_VERSIOIN=""
               PACKAGE_NAME="io.github.KangLin.RabbitRemoteControl"
@@ -238,7 +274,7 @@ jobs:
           sudo chmod a+xr ${FILE_NAME}
           echo "Generate update configure file ......"
           ${{env.SOURCE_DIR}}/RabbitCommon/Script/GenerateJsonFile.sh -v \
-            -f update_${{matrix.variant.PACKAGE}}_${{matrix.variant.image}}_${{matrix.variant.lable}}_${ARCH}.json \
+            -f update_${{matrix.variant.PACKAGE}}_${docker_image}_${{ github.job }}_${{ env.RUNNER_ID }}.json \
             -n "${PACKAGE_NAME}" \
             -p "${FILE_NAME}" \
             -s ${OS} \
@@ -250,7 +286,7 @@ jobs:
         #if: ${{matrix.variant.PACKAGE != 'deb'}}
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ env.artifact_name }}_${{matrix.variant.PACKAGE}}_${{matrix.variant.image}}_${{matrix.variant.lable}}_${{matrix.variant.os}}_${{ github.job }}_${{ env.RUNNER_ID }}
+          name: ${{env.artifact_name}}_${{matrix.variant.PACKAGE}}_${{github.job}}_${{env.RUNNER_ID}}
           path: |
             ${{env.BUILD_DIR}}/build_linux/rabbitremotecontrol*.rpm
             ${{env.BUILD_DIR}}/build_linux/rabbitremotecontrol_*.deb
