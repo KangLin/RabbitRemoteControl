@@ -75,6 +75,7 @@ private slots:
     void slotAddToFavorite();
     void slotExport();
     void slotImport();
+    void slotShortCut();
 
 private:
     int InsertItem(COperate* c, QString &szFile);

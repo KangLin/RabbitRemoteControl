@@ -176,6 +176,11 @@ CFrmRecent::CFrmRecent(
         m_pTableView->hideColumn(CRecentModel::ColumnNo::ID);
         m_pTableView->hideColumn(CRecentModel::ColumnNo::File);
     }
+
+    check = connect(&m_ParameterApp, SIGNAL(sigReceiveShortCutChanged()),
+                    this, SLOT(slotShortCut()));
+    Q_ASSERT(check);
+    slotShortCut();
 }
 
 CFrmRecent::~CFrmRecent()
@@ -702,4 +707,19 @@ bool CFrmRecent::eventFilter(QObject *watched, QEvent *event)
         }
     }
     return QWidget::eventFilter(watched, event);
+}
+
+void CFrmRecent::slotShortCut()
+{
+    if(m_ParameterApp.GetReceiveShortCut()) {
+        setFocusPolicy(Qt::WheelFocus);
+        m_pToolBar->setFocusPolicy(Qt::WheelFocus);
+        m_pDockTitleBar->setFocusPolicy(Qt::WheelFocus);
+        m_pTableView->setFocusPolicy(Qt::WheelFocus);
+    } else {
+        setFocusPolicy(Qt::ClickFocus);
+        m_pToolBar->setFocusPolicy(Qt::ClickFocus);
+        m_pDockTitleBar->setFocusPolicy(Qt::ClickFocus);
+        m_pTableView->setFocusPolicy(Qt::ClickFocus);
+    }
 }

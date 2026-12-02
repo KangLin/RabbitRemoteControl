@@ -39,6 +39,11 @@ CViewSplitterContainer::CViewSplitterContainer(QWidget *pView, CParameterApp *pP
     Q_ASSERT(pLayout);
     pLayout->setContentsMargins(0, 0, 0, 0);
     slotTabPositionChanged();
+
+    check = connect(m_pParameterApp, SIGNAL(sigReceiveShortCutChanged()),
+                    this, SLOT(slotShortCut()));
+    Q_ASSERT(check);
+    slotShortCut();
 }
 
 CViewSplitterContainer::~CViewSplitterContainer()
@@ -131,4 +136,15 @@ bool CViewSplitterContainer::eventFilter(QObject *watched, QEvent *event)
         emit sigFouceIn(m_pView);
     }
     return false;
+}
+
+void CViewSplitterContainer::slotShortCut()
+{
+    if(m_pParameterApp->GetReceiveShortCut()) {
+        setFocusPolicy(Qt::WheelFocus);
+        m_pTab->setFocusPolicy(Qt::WheelFocus);
+    } else {
+        setFocusPolicy(Qt::ClickFocus);
+        m_pTab->setFocusPolicy(Qt::ClickFocus);
+    }
 }

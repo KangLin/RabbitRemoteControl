@@ -28,7 +28,8 @@ public Q_SLOTS:
     void slotTabPositionChanged();
 private Q_SLOTS:
     void slotCustomContextMenuRequested(const QPoint &pos);
-    
+    void slotShortCut();
+
 Q_SIGNALS:
     void sigCloseView(const QWidget* pView);
 

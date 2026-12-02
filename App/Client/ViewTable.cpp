@@ -21,13 +21,11 @@ CViewTable::CViewTable(CParameterApp *pPara, QWidget *parent)
 {
     qDebug(log) << Q_FUNC_INFO << this;
     bool check = false;
-    //setFocusPolicy(Qt::NoFocus);
 
     m_pTab = new QTabWidget(this);
     m_pTab->setTabsClosable(true);
     m_pTab->setUsesScrollButtons(true);
     m_pTab->setMovable(true);
-    //m_pTab->setFocusPolicy(Qt::NoFocus);
 
     if(m_pParameterApp)
     {
@@ -208,4 +206,14 @@ void CViewTable::resizeEvent(QResizeEvent *event)
         return;
     m_pTab->move(0, 0);
     m_pTab->resize(event->size());
+}
+
+void CViewTable::slotShortCut()
+{
+    CView::slotShortCut();
+    if(m_pParameterApp->GetReceiveShortCut()) {
+        m_pTab->setFocusPolicy(Qt::WheelFocus);
+    } else {
+        m_pTab->setFocusPolicy(Qt::ClickFocus);
+    }
 }

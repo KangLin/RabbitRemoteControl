@@ -76,6 +76,7 @@ private slots:
     void slotImport();
     void slotExport();
     void slotRefresh();
+    void slotShortCut();
 
 private:
     void setupUI();

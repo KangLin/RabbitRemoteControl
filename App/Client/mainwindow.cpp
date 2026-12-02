@@ -1847,7 +1847,7 @@ void MainWindow::slotShortCut()
         setFocusPolicy(Qt::WheelFocus);
         ui->actionFull_screen_F->setShortcuts(QKeySequence::FullScreen);
     } else {
-        setFocusPolicy(Qt::NoFocus);
+        setFocusPolicy(Qt::ClickFocus);
         ui->actionFull_screen_F->setShortcut(QKeySequence());
     }
 }

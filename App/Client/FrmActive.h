@@ -37,6 +37,7 @@ private Q_SLOTS:
     void slotCustomContextMenu(const QPoint &pos);
     void slotClicked(const QModelIndex& index);
     void slotAddToFavorite();
+    void slotShortCut();
 private:
     QSet<COperate*> &m_Operates;
     CParameterApp &m_ParameterApp;

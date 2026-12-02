@@ -62,6 +62,11 @@ CFavoriteView::CFavoriteView(CParameterApp *pPara, QWidget *parent)
     m_pDockTitleBar->AddWidgets(lstWidget);
 
     setupUI();
+
+    check = connect(m_pParaApp, SIGNAL(sigReceiveShortCutChanged()),
+                    this, SLOT(slotShortCut()));
+    Q_ASSERT(check);
+    slotShortCut();
 }
 
 CFavoriteView::~CFavoriteView()
@@ -721,4 +726,17 @@ bool CFavoriteView::eventFilter(QObject *watched, QEvent *event)
     }
 
     return QWidget::eventFilter(watched, event);
+}
+
+void CFavoriteView::slotShortCut()
+{
+    if(m_pParaApp->GetReceiveShortCut()) {
+        setFocusPolicy(Qt::WheelFocus);
+        m_pDockTitleBar->setFocusPolicy(Qt::WheelFocus);
+        m_pTreeView->setFocusPolicy(Qt::WheelFocus);
+    } else {
+        setFocusPolicy(Qt::ClickFocus);
+        m_pDockTitleBar->setFocusPolicy(Qt::ClickFocus);
+        m_pTreeView->setFocusPolicy(Qt::ClickFocus);
+    }
 }

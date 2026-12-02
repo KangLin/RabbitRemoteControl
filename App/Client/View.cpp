@@ -9,7 +9,10 @@ CView::CView(CParameterApp *pPara, QWidget *parent) : QWidget(parent)
 {
     qDebug(log) << Q_FUNC_INFO;
     Q_ASSERT(m_pParameterApp);
-    //setFocusPolicy(Qt::NoFocus);
+    bool check = connect(m_pParameterApp, SIGNAL(sigReceiveShortCutChanged()),
+                    this, SLOT(slotShortCut()));
+    Q_ASSERT(check);
+    slotShortCut();
     //setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     //setMinimumSize(200, 100);
 }
@@ -42,4 +45,13 @@ int CView::SetFullScreen(bool bFull)
         }
     }
     return nRet;
+}
+
+void CView::slotShortCut()
+{
+    if(m_pParameterApp->GetReceiveShortCut()) {
+        setFocusPolicy(Qt::WheelFocus);
+    } else {
+        setFocusPolicy(Qt::ClickFocus);
+    }
 }

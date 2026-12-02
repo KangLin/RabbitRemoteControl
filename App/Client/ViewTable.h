@@ -32,7 +32,6 @@ public:
 private Q_SLOTS:
     void slotCurrentChanged(int index);
     void slotTabCloseRequested(int index);
-    
     void slotTabPositionChanged();
 
 private:
@@ -46,6 +45,9 @@ private:
 protected:
     virtual void resizeEvent(QResizeEvent *event) override;
 
+    // CView interface
+private Q_SLOTS:
+    virtual void slotShortCut() override;
 };
 
 #endif // CVIEWTABLE_H

@@ -28,7 +28,6 @@ CFrmActive::CFrmActive(QSet<COperate *> &operates,
     , m_nId(3)
 {
     bool check = false;
-    //setFocusPolicy(Qt::NoFocus);
     //setAttribute(Qt::WA_DeleteOnClose);
     setWindowTitle(tr("Activity list"));
 
@@ -43,7 +42,7 @@ CFrmActive::CFrmActive(QSet<COperate *> &operates,
     m_pToolBar->setVisible(m_ParameterApp.GetDockListActiveShowToolBar());
     // Create recent menu
     auto ptbRecent = new QToolButton(m_pToolBar);
-    ptbRecent->setFocusPolicy(Qt::NoFocus);
+    //ptbRecent->setFocusPolicy(Qt::ClickFocus);
     ptbRecent->setPopupMode(QToolButton::InstantPopup);
     //ptbRecent->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     ptbRecent->setMenu(m_pRecentMenu);
@@ -54,7 +53,7 @@ CFrmActive::CFrmActive(QSet<COperate *> &operates,
     m_pToolBar->addWidget(ptbRecent);
     // Create start menu
     auto ptbStart = new QToolButton(m_pToolBar);
-    ptbStart->setFocusPolicy(Qt::NoFocus);
+    //ptbStart->setFocusPolicy(Qt::ClickFocus);
     ptbStart->setPopupMode(QToolButton::InstantPopup);
     //ptbStart->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     ptbStart->setMenu(m_pOperate);
@@ -106,6 +105,7 @@ CFrmActive::CFrmActive(QSet<COperate *> &operates,
         qCritical(log) << "new QTableView fail";
         return;
     }
+
     layout()->addWidget(m_pTableView);
     m_pTableView->setContextMenuPolicy(Qt::CustomContextMenu);
     check = connect(m_pTableView,
@@ -157,6 +157,11 @@ CFrmActive::CFrmActive(QSet<COperate *> &operates,
     {
         m_pTableView->selectRow(0);
     }
+
+    check = connect(&m_ParameterApp, SIGNAL(sigReceiveShortCutChanged()),
+                         this, SLOT(slotShortCut()));
+    Q_ASSERT(check);
+    slotShortCut();
 }
 
 CFrmActive::~CFrmActive()
@@ -255,5 +260,18 @@ void CFrmActive::slotAddToFavorite()
         QString szDescription = c->Description();
         QString szFile = c->GetSettingsFile();
         emit sigAddToFavorite(szFile, szName, szDescription, icon);
+    }
+}
+
+void CFrmActive::slotShortCut()
+{
+    if(m_ParameterApp.GetReceiveShortCut()) {
+        setFocusPolicy(Qt::WheelFocus);
+        m_pToolBar->setFocusPolicy(Qt::WheelFocus);
+        m_pTableView->setFocusPolicy(Qt::WheelFocus);
+    } else {
+        setFocusPolicy(Qt::ClickFocus);
+        m_pToolBar->setFocusPolicy(Qt::ClickFocus);
+        m_pTableView->setFocusPolicy(Qt::ClickFocus);
     }
 }

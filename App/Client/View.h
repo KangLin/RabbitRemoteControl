@@ -48,6 +48,9 @@ Q_SIGNALS:
 protected:
     virtual int OnFullScreen(bool bFull) = 0;
     CParameterApp* m_pParameterApp;
+
+protected Q_SLOTS:
+    virtual void slotShortCut();
 };
 
 #endif // CVIEW_H
