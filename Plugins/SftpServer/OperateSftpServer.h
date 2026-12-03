@@ -26,7 +26,7 @@ public:
 
 protected:
     virtual int SetPluginParameters(CParameterPlugin *pPara) override;
-    Q_INVOKABLE virtual CBackend* InstanceBackend();
+    Q_INVOKABLE virtual CBackend* InstanceBackend() override;
     virtual int Initial() override;
     virtual int Clean() override;
     virtual int Load(QSettings &set) override;

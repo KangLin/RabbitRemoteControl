@@ -335,7 +335,7 @@ void CBackendSftpServer::slotNewConnection()
 
     struct sClientData* pData = new sClientData();
     do {
-        memset(pData, 0, sizeof(struct sClientData));
+        memset((void*)pData, 0, sizeof(struct sClientData));
         pData->session = session;
         pData->m_Time = QTime::currentTime();
         pData->pPara = m_pPara;

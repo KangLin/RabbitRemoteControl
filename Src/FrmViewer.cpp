@@ -708,24 +708,47 @@ bool CFrmViewer::event(QEvent *event)
 
 bool CFrmViewer::touchEvent(QTouchEvent* event)
 {
-    const QList<QTouchEvent::TouchPoint> touchPoints = event->touchPoints();
-
+    const QList<QTouchEvent::TouchPoint> touchPoints;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    touchPoints = event->points();
+#else
+    touchPoints = event->touchPoints();
+#endif
     for (const QTouchEvent::TouchPoint &touchPoint : touchPoints) {
         qDebug(logTouch) << "Touch Point ID:" << touchPoint.id()
-        << "State:" << touchPoint.state()
-        << "Position:" << touchPoint.pos();
+            << "State:" << touchPoint.state()
+            << "Position:" << touchPoint.pos();
+        QPointF pos;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+        pos = touchPoint.position();
+#else
+        pos = touchPoint.pos();
+#endif
         switch (touchPoint.state()) {
-        case Qt::TouchPointPressed: {
-            qDebug(logTouch) << "手指按下！ID:" << touchPoint.id() << "Pos:" << touchPoint.pos();
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+        case QEventPoint::Pressed:
+#else
+        case Qt::TouchPointPressed:
+#endif
+        {
+            qDebug(logTouch) << "手指按下！ID:" << touchPoint.id() << "Pos:" << pos;
 
             break;
         }
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+        case QEventPoint::Updated:
+#else
         case Qt::TouchPointMoved:
-            qDebug(logTouch) << "手指移动... ID:" << touchPoint.id() << "Current Pos:" << touchPoint.pos();
+#endif
+            qDebug(logTouch) << "手指移动... ID:" << touchPoint.id() << "Current Pos:" << pos;
 
             break;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+        case QEventPoint::Released:
+#else
         case Qt::TouchPointReleased:
-            qDebug(logTouch) << "手指抬起。 ID:" << touchPoint.id() << "Final Pos:" << touchPoint.pos();
+#endif
+            qDebug(logTouch) << "手指抬起。 ID:" << touchPoint.id() << "Final Pos:" << pos;
 
             break;
         default:

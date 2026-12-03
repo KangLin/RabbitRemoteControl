@@ -195,6 +195,8 @@ bool CChannelSSH::open(OpenMode mode)
         case CParameterUser::TYPE::PublicKey:
             nMeth = SSH_AUTH_METHOD_PUBLICKEY;
             break;
+        default:
+            break;
         }
 
         nRet = authentication(m_Session,
