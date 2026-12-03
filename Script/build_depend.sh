@@ -44,7 +44,7 @@ Options:
 
 Directory options:
   --install=DIR                     Set installation directory
-  --source=DIR                      Set source code directory  
+  --source=DIR                      Set source code directory
   --tools=DIR                       Set tools directory
   --build=DIR                       Set build directory
 
@@ -87,15 +87,15 @@ EOF
 # Parse arguments using getopt (more powerful)
 # [如何使用getopt和getopts命令解析命令行选项和参数](https://zhuanlan.zhihu.com/p/673908518)
 # [【Linux】Shell命令 getopts/getopt用法详解](https://blog.csdn.net/arpospf/article/details/103381621)
-# 
+#
 # 注意：在 macOS 上，本地 getopt 不支持长格式参数，所以需要先在系统上安装 GNU getopt，并设置环境变量 PATH
 #  brew install gnu-getopt
 #  export PATH="/usr/local/opt/gnu-getopt/bin:$PATH"
 function parse_with_getopt() {
     local OPTS ARGS
-    
+
     echo_status "Using getopt to parse command line arguments ....."
-    
+
     # Define supported options
     # Format: long_option_name: (colon indicates required argument)
     # :: means optional argument, no colon means no argument
@@ -105,17 +105,17 @@ function parse_with_getopt() {
     # -l 或 --long 选项后面是可接受的长选项，用逗号分开，冒号的意义同短选项。
     # -n 选项后接选项解析错误时提示的脚本名字
     OPTS=help,install:,source:,tools:,build:,verbose::,package:,package-tool:,system_update::,system-update::,base::,default::,macos::,qt::,rabbitcommon::,freerdp::,tigervnc::,libssh::,pcapplusplus::,libdatachannel::,QtService::,qtermwidget::,qtkeychain::,qftpserver::
-    
+
     # Parse arguments using getopt
     # -o: short options
-    # -l: long options  
+    # -l: long options
     # -n: script name for error messages
     ARGS=$(getopt -o h,v:: -l "$OPTS" -n "$(basename "$0")" -- "$@")
     if [ $? != 0 ]; then
         echo_error "Error: Command line argument parsing failed" >&2
         usage_long
     fi
-    
+
     # Set positional parameters to parsed arguments
     #将规范化后的命令行参数分配至位置参数（$1,$2,......)
     eval set -- "$ARGS"
@@ -345,7 +345,7 @@ function parse_with_getopt() {
             ;;
         esac
     done
-    
+
     # Handle remaining non-option arguments (if any)
     if [ $# -gt 0 ]; then
         echo_warn "Warning: Ignoring unknown arguments: $*" >&2
@@ -419,13 +419,13 @@ function validate_parameters() {
             break
         fi
     done
-    
+
     # If no actions and no packages specified, show error
     if [ $actions -eq 0 ] && [ -z "$PACKAGE" ]; then
         echo_warn "Warning: No operation specified" >&2
         #echo "Use '$0 --help' to see available options" >&2
     fi
-    
+
     # Validate boolean parameters
     for var in SYSTEM_UPDATE BASE_LIBS DEFAULT_LIBS QT FREERDP TIGERVNC \
                LIBSSH PCAPPLUSPLUS RabbitCommon libdatachannel \
@@ -436,7 +436,7 @@ function validate_parameters() {
             exit 1
         fi
     done
-    
+
     # Validate verbose mode
     if [ "$BUILD_VERBOSE" != "ON" ] && [ "$BUILD_VERBOSE" != "OFF" ]; then
         echo "Error: BUILD_VERBOSE must be ON or OFF" >&2
@@ -450,13 +450,16 @@ function system_update() {
         brew)
             brew update -q
             ;;
-        apt)
+        apt|apt-get)
             if [ "$BUILD_VERBOSE" = "ON" ]; then
                 apt update -y
             else
                 apt update -y -qq
             fi
             ;;
+        pacman)
+             pacman -Syu --noconfirm
+             ;;
         *)
             "$PACKAGE_TOOL" update -y
             ;;
@@ -579,6 +582,20 @@ function install_base() {
     if [ $MACOS -eq 1 ]; then
         package_install nasm autoconf automake libtool pkg-config doxygen zstd curl zlib gnutls
     fi
+
+    if [ "mingw" = "$DISTRO" ]; then
+        package_install mingw-w64-clang-x86_64-cmake \
+            mingw-w64-clang-x86_64-ninja \
+            mingw-w64-clang-x86_64-nsis \
+            mingw-w64-clang-x86_64-gcc \
+            mingw-w64-clang-x86_64-qt6 \
+            mingw-w64-clang-x86_64-zlib \
+            mingw-w64-clang-x86_64-openssl \
+            mingw-w64-clang-x86_64-git \
+            mingw-w64-clang-x86_64-cmark \
+            mingw-w64-clang-x86_64-libssh \
+            base-devel
+    fi
 }
 
 function install_default_depends() {
@@ -589,6 +606,18 @@ function install_default_depends() {
         ;;
     fedora)
         dnf builddep -y ${REPO_ROOT}/Package/rpm/rabbitremotecontrol.spec
+        ;;
+    mingw)
+        package_install mingw-w64-clang-x86_64-libvncserver \
+            mingw-w64-clang-x86_64-cyrus-sasl \
+            mingw-w64-clang-x86_64-pixman \
+            mingw-w64-clang-x86_64-libjpeg-turbo \
+            mingw-w64-clang-x86_64-libpng \
+            mingw-w64-clang-x86_64-yasm \
+            mingw-w64-clang-x86_64-openh264 \
+            mingw-w64-clang-x86_64-freerdp \
+            mingw-w64-clang-x86_64-qxmpp \
+            mingw-w64-clang-aarch64-qtkeychain
         ;;
     esac
 
@@ -713,8 +742,24 @@ function install_tigervnc() {
     popd
 }
 
+function install_ncap() {
+    echo_status "Install npcap ......"
+    pushd ${INSTALL_DIR}
+    if [ ! -d ${INSTALL_DIR}/npcap ]; then
+        # NOTE: 如何要修改版本号，需要同时修改后面打包部分和 Package\NSIS\Windows.nsi 中相应的版本
+        wget https://npcap.com/dist/npcap-sdk-1.16.zip
+        unzip -d npcap npcap-sdk-1.16.zip
+        wget https://npcap.com/dist/npcap-1.87.exe
+    fi
+    popd
+}
+
 function install_pcapplusplus() {
     echo_status "Install PcapPlusPlus ......"
+    if [ "mingw" = "$DISTRO" ]; then
+        install_ncap
+        pcapplusplus_para="-DPCAP_ROOT=${INSTALL_DIR}/npcap"
+    fi
     pushd "$SOURCE_DIR"
     if [ ! -d ${INSTALL_DIR}/${LIB_PATH}/cmake/pcapplusplus ]; then
         if [ ! -d PcapPlusPlus ]; then
@@ -722,12 +767,13 @@ function install_pcapplusplus() {
         fi
         cmake -E make_directory $BUILD_DEPEND_DIR/PcapPlusPlus
         pushd $BUILD_DEPEND_DIR/PcapPlusPlus
-        cmake -S $SOURCE_DIR/PcapPlusPlus -DCMAKE_BUILD_TYPE=Release $CMAKE_PARA \
-        -DCMAKE_VERBOSE_MAKEFILE=${BUILD_VERBOSE} \
+        cmake -S $SOURCE_DIR/PcapPlusPlus -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_VERBOSE_MAKEFILE=${BUILD_VERBOSE} $pcapplusplus_para $CMAKE_PARA \
             -DCMAKE_INSTALL_PREFIX=${INSTALL_DIR} \
             -DPCAPPP_BUILD_EXAMPLES=OFF \
             -DPCAPPP_BUILD_TESTS=OFF \
             -DPCAPPP_BUILD_TUTORIALS=OFF
+
         cmake --build . --config Release --parallel $(nproc)
         cmake --install . --config Release
         popd

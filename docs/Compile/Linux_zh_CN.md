@@ -1053,6 +1053,7 @@ CMake 使用参数 -DENABLE_UPDATE_TRANSLATIONS=ON 会自行产生资源文件�
     - [build_appimage.sh](../../Script/build_appimage.sh): 构建 AppImage 包。
       执行前，请设置环境变量。参见：[CMake 参数或者环境变量](#CMake-参数或者环境变量)
     - [build_termux.sh](../../Script/build_termun.sh): 在 termux 中构建
+    - [build_mingw.sh](../../Script/build_mingw.sh): 用 mingw 构建
   - 示例
     - 使用 build_linux.sh
 

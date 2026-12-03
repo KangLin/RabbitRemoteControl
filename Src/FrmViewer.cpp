@@ -708,11 +708,10 @@ bool CFrmViewer::event(QEvent *event)
 
 bool CFrmViewer::touchEvent(QTouchEvent* event)
 {
-    const QList<QTouchEvent::TouchPoint> touchPoints;
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-    touchPoints = event->points();
+    auto touchPoints = event->points();
 #else
-    touchPoints = event->touchPoints();
+    auto touchPoints = event->touchPoints();
 #endif
     for (const QTouchEvent::TouchPoint &touchPoint : touchPoints) {
         qDebug(logTouch) << "Touch Point ID:" << touchPoint.id()

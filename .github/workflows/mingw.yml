@@ -47,29 +47,6 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
-      - name: pacman
-        run: |
-          C:\msys64\usr\bin\pacman.exe -Syu --noconfirm
-          C:\msys64\usr\bin\pacman.exe -S --noconfirm ^
-            mingw-w64-clang-x86_64-cmake ^
-            mingw-w64-clang-x86_64-ninja ^
-            mingw-w64-clang-x86_64-nsis ^
-            mingw-w64-clang-x86_64-gcc ^
-            mingw-w64-clang-x86_64-qt6 ^
-            mingw-w64-clang-x86_64-zlib ^
-            mingw-w64-clang-x86_64-openssl ^
-            mingw-w64-clang-x86_64-libvncserver ^
-            mingw-w64-clang-x86_64-cyrus-sasl ^
-            mingw-w64-clang-x86_64-pixman ^
-            mingw-w64-clang-x86_64-libjpeg-turbo ^
-            mingw-w64-clang-x86_64-libpng ^
-            mingw-w64-clang-x86_64-yasm ^
-            mingw-w64-clang-x86_64-openh264 ^
-            mingw-w64-clang-x86_64-freerdp ^
-            mingw-w64-clang-x86_64-qxmpp ^
-            mingw-w64-clang-x86_64-cmark ^
-            mingw-w64-clang-x86_64-git base-devel
-
       - name: make_directory
         run: |
           cmake -E make_directory ${{env.BUILD_DIR}}
@@ -90,141 +67,23 @@ jobs:
         run: |
           git clone https://github.com/KangLin/RabbitCommon.git
 
-#    - name: Build FreeRDP
-#      working-directory: ${{env.SOURCE_DIR}}
-#      env:
-#        MSYSTEM: MINGW64
-#        PATH: ${{env.MSYSTEM_PREFIX}}\bin;C:\msys64\usr\bin
-#      run: |
-#       IF NOT EXIST ${{env.INSTALL_DIR}}\lib\cmake\FreeRDP3 (
-#            git clone https://github.com/FreeRDP/FreeRDP.git
-#            ;git clone https://github.com/KangLin/FreeRDP.git
-#            cd FreeRDP
-#            ;git checkout -b 0b16fcef18c9ec0f5ffb14c3d9357fe8acdf7658 0b16fcef18c9ec0f5ffb14c3d9357fe8acdf7658
-#            git submodule update --init --recursive
-#            cmake -E make_directory build
-#            cd build
-#            cmake .. ^
-#                -DCMAKE_BUILD_TYPE=${{matrix.BUILD_TYPE}} ^
-#                -DCMAKE_INSTALL_PREFIX="${{env.INSTALL_DIR}}" ^
-#                -DWITH_SERVER=ON ^
-#                -DCHANNEL_URBDRC=OFF ^
-#                -DUSE_UNWIND=OFF
-#            cmake --build . --config ${{matrix.BUILD_TYPE}}
-#            cmake --build . --config ${{matrix.BUILD_TYPE}} --target install
-#        )
-
-      - name: build RabbitVNC
-        if: false
-        env:
-          PATH: ${{env.MSYSTEM_PREFIX}}\bin;C:\msys64\usr\bin
-        working-directory: ${{env.SOURCE_DIR}}
-        run: |
-          IF NOT EXIST ${{env.INSTALL_DIR}}\lib\cmake\RabbitVNC (
-            git clone --depth=1 https://github.com/KangLin/RabbitVNC.git
-            cd RabbitVNC
-            cmake -E make_directory build
-            cd build
-            cmake .. -DCMAKE_BUILD_TYPE=${{matrix.BUILD_TYPE}} ^
-                  -DCMAKE_INSTALL_PREFIX=${{env.INSTALL_DIR}} ^
-                  -DBUILD_TESTS=OFF -DBUILD_VIEWER=OFF
-            cmake --build . --config ${{matrix.BUILD_TYPE}}
-            cmake --install . --config ${{matrix.BUILD_TYPE}} --strip
-          )
-
-      - name: build tigervnc
-        working-directory: ${{env.SOURCE_DIR}}
-        env:
-          PATH: ${{env.MSYSTEM_PREFIX}}\bin;C:\msys64\usr\bin
-        if: false
-        run: |
-          IF NOT EXIST ${{env.INSTALL_DIR}}\lib\cmake\tigervnc (
-            git clone --depth=1 https://github.com/KangLin/tigervnc.git
-            cd tigervnc
-            cmake -E make_directory build
-            cd build
-            cmake .. -DCMAKE_BUILD_TYPE=${{matrix.BUILD_TYPE}} ^
-                  -DCMAKE_INSTALL_PREFIX=${{env.INSTALL_DIR}} ^
-                  -DBUILD_TESTS=OFF -DBUILD_VIEWER=OFF ^
-                  -DCMAKE_POLICY_VERSION_MINIMUM=3.5
-            cmake --build . --config ${{matrix.BUILD_TYPE}}
-            cmake --install . --config ${{matrix.BUILD_TYPE}} --strip
-          )
-
-      - name: build libdatachannel
-        if: false
-        env:
-          PATH: ${{env.MSYSTEM_PREFIX}}\bin;C:\msys64\usr\bin
-        working-directory: ${{env.SOURCE_DIR}}
-        run: |
-          IF NOT EXIST ${{env.INSTALL_DIR}}\lib\cmake\LibDataChannel (
-            git clone -b v0.21.1 --depth=1 https://github.com/paullouisageneau/libdatachannel.git
-            cd libdatachannel
-            git submodule update --init --recursive
-            cmake -E make_directory build
-            cd build
-            cmake .. -DCMAKE_BUILD_TYPE=${{matrix.BUILD_TYPE}} ^
-                -DCMAKE_INSTALL_PREFIX=${{env.INSTALL_DIR}} ^
-                -DNO_EXAMPLES=ON -DNO_TESTS=ON -DNO_WEBSOCKET=ON
-            cmake --build . --config ${{matrix.BUILD_TYPE}}
-            cmake --install . --config ${{matrix.BUILD_TYPE}} --strip
-          )
-
-      - name: build QtService
-        if: false
-        env:
-          PATH: ${{env.MSYSTEM_PREFIX}}\bin;C:\msys64\usr\bin
-        working-directory: ${{env.SOURCE_DIR}}
-        run: |
-          IF NOT EXIST ${{env.INSTALL_DIR}}/lib/cmake/QtService (
-            git clone --depth=1 "https://github.com/KangLin/qt-solutions.git"
-            cd qt-solutions/qtservice
-            cmake -E make_directory build
-            cd build
-            cmake .. -DCMAKE_BUILD_TYPE=${{matrix.BUILD_TYPE}} ^
-                -DCMAKE_INSTALL_PREFIX=${{env.INSTALL_DIR}}
-            cmake --build . --config ${{matrix.BUILD_TYPE}}
-            cmake --install . --config ${{matrix.BUILD_TYPE}} --strip
-          )
-
-      - name: build RabbitRemoteControl
-        working-directory: ${{env.BUILD_DIR}}
+      - name: build with script
         env:
           RabbitCommon_ROOT: ${{env.SOURCE_DIR}}/RabbitCommon
           PATH: ${{env.MSYSTEM_PREFIX}}\bin;C:\msys64\usr\bin
+        #continue-on-error: true
         run: |
-          cmake ${{github.workspace}} ^
-            -DCMARK_SHARED=OFF ^
-            -DCMARK_TESTS=OFF ^
-            -DCMARK_STATIC=ON ^
-            -DCMAKE_BUILD_TYPE=${{matrix.BUILD_TYPE}} ^
-            -DCMAKE_INSTALL_PREFIX=${{env.BUILD_DIR}}/install ^
-            -DBUILD_FREERDP=ON ^
-            -DBUILD_LibVNCServer=ON ^
-            -DBUILD_RABBITVNC=OFF ^
-            -DRabbitVNC_DIR=${{env.INSTALL_DIR}}/lib/cmake/RabbitVNC ^
-            -Dtigervnc_DIR=${{env.INSTALL_DIR}}/lib/cmake ^
-            -DBUILD_SERVICE=OFF ^
-            -DCMAKE_PREFIX_PATH=${{env.INSTALL_DIR}}
-          cmake --build . --config ${{ matrix.BUILD_TYPE }}
+          bash.exe Script/build_linux.sh -v --mingw ^
+            --install=${{env.INSTALL_DIR}} ^
+            --source=${{env.SOURCE_DIR}} ^
+            --tools=${{env.TOOLS_DIR}} ^
+            --build=${{env.BUILD_DIR}}
+          echo "cp RabbitRemoteControl_Setup_${{env.RabbitRemoteControl_VERSION}}.exe RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_Mingw_Setup.exe"
+          cp RabbitRemoteControl_Setup_${{env.RabbitRemoteControl_VERSION}}.exe RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_Mingw_Setup.exe
 
-      - name: Package
-        if: false # ${{ matrix.BUILD_TYPE == 'Release' }}
-        working-directory: ${{env.BUILD_DIR}}
-        run: |
-          cmake --install . --config ${{matrix.BUILD_TYPE}} --strip
-          move /Y install\plugins\*crypto*.dll install\bin
-          move /Y install\plugins\*ssl*.dll install\bin
-          copy /Y ${{env.MSYSTEM_PREFIX}}\bin\*.dll install\bin
-          copy /Y ${{env.INSTALL_DIR}}\bin\*.dll install\bin
-          copy /Y ${{env.INSTALL_DIR}}\lib\*.dll install\bin
-          makensis ${{env.BUILD_DIR}}/Windows.nsi
-          md5sum RabbitRemoteControl_setup_${{env.RabbitRemoteControl_VERSION}}.exe > RabbitRemoteControl_setup_${{env.RabbitRemoteControl_VERSION}}.exe.md5
-
-#      - name: Update artifact
-#        if: ${{ matrix.BUILD_TYPE == 'Release' }}
-#        uses: actions/upload-artifact@v4
-#        with:
-#          name: ${{ env.artifact_name }}
-#          path: |
-#            ${{github.workspace}}/build/RabbitRemoteControl_Setup_${{env.RabbitRemoteControl_VERSION}}.exe
+      - name: Update artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.artifact_name }}
+          path: |
+            ${{github.workspace}}/RabbitRemoteControl_${{env.RabbitRemoteControl_VERSION}}_Mingw_Setup.exe

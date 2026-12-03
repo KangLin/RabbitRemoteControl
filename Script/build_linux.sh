@@ -58,6 +58,7 @@ Target options:
   --macos:              Build macOS
   --termux:             Build termux
   --lint:               Check with lint
+  --mingw:              Build with mingw for windows
 
 Other options:
   --qt=VERSION    Install Qt (can specify version)(only --appimage)
@@ -86,7 +87,7 @@ function parse_with_getopt() {
         # 后面没有冒号表示没有参数。后跟有一个冒号表示有参数。跟两个冒号表示有可选参数。
         # -l 或 --long 选项后面是可接受的长选项，用逗号分开，冒号的意义同短选项。
         # -n 选项后接选项解析错误时提示的脚本名字
-        OPTS=help,verbose::,docker::,deb::,rpm::,appimage::,macos::,termux::,docker-image:,docker-platform::,qt:,install:,source:,tools:,build:,lint::
+        OPTS=help,verbose::,docker::,deb::,rpm::,appimage::,macos::,termux::,mingw::,docker-image:,docker-platform::,qt:,install:,source:,tools:,build:,lint::
         ARGS=`getopt -o h,v:: -l $OPTS -n $(basename $0) -- "$@"`
         if [ $? != 0 ]; then
             echo_error "exec getopt fail: $?"
@@ -210,6 +211,15 @@ function parse_with_getopt() {
                 esac
                 shift 2
                 ;;
+            --mingw)
+                case $2 in
+                    "")
+                        MINGW=1;;
+                    *)
+                        MINGW=$2;;
+                esac
+                shift 2
+                ;;
             --qt)
                 case $2 in
                     "")
@@ -266,6 +276,7 @@ function show_configuration() {
         echo "  RPM Package: $RPM"
         echo "  AppImage Package: $APPIMAGE"
         echo "  Lint check: $LINT"
+        echo "  Mingw: $MINGW"
         echo ""
         echo "Component Installation:"
         echo "  Qt: $QT_VERSION"
@@ -283,10 +294,6 @@ function show_configuration() {
     echo "Repo folder: $REPO_ROOT"
     echo "Old folder: $OLD_CWD"
     echo "Current folder: `pwd`"
-    echo "SOURCE_DIR: $SOURCE_DIR"
-    echo "TOOLS_DIR: $TOOLS_DIR"
-    echo "INSTALL_DIR: $INSTALL_DIR"
-    echo "BUILD_DIR: $BUILD_DIR"
     echo "BUILD_LINUX_DIR: $BUILD_LINUX_DIR"
 }
 
@@ -477,8 +484,7 @@ function build_deb() {
         --verbose=${BUILD_VERBOSE}
 
     export CMAKE_CONFIG_PARAS="$CMAKE_CONFIG_PARAS -DINSTALL_LIBSSH=ON -DRABBIT_ENABLE_INSTALL_TARGETS=ON -DINSTALL_QTERMWIDGET=ON -DINSTALL_QFtpServer=ON"
-    ./build_package_deb.sh --install=${INSTALL_DIR} \
-        --verbose=${BUILD_VERBOSE}
+    ./build_package_deb.sh --install=${INSTALL_DIR} --verbose=${BUILD_VERBOSE}
 
     popd
 }
@@ -741,6 +747,22 @@ function build_termux() {
     popd
 }
 
+function build_mingw() {
+    echo_status "build windows nsis package with mingw ......"
+    pushd $REPO_ROOT/Script
+    ./build_depend.sh --system_update --base --default \
+        --rabbitcommon --qftpserver \
+        --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+
+    ./build_mingw.sh --install=${INSTALL_DIR} \
+        --source=${SOURCE_DIR} \
+        --tools=${TOOLS_DIR} \
+        --verbose=${BUILD_VERBOSE}
+    popd
+}
 
 ############## Process ##############
 
@@ -762,6 +784,7 @@ RPM=0
 APPIMAGE=0
 LINT=0
 TERMUX=0
+MINGW=0
 
 if [ -z "$QT_VERSION" ]; then
     QT_VERSION=6.10.3
@@ -828,4 +851,7 @@ if [ $LINT -eq 1 ]; then
 fi
 if [ $TERMUX -eq 1 ]; then
     build_termux
+fi
+if [ $MINGW -eq 1 ]; then
+    build_mingw
 fi

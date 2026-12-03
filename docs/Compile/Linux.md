@@ -873,6 +873,7 @@ After install sdk and runtime, Run again:
       Before executing, set environment variables.
       See: [CMake parameters or environment variable](#CMake-parameters-or-environment-variable)
     - [build_termux.sh](../../Script/build_termun.sh): build for termux
+    - [build_mingw.sh](../../Script/build_mingw.sh): build for mingw
   - example
     - Use build_linux.sh
     
