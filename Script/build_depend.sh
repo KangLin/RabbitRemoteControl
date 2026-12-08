@@ -697,7 +697,7 @@ function install_freerdp() {
     pushd "$SOURCE_DIR"
     if [ ! -d ${INSTALL_DIR}/lib/cmake/FreeRDP3 ]; then
         if [ ! -d FreeRDP ]; then
-            git clone -b 3.33.1 --depth=1 https://github.com/FreeRDP/FreeRDP.git
+            git clone -b 3.34.2 --depth=1 https://github.com/FreeRDP/FreeRDP.git
         fi
         cmake -E make_directory $BUILD_DEPEND_DIR/FreeRDP
         pushd $BUILD_DEPEND_DIR/FreeRDP
