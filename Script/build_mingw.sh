@@ -216,7 +216,7 @@ if [ -n "$MSYSTEM_PREFIX" ]; then
     if [ -f ${INSTALL_DIR}/npcap-1.87.exe ]; then
         cp ${INSTALL_DIR}/npcap-1.87.exe install/.
     fi
-    cp ${MSYSTEM_PREFIX}/bin/libc++.dll install/bin/.
+    cp ${MSYSTEM_PREFIX}/bin/*.dll install/bin/.
     makensis Windows.nsi
     cp RabbitRemoteControl_Setup_*.exe "$REPO_ROOT"/.
 fi

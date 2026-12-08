@@ -73,6 +73,7 @@ jobs:
           PATH: ${{env.MSYSTEM_PREFIX}}\bin;C:\msys64\usr\bin
         #continue-on-error: true
         run: |
+          pacman -Syu --noconfirm
           bash.exe Script/build_linux.sh -v --mingw ^
             --install=${{env.INSTALL_DIR}} ^
             --source=${{env.SOURCE_DIR}} ^
