@@ -68,6 +68,7 @@ int COperateWebBrowser::SetPluginParameters(CParameterPlugin *pPara)
 QDialog *COperateWebBrowser::OnOpenDialogSettings(QWidget *parent)
 {
     qDebug(log) << Q_FUNC_INFO;
+    Q_ASSERT(m_pWeb);
     return new CDlgSettings(m_pWeb->GetProfile(), &m_Parameter, parent);
 }
 

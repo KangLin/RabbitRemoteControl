@@ -20,6 +20,8 @@ CDlgSettings::CDlgSettings(QWebEngineProfile *pProfile,
     , m_pPara(para)
     , m_pSearchModel(nullptr)
 {
+    Q_ASSERT(pProfile);
+    Q_ASSERT(m_pPara);
     ui->setupUi(this);
     ui->leName->setText(m_pPara->GetName());
     ui->leHomeUrl->setText(m_pPara->GetHomeUrl());
@@ -37,11 +39,13 @@ CDlgSettings::CDlgSettings(QWebEngineProfile *pProfile,
     ui->cbPrintFinishedPrompt->setChecked(m_pPara->GetPromptPrintFinished());
 
     m_pSearchModel = new QStandardItemModel(this);
+    Q_ASSERT(m_pSearchModel);
     auto searchList = m_pPara->GetSearchEngineList();
     foreach(auto i, searchList)
     {
         QStandardItem* item = new QStandardItem(i);
-        m_pSearchModel->appendRow(item);
+        if(item)
+            m_pSearchModel->appendRow(item);
     }
     ui->lstSearchEngine->setModel(m_pSearchModel);
     int index = searchList.indexOf(m_pPara->GetSearchEngine());
@@ -50,18 +54,24 @@ CDlgSettings::CDlgSettings(QWebEngineProfile *pProfile,
     ui->lstSearchEngine->setCurrentIndex(indexModel);
 
     m_pRecordUI = new CParameterRecordUI(ui->tabWidget);
-    m_pRecordUI->SetParameter(&m_pPara->m_Record);
-    ui->tabWidget->addTab(m_pRecordUI, m_pRecordUI->windowIcon(), m_pRecordUI->windowTitle());
+    if(m_pRecordUI) {
+        m_pRecordUI->SetParameter(&m_pPara->m_Record);
+        ui->tabWidget->addTab(m_pRecordUI, m_pRecordUI->windowIcon(), m_pRecordUI->windowTitle());
+    }
 
     m_pMediaDevices = new CFrmMediaDevices(true, this);
-    m_pMediaDevices->SetParameter(&m_pPara->m_MediaDevices.m_Para);
-    ui->tabWidget->addTab(m_pMediaDevices, m_pMediaDevices->windowIcon(), m_pMediaDevices->windowTitle());
+    if(m_pMediaDevices) {
+        m_pMediaDevices->SetParameter(&m_pPara->m_MediaDevices.m_Para);
+        ui->tabWidget->addTab(m_pMediaDevices, m_pMediaDevices->windowIcon(), m_pMediaDevices->windowTitle());
+    }
 
 #if QT_VERSION > QT_VERSION_CHECK(6, 10, 0) && defined(HAVE_EXTENSION)
     CFrmExtensionManager* pExtension = new CFrmExtensionManager(pProfile);
-    ui->tabWidget->addTab(pExtension, pExtension->windowIcon(), pExtension->windowTitle());
+    if(pExtension)
+        ui->tabWidget->addTab(pExtension, pExtension->windowIcon(), pExtension->windowTitle());
     CFrmExtensionStore* pStore = new CFrmExtensionStore();
-    ui->tabWidget->addTab(pStore, pStore->windowIcon(), pStore->windowTitle());
+    if(pStore)
+        ui->tabWidget->addTab(pStore, pStore->windowIcon(), pStore->windowTitle());
 #endif
 }
 
@@ -85,18 +95,22 @@ void CDlgSettings::accept()
     m_pPara->SetPromptPrintFinished(ui->cbPrintFinishedPrompt->isChecked());
     auto index = ui->lstSearchEngine->currentIndex();
     if(index.isValid()) {
-        auto search = m_pSearchModel->item(index.row())->text();
-        m_pPara->SetSearchEngine(search);
+        if(m_pSearchModel) {
+            auto search = m_pSearchModel->item(index.row())->text();
+            m_pPara->SetSearchEngine(search);
+        }
     }
 
-    if(!m_pRecordUI->CheckValidity(true)) {
-        ui->tabWidget->setCurrentWidget(m_pRecordUI);
-        return;
-    }
+    if(m_pRecordUI) {
+        if(!m_pRecordUI->CheckValidity(true)) {
+            ui->tabWidget->setCurrentWidget(m_pRecordUI);
+            return;
+        }
 
-    int nRet = m_pRecordUI->Accept();
-    if(nRet)
-        return;
+        int nRet = m_pRecordUI->Accept();
+        if(nRet)
+            return;
+    }
 
     QDialog::accept();
 }
