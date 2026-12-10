@@ -113,6 +113,24 @@
     </message>
 </context>
 <context>
+    <name>CDlgScreenCapture</name>
+    <message>
+        <location filename="../../DlgScreenCapture.ui" line="14"/>
+        <source>Capture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgScreenCapture.ui" line="22"/>
+        <source>Screens:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgScreenCapture.ui" line="43"/>
+        <source>Windows:</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>CDlgSettings</name>
     <message>
         <location filename="../../DlgSettings.ui" line="24"/>
@@ -217,8 +235,212 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.cpp" line="115"/>
+        <location filename="../../DlgSettings.cpp" line="129"/>
         <source>Download folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CDlgWebAuth</name>
+    <message>
+        <location filename="../../DlgWebAuth.ui" line="14"/>
+        <source>Authenticate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.ui" line="42"/>
+        <source>Heading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.ui" line="58"/>
+        <source>Description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.ui" line="95"/>
+        <source>PIN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.ui" line="118"/>
+        <source>Confirm PIN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.ui" line="141"/>
+        <source>TextLabel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="97"/>
+        <source>Choose a Passkey</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="98"/>
+        <source>Which passkey do you want to use for </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="99"/>
+        <source>? </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="115"/>
+        <source>Ok</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="124"/>
+        <source>Use your security key with</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="127"/>
+        <source>Touch your security key again to complete the request.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="140"/>
+        <source>Next</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="149"/>
+        <source>PIN Required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="150"/>
+        <source>Enter the PIN for your security key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="155"/>
+        <source>New PIN Required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="156"/>
+        <source>Set new PIN for your security key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="158"/>
+        <source>Change PIN Required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="159"/>
+        <source>Change PIN for your security key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="170"/>
+        <source>Internal User Verification Locked </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="173"/>
+        <source>Wrong PIN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="176"/>
+        <source>Too Short</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="179"/>
+        <source>Invalid Characters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="182"/>
+        <source>Same as current PIN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="186"/>
+        <source> </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="187"/>
+        <source> attempts remaining</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="217"/>
+        <source>Something went wrong</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="221"/>
+        <source>Request Timeout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="224"/>
+        <source>Key not registered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="227"/>
+        <source>You already registered this device.Try again with device</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="233"/>
+        <source>The security key is locked because the wrong PIN was entered too many times.To unlock it, remove and reinsert it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="239"/>
+        <source>The security key is locked because the wrong PIN was entered too many times. You&apos;ll need to reset the security key.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="244"/>
+        <source>Authenticator removed during verification. Please reinsert and try again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="247"/>
+        <source>Authenticator doesn&apos;t have resident key support</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="250"/>
+        <source>Authenticator missing user verification</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="253"/>
+        <location filename="../../DlgWebAuth.cpp" line="256"/>
+        <source>Authenticator missing Large Blob support</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="259"/>
+        <source>Storage Full</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="262"/>
+        <source>User consent denied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="265"/>
+        <source>User Cancelled Request</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgWebAuth.cpp" line="278"/>
+        <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -600,6 +822,474 @@
     </message>
 </context>
 <context>
+    <name>CFrmExtensionManager</name>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.ui" line="14"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="50"/>
+        <source>Chrome Extension Manager</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.ui" line="20"/>
+        <source>toolBar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="69"/>
+        <source>Install Extension</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="72"/>
+        <source>Load Extension</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="75"/>
+        <source>Uninstall</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="77"/>
+        <source>Refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="79"/>
+        <source>Copy popup url to clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="81"/>
+        <source>Copy path to clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="83"/>
+        <source>Details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="85"/>
+        <source>Open Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="93"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="93"/>
+        <source>Enabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="93"/>
+        <source>Description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="94"/>
+        <source>Popup url</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="94"/>
+        <source>ID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="94"/>
+        <source>Path</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="307"/>
+        <source>Chrome Extension (*.crx);;All Files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="309"/>
+        <source>Install Chrome Extension</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="319"/>
+        <source>Load Chrome Extension</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="331"/>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="332"/>
+        <source>Please select an extension to uninstall</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="342"/>
+        <source>Confirm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="343"/>
+        <source>Do you want to uninstall &apos;%1&apos;?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="370"/>
+        <source>Extension Details:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="371"/>
+        <source>Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="372"/>
+        <source>Description:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="373"/>
+        <source>Enable:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="373"/>
+        <source>TRUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="373"/>
+        <source>FALSE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="374"/>
+        <source>ID:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="375"/>
+        <source>Popup url:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="376"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="454"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="460"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="474"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="484"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="490"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="504"/>
+        <source>Path:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="378"/>
+        <source>Extension Details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="385"/>
+        <source>Info</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="386"/>
+        <source>Developer tools for extensions not yet implemented</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="452"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="467"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="482"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="497"/>
+        <source>Successful</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="453"/>
+        <source>Successfully installed extension</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="458"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="472"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="488"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="502"/>
+        <source>Failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="459"/>
+        <source>Failed to install extension.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="461"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="475"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="491"/>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="505"/>
+        <source>Error:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="468"/>
+        <source>Successfully uninstalled extension</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="473"/>
+        <source>Failed to uninstall extension.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="483"/>
+        <source>Successfully loaded extension</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="489"/>
+        <source>Failed to load extension.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="498"/>
+        <source>Successfully unloaded extension</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionManager.cpp" line="503"/>
+        <source>Failed to unload extension.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CFrmExtensionStore</name>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="14"/>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="51"/>
+        <source>Chrome Extension Store</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="22"/>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="101"/>
+        <source>Search extensions...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="29"/>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="104"/>
+        <source>Search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="36"/>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="105"/>
+        <source>Popular</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="43"/>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="106"/>
+        <source>Recommended</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="76"/>
+        <source>Extension Details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="86"/>
+        <source>Select an extension to view details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="122"/>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="107"/>
+        <source>Download</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="129"/>
+        <source>Install from File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="136"/>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="109"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="143"/>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="110"/>
+        <source>Details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="150"/>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="111"/>
+        <source>Refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.ui" line="157"/>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="112"/>
+        <source>Clear Cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="84"/>
+        <source>Icon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="84"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="84"/>
+        <source>Version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="85"/>
+        <source>Rating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="85"/>
+        <source>Downloads</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="85"/>
+        <source>ID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="85"/>
+        <source>Status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="108"/>
+        <source>Install</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="115"/>
+        <source>Extension Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="365"/>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="386"/>
+        <source>Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="365"/>
+        <source>Please enter a search keyword</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="386"/>
+        <source>Please select an extension</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="398"/>
+        <source>Confirm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="399"/>
+        <source>Do you want to download &apos;%1&apos;?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="416"/>
+        <source>Error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="417"/>
+        <source>Extension manager not set</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="422"/>
+        <source>Chrome Extension (*.crx);;Extension Folder;;All Files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="424"/>
+        <source>Select Downloaded Extension</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="442"/>
+        <source>Info</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="442"/>
+        <source>All downloads cancelled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="479"/>
+        <source>Success</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="479"/>
+        <source>Cache cleared</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="525"/>
+        <source>Network Error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="526"/>
+        <source>Failed to connect to extension store</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="581"/>
+        <source>Not Installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="586"/>
+        <source>Installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="637"/>
+        <source>Install Now?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Extension/FrmExtensionStore.cpp" line="638"/>
+        <source>Do you want to install this extension now?</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>CFrmHistory</name>
     <message>
         <location filename="../../History/FrmHistory.ui" line="14"/>
@@ -734,7 +1424,7 @@
     </message>
     <message>
         <location filename="../../History/FrmHistory.cpp" line="261"/>
-        <location filename="../../History/FrmHistory.cpp" line="380"/>
+        <location filename="../../History/FrmHistory.cpp" line="381"/>
         <source>Properties</source>
         <translation type="unfinished"></translation>
     </message>
@@ -744,92 +1434,92 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="324"/>
-        <location filename="../../History/FrmHistory.cpp" line="347"/>
+        <location filename="../../History/FrmHistory.cpp" line="325"/>
+        <location filename="../../History/FrmHistory.cpp" line="348"/>
         <source>Delete the url</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="325"/>
+        <location filename="../../History/FrmHistory.cpp" line="326"/>
         <source>Are you sure you want to delete the url &quot;%1&quot;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="348"/>
+        <location filename="../../History/FrmHistory.cpp" line="349"/>
         <source>Are you sure you want to delete all url from &quot;%1&quot;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="374"/>
+        <location filename="../../History/FrmHistory.cpp" line="375"/>
         <source>Url:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="376"/>
+        <location filename="../../History/FrmHistory.cpp" line="377"/>
         <source>Visit Time:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="401"/>
+        <location filename="../../History/FrmHistory.cpp" line="402"/>
         <source>Delete the urls</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="402"/>
+        <location filename="../../History/FrmHistory.cpp" line="403"/>
         <source>Are you sure you want to delete the selected %1 urls?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="429"/>
-        <location filename="../../History/FrmHistory.cpp" line="439"/>
-        <location filename="../../History/FrmHistory.cpp" line="442"/>
-        <location filename="../../History/FrmHistory.cpp" line="448"/>
+        <location filename="../../History/FrmHistory.cpp" line="430"/>
+        <location filename="../../History/FrmHistory.cpp" line="440"/>
+        <location filename="../../History/FrmHistory.cpp" line="443"/>
+        <location filename="../../History/FrmHistory.cpp" line="449"/>
         <source>Import histories</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="431"/>
-        <location filename="../../History/FrmHistory.cpp" line="458"/>
+        <location filename="../../History/FrmHistory.cpp" line="432"/>
+        <location filename="../../History/FrmHistory.cpp" line="459"/>
         <source>JSON (*.json);; All files (*.*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="440"/>
+        <location filename="../../History/FrmHistory.cpp" line="441"/>
         <source>Successfully imported histories from JSON file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="443"/>
+        <location filename="../../History/FrmHistory.cpp" line="444"/>
         <source>Failed to import histories from JSON file: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../History/FrmHistory.cpp" line="449"/>
-        <location filename="../../History/FrmHistory.cpp" line="475"/>
-        <source>Invalid file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../History/FrmHistory.cpp" line="450"/>
         <location filename="../../History/FrmHistory.cpp" line="476"/>
+        <source>Invalid file: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../History/FrmHistory.cpp" line="451"/>
+        <location filename="../../History/FrmHistory.cpp" line="477"/>
         <source>Please use JSON or CSV file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="456"/>
-        <location filename="../../History/FrmHistory.cpp" line="465"/>
-        <location filename="../../History/FrmHistory.cpp" line="468"/>
-        <location filename="../../History/FrmHistory.cpp" line="474"/>
+        <location filename="../../History/FrmHistory.cpp" line="457"/>
+        <location filename="../../History/FrmHistory.cpp" line="466"/>
+        <location filename="../../History/FrmHistory.cpp" line="469"/>
+        <location filename="../../History/FrmHistory.cpp" line="475"/>
         <source>Export histories</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="466"/>
+        <location filename="../../History/FrmHistory.cpp" line="467"/>
         <source>Histories successfully exported to JSON file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../History/FrmHistory.cpp" line="469"/>
+        <location filename="../../History/FrmHistory.cpp" line="470"/>
         <source>Failed to export histories to JSON file: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -837,250 +1527,250 @@
 <context>
     <name>CFrmWebBrowser</name>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="102"/>
+        <location filename="../../FrmWebBrowser.cpp" line="104"/>
         <source>Back</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="112"/>
+        <location filename="../../FrmWebBrowser.cpp" line="114"/>
         <source>Forward</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="122"/>
+        <location filename="../../FrmWebBrowser.cpp" line="124"/>
         <source>Refresh</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="136"/>
+        <location filename="../../FrmWebBrowser.cpp" line="138"/>
         <source>go</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="195"/>
+        <location filename="../../FrmWebBrowser.cpp" line="197"/>
         <source>Add tab page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="207"/>
+        <location filename="../../FrmWebBrowser.cpp" line="209"/>
         <source>Download Manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="268"/>
+        <location filename="../../FrmWebBrowser.cpp" line="270"/>
         <source>Operate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="313"/>
-        <location filename="../../FrmWebBrowser.cpp" line="322"/>
+        <location filename="../../FrmWebBrowser.cpp" line="315"/>
+        <location filename="../../FrmWebBrowser.cpp" line="324"/>
         <source>New page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="618"/>
+        <location filename="../../FrmWebBrowser.cpp" line="620"/>
         <source>Stop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="789"/>
+        <location filename="../../FrmWebBrowser.cpp" line="791"/>
         <source>History</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="630"/>
+        <location filename="../../FrmWebBrowser.cpp" line="632"/>
         <source>Add incognito tab</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="193"/>
+        <location filename="../../FrmWebBrowser.cpp" line="195"/>
         <source>Add bookmark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="640"/>
+        <location filename="../../FrmWebBrowser.cpp" line="642"/>
         <source>Add window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="647"/>
+        <location filename="../../FrmWebBrowser.cpp" line="649"/>
         <source>Add Incognito Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="656"/>
+        <location filename="../../FrmWebBrowser.cpp" line="658"/>
         <source>&amp;Find</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="669"/>
+        <location filename="../../FrmWebBrowser.cpp" line="671"/>
         <source>Find</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="670"/>
+        <location filename="../../FrmWebBrowser.cpp" line="672"/>
         <source>Find:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="678"/>
-        <location filename="../../FrmWebBrowser.cpp" line="686"/>
+        <location filename="../../FrmWebBrowser.cpp" line="680"/>
+        <location filename="../../FrmWebBrowser.cpp" line="688"/>
         <source>&quot;%1&quot; not found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="680"/>
+        <location filename="../../FrmWebBrowser.cpp" line="682"/>
         <source>&quot;%1&quot; found: %2/%3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="696"/>
+        <location filename="../../FrmWebBrowser.cpp" line="698"/>
         <source>Find &amp;Next</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="707"/>
+        <location filename="../../FrmWebBrowser.cpp" line="709"/>
         <source>Find &amp;Previous</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="719"/>
         <location filename="../../FrmWebBrowser.cpp" line="721"/>
-        <location filename="../../FrmWebBrowser.cpp" line="722"/>
+        <location filename="../../FrmWebBrowser.cpp" line="723"/>
+        <location filename="../../FrmWebBrowser.cpp" line="724"/>
         <source>Original</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="730"/>
         <location filename="../../FrmWebBrowser.cpp" line="732"/>
-        <location filename="../../FrmWebBrowser.cpp" line="733"/>
+        <location filename="../../FrmWebBrowser.cpp" line="734"/>
+        <location filename="../../FrmWebBrowser.cpp" line="735"/>
         <source>Zoom in</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="743"/>
         <location filename="../../FrmWebBrowser.cpp" line="745"/>
-        <location filename="../../FrmWebBrowser.cpp" line="746"/>
+        <location filename="../../FrmWebBrowser.cpp" line="747"/>
+        <location filename="../../FrmWebBrowser.cpp" line="748"/>
         <source>Zoom out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="759"/>
+        <location filename="../../FrmWebBrowser.cpp" line="761"/>
         <source>Print</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="764"/>
+        <location filename="../../FrmWebBrowser.cpp" line="766"/>
         <source>Print to PDF</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="784"/>
+        <location filename="../../FrmWebBrowser.cpp" line="786"/>
         <source>Bookmark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="788"/>
+        <location filename="../../FrmWebBrowser.cpp" line="790"/>
         <source>Manage Bookmark </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="793"/>
         <location filename="../../FrmWebBrowser.cpp" line="795"/>
+        <location filename="../../FrmWebBrowser.cpp" line="797"/>
         <source>Capture page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="797"/>
         <location filename="../../FrmWebBrowser.cpp" line="799"/>
+        <location filename="../../FrmWebBrowser.cpp" line="801"/>
         <source>Capture full page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="800"/>
-        <location filename="../../FrmWebBrowser.cpp" line="803"/>
-        <location filename="../../FrmWebBrowser.cpp" line="1240"/>
+        <location filename="../../FrmWebBrowser.cpp" line="802"/>
+        <location filename="../../FrmWebBrowser.cpp" line="805"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1242"/>
         <source>Record</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="881"/>
+        <location filename="../../FrmWebBrowser.cpp" line="883"/>
         <source>Web browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1095"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1097"/>
         <source>Print to PDF finished</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1135"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1137"/>
         <source>Fail: Save capture page to the file: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1140"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1142"/>
         <source>Save capture page to the file：</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1177"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1179"/>
         <source>Fail: capture full page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1181"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1183"/>
         <source>Capture full page to</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1207"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1209"/>
         <source>Start capture full page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1213"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1215"/>
         <source>Stop record</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1226"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1228"/>
         <source>Fail record web page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1237"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1239"/>
         <source>Start record web page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1247"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1249"/>
         <source>Record web page is stopped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="770"/>
-        <location filename="../../FrmWebBrowser.cpp" line="774"/>
+        <location filename="../../FrmWebBrowser.cpp" line="772"/>
+        <location filename="../../FrmWebBrowser.cpp" line="776"/>
         <source>Inspector</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1070"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1072"/>
         <source>Print finished</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1071"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1073"/>
         <source>Successfully printed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1096"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1098"/>
         <source>Successfully printed to PDF.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../FrmWebBrowser.cpp" line="1097"/>
+        <location filename="../../FrmWebBrowser.cpp" line="1099"/>
         <source>PDF file: </source>
         <translation type="unfinished"></translation>
     </message>
@@ -1241,7 +1931,7 @@ Visit Time: %3</source>
 <context>
     <name>COperateWebBrowser</name>
     <message>
-        <location filename="../../OperateWebBrowser.cpp" line="85"/>
+        <location filename="../../OperateWebBrowser.cpp" line="86"/>
         <source>&quot;%1&quot; operations</source>
         <translation type="unfinished"></translation>
     </message>

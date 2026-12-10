@@ -25,34 +25,44 @@
         <translation>Nome:</translation>
     </message>
     <message>
-        <location filename="../../DlgPlayer.ui" line="165"/>
+        <location filename="../../DlgPlayer.ui" line="78"/>
         <source>Browse</source>
         <translation>Procurar</translation>
     </message>
     <message>
-        <location filename="../../DlgPlayer.ui" line="187"/>
+        <location filename="../../DlgPlayer.ui" line="95"/>
+        <source>Hide play toolbar when full Screen(0: disable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgPlayer.ui" line="108"/>
+        <source>S</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgPlayer.ui" line="129"/>
         <source>Enable subtitle</source>
         <translation>Habilitar subtítulos</translation>
     </message>
     <message>
-        <location filename="../../DlgPlayer.ui" line="62"/>
+        <location filename="../../DlgPlayer.ui" line="138"/>
         <source>Audio input</source>
         <translation>Entrada de áudio</translation>
     </message>
     <message>
-        <location filename="../../DlgPlayer.ui" line="76"/>
-        <location filename="../../DlgPlayer.ui" line="116"/>
+        <location filename="../../DlgPlayer.ui" line="152"/>
+        <location filename="../../DlgPlayer.ui" line="192"/>
         <source>Muted</source>
         <translation>Mudo</translation>
     </message>
     <message>
-        <location filename="../../DlgPlayer.ui" line="83"/>
-        <location filename="../../DlgPlayer.ui" line="123"/>
+        <location filename="../../DlgPlayer.ui" line="159"/>
+        <location filename="../../DlgPlayer.ui" line="199"/>
         <source>Volume:</source>
         <translation>Volume:</translation>
     </message>
     <message>
-        <location filename="../../DlgPlayer.ui" line="102"/>
+        <location filename="../../DlgPlayer.ui" line="178"/>
         <source>Audio output</source>
         <translation>Saída de áudio</translation>
     </message>
@@ -67,32 +77,32 @@
         <translation>URL</translation>
     </message>
     <message>
-        <location filename="../../DlgPlayer.cpp" line="103"/>
+        <location filename="../../DlgPlayer.cpp" line="109"/>
         <source>The url is empty. please set!</source>
         <translation>O URL está vazio. Por favor, insira-o!</translation>
     </message>
     <message>
-        <location filename="../../DlgPlayer.cpp" line="104"/>
+        <location filename="../../DlgPlayer.cpp" line="110"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location filename="../../DlgPlayer.cpp" line="124"/>
+        <location filename="../../DlgPlayer.cpp" line="130"/>
         <source>Camera: </source>
         <translation>Câmera: </translation>
     </message>
     <message>
-        <location filename="../../DlgPlayer.cpp" line="131"/>
+        <location filename="../../DlgPlayer.cpp" line="137"/>
         <source>Url: </source>
         <translation>URL: </translation>
     </message>
     <message>
-        <location filename="../../DlgPlayer.cpp" line="186"/>
+        <location filename="../../DlgPlayer.cpp" line="194"/>
         <source>Media files(* wmv *.aac *.WebM *.mtk *.ogg *.mp4 *.mov *.avi);;All files(*.*)</source>
         <translation>Arquivos de mídia (* wmv *.aac *. WebM *.mtk *.ogg *.mp4 *.mov *.avi);;Todos os arquivos (*.*)</translation>
     </message>
     <message>
-        <location filename="../../DlgPlayer.cpp" line="188"/>
+        <location filename="../../DlgPlayer.cpp" line="196"/>
         <source>Open file</source>
         <translation>Abrir arquivo</translation>
     </message>
@@ -100,59 +110,59 @@
 <context>
     <name>CFrmPlayer</name>
     <message>
-        <location filename="../../FrmPlayer.cpp" line="39"/>
-        <location filename="../../FrmPlayer.cpp" line="247"/>
+        <location filename="../../FrmPlayer.cpp" line="111"/>
+        <location filename="../../FrmPlayer.cpp" line="335"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../../FrmPlayer.cpp" line="46"/>
+        <location filename="../../FrmPlayer.cpp" line="118"/>
         <source>pause</source>
         <translation>Pausar</translation>
     </message>
     <message>
-        <location filename="../../FrmPlayer.cpp" line="51"/>
+        <location filename="../../FrmPlayer.cpp" line="123"/>
         <source>Backward</source>
         <translation>Retroceder</translation>
     </message>
     <message>
-        <location filename="../../FrmPlayer.cpp" line="73"/>
+        <location filename="../../FrmPlayer.cpp" line="145"/>
         <source>Forward</source>
         <translation>Avançar</translation>
     </message>
     <message>
-        <location filename="../../FrmPlayer.cpp" line="86"/>
+        <location filename="../../FrmPlayer.cpp" line="158"/>
         <source>ScreenShot</source>
         <translation>Captura de tela</translation>
     </message>
     <message>
-        <location filename="../../FrmPlayer.cpp" line="91"/>
+        <location filename="../../FrmPlayer.cpp" line="163"/>
         <source>Record pause</source>
         <translation>Pausar gravação</translation>
     </message>
     <message>
-        <location filename="../../FrmPlayer.cpp" line="96"/>
+        <location filename="../../FrmPlayer.cpp" line="168"/>
         <source>Record</source>
         <translation>Gravar</translation>
     </message>
     <message>
-        <location filename="../../FrmPlayer.cpp" line="107"/>
+        <location filename="../../FrmPlayer.cpp" line="179"/>
         <source>Settings</source>
         <translation>Configurações</translation>
     </message>
     <message>
-        <location filename="../../FrmPlayer.cpp" line="110"/>
-        <location filename="../../FrmPlayer.cpp" line="157"/>
+        <location filename="../../FrmPlayer.cpp" line="182"/>
+        <location filename="../../FrmPlayer.cpp" line="235"/>
         <source>Audio</source>
         <translation>Áudio</translation>
     </message>
     <message>
-        <location filename="../../FrmPlayer.cpp" line="154"/>
+        <location filename="../../FrmPlayer.cpp" line="232"/>
         <source>Muted</source>
         <translation>Mudo</translation>
     </message>
     <message>
-        <location filename="../../FrmPlayer.cpp" line="235"/>
+        <location filename="../../FrmPlayer.cpp" line="322"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
@@ -160,33 +170,33 @@
 <context>
     <name>COperatePlayer</name>
     <message>
-        <location filename="../../OperatePlayer.cpp" line="53"/>
+        <location filename="../../OperatePlayer.cpp" line="54"/>
         <source>Record</source>
         <translation>Gravar</translation>
     </message>
     <message>
-        <location filename="../../OperatePlayer.cpp" line="60"/>
+        <location filename="../../OperatePlayer.cpp" line="61"/>
         <source>Record pause</source>
         <translation>Pausar gravação</translation>
     </message>
     <message>
-        <location filename="../../OperatePlayer.cpp" line="69"/>
+        <location filename="../../OperatePlayer.cpp" line="70"/>
         <source>ScreenShot</source>
         <translation>Captura de tela</translation>
     </message>
     <message>
-        <location filename="../../OperatePlayer.cpp" line="122"/>
-        <location filename="../../OperatePlayer.cpp" line="145"/>
+        <location filename="../../OperatePlayer.cpp" line="123"/>
+        <location filename="../../OperatePlayer.cpp" line="146"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../../OperatePlayer.cpp" line="133"/>
+        <location filename="../../OperatePlayer.cpp" line="134"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
     <message>
-        <location filename="../../OperatePlayer.cpp" line="160"/>
+        <location filename="../../OperatePlayer.cpp" line="161"/>
         <source>pause</source>
         <translation>Pausar</translation>
     </message>

@@ -12,8 +12,8 @@
 <context>
     <name>CFavoriteView</name>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="129"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="432"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="134"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="437"/>
         <source>New group</source>
         <translation>Novo grupo</translation>
     </message>
@@ -24,139 +24,139 @@
         <translation>Ferramentas</translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="93"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="98"/>
         <source>Show tool bar</source>
         <translation type="unfinished">Mostrar barra de ferramentas</translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="107"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="112"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="138"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="402"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="143"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="407"/>
         <source>Edit</source>
         <translation type="unfinished">Editar</translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="147"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="418"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="152"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="423"/>
         <source>Delete</source>
         <translation type="unfinished">Remover</translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="157"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="162"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="165"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="170"/>
         <source>Export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="174"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="179"/>
         <source>Refresh</source>
         <translation type="unfinished">Atualizar</translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="273"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="278"/>
         <source>Root</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="294"/>
         <location filename="../../Favorite/FavoriteView.cpp" line="299"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="304"/>
         <source>Add favorite</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="295"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="300"/>
         <source>&quot;%1&quot; already exists in &quot;%2&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="300"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="305"/>
         <source>&quot;%1&quot; already exists, do you want to move it to &quot;%2&quot;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="402"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="407"/>
         <source>Enter the modified name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="418"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="423"/>
         <source>Will be delete &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="458"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="478"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="463"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="483"/>
         <source>Import favorite</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="460"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="489"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="465"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="494"/>
         <source>JSON (*.json)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="468"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="496"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="582"/>
-        <source>Success</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="469"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="582"/>
-        <source>Successfully imported favorite from JSON file: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="471"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="499"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="584"/>
-        <source>Failed to import favorite from JSON file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../Favorite/FavoriteView.cpp" line="473"/>
         <location filename="../../Favorite/FavoriteView.cpp" line="501"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="586"/>
-        <source>Error: </source>
+        <location filename="../../Favorite/FavoriteView.cpp" line="587"/>
+        <source>Success</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../Favorite/FavoriteView.cpp" line="474"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="502"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="506"/>
         <location filename="../../Favorite/FavoriteView.cpp" line="587"/>
-        <source>Failure</source>
+        <source>Successfully imported favorite from JSON file: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Favorite/FavoriteView.cpp" line="476"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="504"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="589"/>
+        <source>Failed to import favorite from JSON file: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Favorite/FavoriteView.cpp" line="478"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="506"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="591"/>
+        <source>Error: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../Favorite/FavoriteView.cpp" line="479"/>
         <location filename="../../Favorite/FavoriteView.cpp" line="507"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="511"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="592"/>
+        <source>Failure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Favorite/FavoriteView.cpp" line="484"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="512"/>
         <source>Invalid file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="480"/>
-        <location filename="../../Favorite/FavoriteView.cpp" line="508"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="485"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="513"/>
         <source>Please use JSON file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="487"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="492"/>
         <source>Export favorite</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="497"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="502"/>
         <source>Favorite successfully exported to JSON file: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -166,7 +166,7 @@
         <translation>Favoritos</translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="117"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="122"/>
         <source>Open settings and Start</source>
         <translation>Editar e Iniciar</translation>
     </message>
@@ -183,7 +183,7 @@
         <translation type="vanished">Entrada</translation>
     </message>
     <message>
-        <location filename="../../Favorite/FavoriteView.cpp" line="432"/>
+        <location filename="../../Favorite/FavoriteView.cpp" line="437"/>
         <source>Input group name</source>
         <translation>Digite o nome do grupo</translation>
     </message>
@@ -199,29 +199,29 @@
 <context>
     <name>CFrmActive</name>
     <message>
-        <location filename="../../FrmActive.cpp" line="33"/>
+        <location filename="../../FrmActive.cpp" line="32"/>
         <source>Activity list</source>
         <translation>Atividades</translation>
     </message>
     <message>
+        <location filename="../../FrmActive.cpp" line="62"/>
         <location filename="../../FrmActive.cpp" line="63"/>
-        <location filename="../../FrmActive.cpp" line="64"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../../FrmActive.cpp" line="69"/>
+        <location filename="../../FrmActive.cpp" line="68"/>
         <source>Add to favorite</source>
         <translation>Adicionar aos favoritos</translation>
     </message>
     <message>
-        <location filename="../../FrmActive.cpp" line="78"/>
-        <location filename="../../FrmActive.cpp" line="86"/>
+        <location filename="../../FrmActive.cpp" line="77"/>
+        <location filename="../../FrmActive.cpp" line="85"/>
         <source>Tools</source>
         <translation>Ferramentas</translation>
     </message>
     <message>
-        <location filename="../../FrmActive.cpp" line="89"/>
+        <location filename="../../FrmActive.cpp" line="88"/>
         <source>Show tool bar</source>
         <translation>Mostrar barra de ferramentas</translation>
     </message>
@@ -450,78 +450,78 @@
         <translation type="unfinished">Mostrar barra de ferramentas</translation>
     </message>
     <message>
-        <location filename="../../Recent/FrmRecent.cpp" line="329"/>
-        <location filename="../../Recent/FrmRecent.cpp" line="437"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="334"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="442"/>
         <source>Warning</source>
         <translation type="unfinished">Aviso</translation>
     </message>
     <message>
-        <location filename="../../Recent/FrmRecent.cpp" line="330"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="335"/>
         <source>The file is exists. whether to overwrite it?
 File: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Recent/FrmRecent.cpp" line="438"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="443"/>
         <source>The file is exists. whether to overwrite it? If select No, please modify the name.</source>
         <translation type="unfinished">O arquivo já existe. Devo substituí-lo? Se selecionar Não, modifique o nome.</translation>
     </message>
     <message>
-        <location filename="../../Recent/FrmRecent.cpp" line="574"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="579"/>
         <source>Import recent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Recent/FrmRecent.cpp" line="576"/>
-        <location filename="../../Recent/FrmRecent.cpp" line="602"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="581"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="607"/>
         <source>JSON (*.json)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../Recent/FrmRecent.cpp" line="584"/>
-        <location filename="../../Recent/FrmRecent.cpp" line="609"/>
-        <location filename="../../Recent/FrmRecent.cpp" line="669"/>
-        <source>Success</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../Recent/FrmRecent.cpp" line="585"/>
-        <location filename="../../Recent/FrmRecent.cpp" line="670"/>
-        <source>Successfully imported recent from json file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../Recent/FrmRecent.cpp" line="587"/>
-        <location filename="../../Recent/FrmRecent.cpp" line="673"/>
-        <source>Failed to import recent from json file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../Recent/FrmRecent.cpp" line="589"/>
         <location filename="../../Recent/FrmRecent.cpp" line="614"/>
-        <location filename="../../Recent/FrmRecent.cpp" line="675"/>
-        <source>Error: </source>
+        <location filename="../../Recent/FrmRecent.cpp" line="674"/>
+        <source>Success</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../Recent/FrmRecent.cpp" line="590"/>
-        <location filename="../../Recent/FrmRecent.cpp" line="615"/>
-        <location filename="../../Recent/FrmRecent.cpp" line="676"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="675"/>
+        <source>Successfully imported recent from json file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Recent/FrmRecent.cpp" line="592"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="678"/>
+        <source>Failed to import recent from json file: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Recent/FrmRecent.cpp" line="594"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="619"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="680"/>
+        <source>Error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../Recent/FrmRecent.cpp" line="595"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="620"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="681"/>
         <source>Failure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Recent/FrmRecent.cpp" line="612"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="617"/>
         <source>Failed to export recent to json file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Recent/FrmRecent.cpp" line="600"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="605"/>
         <source>Export recent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Recent/FrmRecent.cpp" line="610"/>
+        <location filename="../../Recent/FrmRecent.cpp" line="615"/>
         <source>Successfully exported recent to json file</source>
         <translation type="unfinished"></translation>
     </message>

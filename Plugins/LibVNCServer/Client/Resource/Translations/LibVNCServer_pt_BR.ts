@@ -4,46 +4,46 @@
 <context>
     <name>CBackendLibVNCServer</name>
     <message>
-        <location filename="../../BackendLibVNCServer.cpp" line="83"/>
+        <location filename="../../BackendLibVNCServer.cpp" line="84"/>
         <source>Protocol version error</source>
         <translation>Erro de versão do protocolo</translation>
     </message>
     <message>
-        <location filename="../../BackendLibVNCServer.cpp" line="84"/>
-        <location filename="../../BackendLibVNCServer.cpp" line="164"/>
-        <location filename="../../BackendLibVNCServer.cpp" line="179"/>
-        <location filename="../../BackendLibVNCServer.cpp" line="983"/>
-        <location filename="../../BackendLibVNCServer.cpp" line="1019"/>
+        <location filename="../../BackendLibVNCServer.cpp" line="85"/>
+        <location filename="../../BackendLibVNCServer.cpp" line="165"/>
+        <location filename="../../BackendLibVNCServer.cpp" line="180"/>
+        <location filename="../../BackendLibVNCServer.cpp" line="721"/>
+        <location filename="../../BackendLibVNCServer.cpp" line="757"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location filename="../../BackendLibVNCServer.cpp" line="162"/>
+        <location filename="../../BackendLibVNCServer.cpp" line="163"/>
         <source>The server is empty, please input it</source>
         <translation>O servidor está vazio, insira-o</translation>
     </message>
     <message>
-        <location filename="../../BackendLibVNCServer.cpp" line="176"/>
+        <location filename="../../BackendLibVNCServer.cpp" line="177"/>
         <source>Fail: Connect to %1:%2</source>
         <translation>Falha: Conexão a %1:%2</translation>
     </message>
     <message>
-        <location filename="../../BackendLibVNCServer.cpp" line="967"/>
+        <location filename="../../BackendLibVNCServer.cpp" line="705"/>
         <source>Will connect to local socket server: %1:%2</source>
         <translation>Conectará ao servidor de soquete local: %1:%2</translation>
     </message>
     <message>
-        <location filename="../../BackendLibVNCServer.cpp" line="976"/>
+        <location filename="../../BackendLibVNCServer.cpp" line="714"/>
         <source>Fail: Connect to %1:%2 &lt;- %3:%4 &lt;- %5:%6</source>
         <translation>Falha: Conexão a %1:%2 &lt;- %3:%4 &lt;- %5:%6</translation>
     </message>
     <message>
-        <location filename="../../BackendLibVNCServer.cpp" line="1007"/>
+        <location filename="../../BackendLibVNCServer.cpp" line="745"/>
         <source>Will connect to local socket server: </source>
         <translation>Conectará ao servidor de soquete local: </translation>
     </message>
     <message>
-        <location filename="../../BackendLibVNCServer.cpp" line="1014"/>
+        <location filename="../../BackendLibVNCServer.cpp" line="752"/>
         <source>Fail: Connect to %1:%2 with %3</source>
         <translation>Falha: Conexão a %1:%2 com %3</translation>
     </message>
