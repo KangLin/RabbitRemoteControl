@@ -625,7 +625,7 @@ int MainWindow::Initial()
         ShowMessageInSplashScreen(tr("Process command line parameters ......"));
         QCommandLineParser parser;
         parser.parse(qApp->arguments());
-        if(!parser.positionalArguments().isEmpty())
+        if(!parser.positionalArguments().isEmpty()) {
             foreach(auto file, parser.positionalArguments()) {
                 QUrl url(file);
                 if(url.scheme() == "rrc") {
@@ -642,7 +642,7 @@ int MainWindow::Initial()
                     slotOpenFile(file);
                 }
             }
-
+        }
         slotInformation(tr("Ready"));
 
         return nRet;

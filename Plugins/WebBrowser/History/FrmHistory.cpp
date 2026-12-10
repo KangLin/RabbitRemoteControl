@@ -280,7 +280,8 @@ void CFrmHistory::slotCustomContextMenuRequested(const QPoint &pos)
         QIcon::fromTheme("edit-clear"), tr("Clear all urls"));
     if(clearAllAction)
         connect(clearAllAction, &QAction::triggered, this, [&]() {
-            if(m_pModelHistory->removeRows(0, m_pModelHistory->rowCount()));
+            if(!m_pModelHistory->removeRows(0, m_pModelHistory->rowCount()))
+                qCritical(log) << "Failed: Remove rows";
         });
 
     // 设置菜单

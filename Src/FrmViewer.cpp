@@ -714,15 +714,15 @@ bool CFrmViewer::touchEvent(QTouchEvent* event)
     auto touchPoints = event->touchPoints();
 #endif
     for (const QTouchEvent::TouchPoint &touchPoint : touchPoints) {
-        qDebug(logTouch) << "Touch Point ID:" << touchPoint.id()
-            << "State:" << touchPoint.state()
-            << "Position:" << touchPoint.pos();
         QPointF pos;
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
         pos = touchPoint.position();
 #else
         pos = touchPoint.pos();
 #endif
+        qDebug(logTouch) << "Touch Point ID:" << touchPoint.id()
+            << "State:" << touchPoint.state()
+                         << "Position:" << pos;
         switch (touchPoint.state()) {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
         case QEventPoint::Pressed:

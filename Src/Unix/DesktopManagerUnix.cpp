@@ -14,6 +14,7 @@
 #endif
 #include "DesktopManagerUnix.h"
 #include "ParameterPlugin.h"
+#include "RabbitCommonDir.h"
 
 static Q_LOGGING_CATEGORY(log, "Plugin.Hook.DesktopManager.Unix")
 
@@ -26,8 +27,8 @@ CDesktopManagerUnix::CDesktopManagerUnix(CParameterPlugin *para, QObject *parent
     qDebug(log) << "Desktop environment:" << m_desktopEnv;
 
     // 设置备份路径
-    QString tempDir = QStandardPaths::writableLocation(QStandardPaths::TempLocation)
-                      + "/Rabbit/RabbitRemoteControl/Backup";
+    QString tempDir = RabbitCommon::CDir::Instance()->GetDirTemp()
+                      + QDir::separator() + "Backup";
     QDir d(tempDir);
     if(!d.exists())
         if(!d.mkpath(tempDir))
