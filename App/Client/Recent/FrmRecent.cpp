@@ -711,6 +711,8 @@ bool CFrmRecent::eventFilter(QObject *watched, QEvent *event)
 
 void CFrmRecent::slotShortCut()
 {
+    if(!m_pTableView || !m_pToolBar || !m_pDockTitleBar)
+        return;
     if(m_ParameterApp.GetReceiveShortCut()) {
         setFocusPolicy(Qt::WheelFocus);
         m_pToolBar->setFocusPolicy(Qt::WheelFocus);
