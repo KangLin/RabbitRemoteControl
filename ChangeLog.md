@@ -83,8 +83,9 @@
       So, the fullscreen toolbar was refactored to be a child window of the main window,
       and `raise()` is used to keep it on top.
   - Plugins
-    - FreeRDP: fix get text bug in clipboard.
-      BUG Description: There's an NULL at the end of the string
+    - FreeRDP:
+      - fix get text bug in clipboard. The bug description: There's an NULL at the end of the string
+      - Refactor FreeRDP clipboard
 
 ### v0.0.36
 - Client:

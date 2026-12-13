@@ -35,7 +35,7 @@
 - Qt
   - Qt 官方发行版本：https://download.qt.io/official_releases/qt/  
     当前使用版本：Qt 6.10.3
-    - 则需要设置环境变量（或者 CMAKE 参数）： QT_ROOT、Qt6_DIR 或者 Qt6_DIR
+    - 则需要设置环境变量（或者 CMAKE 参数）： QT_ROOT 或者 Qt6_DIR
       - 环境变量
 
             export QT_ROOT=Qt 安装位置
@@ -52,7 +52,7 @@
             cmake -DQT_ROOT=[Qt 安装位置] -DQt5_DIR=[Qt 安装位置] ......
 
   - IDE：Qt Creator。建议使用 v5.0.2 及以后版本，以前版本对 CMake 支持不够。
-    当前使用版本：18.0.0
+    当前使用版本：21.0.0
 - Git: [https://www.git-scm.com/](https://www.git-scm.com/)  
   [Git 设置](http://blog.csdn.net/kl222/article/details/32903495)
 - CMake: [https://www.cmake.org/](https://cmake.org/)
@@ -127,8 +127,10 @@
         bootstrap-vcpkg.bat
         vcpkg install freerdp
 
-  + 指定 CMake 参数：-DCMAKE_TOOLCHAIN_FILE=[vcpkg 安装目录]/scripts/buildsystems/vcpkg.cmake
-  + 使用 vcpk ， FreeRDP 服务不是默认功能，所以需要你手动指定。
+  + 编译本项目需要指定的 CMake 参数
+    - -DCMAKE_TOOLCHAIN_FILE=[vcpkg 安装目录]/scripts/buildsystems/vcpkg.cmake
+    - -DBUILD_FREERDP=ON
+  + 当前本项目使用了 vcpkg 的清单编译，指定上面参数后，会自动使用 vcpkg 进行编译
 - 从源码编译
   + 源码位置：https://github.com/FreeRDP/FreeRDP
   + 编译详见：https://github.com/FreeRDP/FreeRDP/wiki/Compilation
@@ -136,16 +138,17 @@
           git clone https://github.com/FreeRDP/FreeRDP.git
           cd FreeRDP
           mkdir build
-          cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=%CD%/install -DWITH_SERVER=ON
+          cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=%CD%/install -DWITH_SERVER=ON -DCMAKE_TOOLCHAIN_FILE=[vcpkg 安装目录]/scripts/buildsystems/vcpkg.cmake
           cmake --build . --config Release --target install
 
-- 当 FreeRDP 从源码编译时，编译本项需要指定的 CMake 参数：
-  - -DBUILD_FREERDP=ON
-  - -DWinPR_DIR=[freerdp 安装目录]/lib/cmake/WinPR3
-  - -DFreeRDP_DIR=[freerdp 安装目录]/lib/cmake/FreeRDP3
-  - -DFreeRDP-Client_DIR=[freerdp 安装目录]/lib/cmake/FreeRDP-Client3
-  - -DFreeRDP-Shadow_DIR=[freerdp 安装目录]/lib/cmake/FreeRDP-Shadow3
-  - -DFreeRDP-Server_DIR=[freerdp 安装目录]/lib/cmake/FreeRDP-Server3
+  - 当 FreeRDP 从源码编译时，手动编译本项需要指定的 CMake 参数：
+    - -DBUILD_FREERDP=ON
+    - -DWinPR_DIR=[freerdp 安装目录]/lib/cmake/WinPR3
+    - -DFreeRDP_DIR=[freerdp 安装目录]/lib/cmake/FreeRDP3
+    - -DFreeRDP-Client_DIR=[freerdp 安装目录]/lib/cmake/FreeRDP-Client3
+    - -DFreeRDP-Shadow_DIR=[freerdp 安装目录]/lib/cmake/FreeRDP-Shadow3
+    - -DFreeRDP-Server_DIR=[freerdp 安装目录]/lib/cmake/FreeRDP-Server3
+    - -DCMAKE_TOOLCHAIN_FILE=[vcpkg 安装目录]/scripts/buildsystems/vcpkg.cmake
 
 #### LibVNCServer
 

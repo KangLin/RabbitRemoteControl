@@ -48,7 +48,7 @@ See: [Script](#Script)
 
 #### Qt Creator
 
-Version: v19.0.0 
+Version: v21.0.0 
 It is recommended to use version v5.0.2 or later.  
 Prior versions don't have CMake support.
 

@@ -9,7 +9,7 @@ Author: Eduardo Mozart de Oliveira <eduardomozart182@gmail.com>
 
 #### Qt Creator
 
-Version: v19.0.0 (ARM64) 
+Version: v21.0.0 (ARM64) 
 It is recommended to use version v5.0.2 or later.  
 Prior versions don't have CMake support.
 

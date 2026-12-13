@@ -55,7 +55,7 @@ Prior versions don't have CMake support.
             cmake -DQT_ROOT=[Qt install root] -DQt5_DIR=[Qt install root] ......
     
   - IDE: Qt Creator. It is recommended to use version v5.0.2 or later.  
-    Current version: 18.0.0
+    Current version: 21.0.0
   Prior versions don't have CMake support.
 - Git: [https://www.git-scm.com/](https://www.git-scm.com/)  
 - CMake: [https://www.cmake.org/](https://cmake.org/)
