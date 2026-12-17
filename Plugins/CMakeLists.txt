@@ -33,9 +33,26 @@ if(BUILD_LibVNCServer)
     add_subdirectory(LibVNCServer)
 endif()
 
-option(BUILD_FREERDP "Build freerdp plugin" ON)
+if(QT_CREATOR_SKIP_VCPKG_SETUP)
+    option(BUILD_FREERDP "Build freerdp plugin" OFF)
+else()
+    find_program(vcpkg_exe vcpkg
+        HINTS ENV VCPKG_ROOT)
+    if(vcpkg_exe-NOTFOUND)
+        option(BUILD_FREERDP "Build freerdp plugin" OFF)
+    else()
+        option(BUILD_FREERDP "Build freerdp plugin" ON)
+    endif()
+endif()
 if(BUILD_FREERDP)
     add_subdirectory(FreeRDP)
+else()
+    message("Install FreeRDP ${FreeRDPVERSION} from https://github.com/FreeRDP/FreeRDP\n"
+        "And set:\n"
+        "    Set -DBUILD_FREERDP=ON\n"
+        "    -DFreeRDP_DIR:PATH=INSTALL_ROOT/lib/cmake/FreeRDP3\n"
+        "    -DFreeRDP-Client_DIR:PATH=INSTALL_ROOT/lib/cmake/FreeRDP-Client3\n"
+        "    -DWinPR_DIR:PATH=INSTALL_ROOT/lib/cmake/WinPR3")
 endif()
 
 ## Tools
