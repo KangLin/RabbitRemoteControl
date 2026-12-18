@@ -334,307 +334,307 @@ Please look at the OpenSSL documentation on how to add a private CA to the store
     </message>
 </context>
 <context>
-    <name>CDlgSetFreeRDP</name>
+    <name>CDlgSettingsFreeRDP</name>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="14"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="14"/>
         <source>Set FreeRdp</source>
         <translation>设置 FreeRdp</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="31"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="31"/>
         <source>Server</source>
         <translation>服务器</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="87"/>
-        <source>Only View</source>
-        <translation>仅查看</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="63"/>
-        <source>Domain:</source>
-        <translation>域名：</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="98"/>
-        <source>Reconnect count:</source>
-        <translation>重连接次数：</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="111"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="117"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;0: don&apos;t reconnect&lt;/p&gt;&lt;p&gt;&amp;gt;0: reconnect count&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;0: don&apos;t reconnect&lt;/p&gt;&lt;p&gt;&amp;gt;0: 重连接次数：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="114"/>
-        <source>Reconnect count</source>
-        <translation>重连接次数</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="147"/>
-        <source>RDP</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="154"/>
-        <source>Tls</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="183"/>
-        <source>RDSTLS</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="165"/>
-        <source>NLA</source>
-        <translation>网络级身份验证(NLA)</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="172"/>
-        <source>NLA ext</source>
-        <translation>网络级身份验证扩展</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="190"/>
-        <source>RDSAAD</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="202"/>
-        <source>Tls version</source>
-        <translation>Tls 版本</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="210"/>
-        <source>Tls 1.0</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="217"/>
-        <source>Tls 1.1</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="228"/>
-        <source>Tls 1.2</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="235"/>
-        <source>Tls 1.3</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="390"/>
-        <location filename="../../DlgSetFreeRDP.cpp" line="381"/>
-        <location filename="../../DlgSetFreeRDP.cpp" line="441"/>
-        <source>Local screen</source>
-        <translation>本地屏幕</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="421"/>
-        <source>...</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="282"/>
-        <source>Performance</source>
-        <translation>性能</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="288"/>
-        <source>Choose your connection speed to optimize performance</source>
-        <translation>选择连接速度来优化性能</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="298"/>
-        <source>Features related to connection quality:</source>
-        <translation>与连接质量相关的功能：</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="307"/>
-        <source>Desktop background</source>
-        <translation>桌面背景</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="314"/>
-        <source>Font smoothing</source>
-        <translation>字体平滑</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="325"/>
-        <source>Desktop compositing</source>
-        <translation>桌面合成</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="332"/>
-        <source>Menus and window animations</source>
-        <translation>菜单和窗口动画</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="341"/>
-        <source>Displays the contents of the window when dragging</source>
-        <translation>拖动时显示窗口内容</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="348"/>
-        <source>Visual theme</source>
-        <translation>视觉样式</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="458"/>
-        <source>Local resource</source>
-        <translation>本地资源</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="565"/>
-        <source>Enable local input method(Takes effect after reboot)</source>
-        <translation>允许本地输入法(重启后生效)</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="611"/>
-        <source>Selected:</source>
-        <translation>选择的：</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="618"/>
-        <source>Clear all</source>
-        <translation>清除全部</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="479"/>
-        <source>Audio</source>
-        <translation>音频</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="485"/>
-        <source>Play remote audio</source>
-        <translation>播放音频</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="491"/>
-        <source>On this computer</source>
-        <translation>在此计算机上</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="501"/>
-        <source>On remote computer</source>
-        <translation>在远程计算机上</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="511"/>
-        <source>Disable</source>
-        <translation>禁止</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="524"/>
-        <source>Use this computer&apos;s microphone on the remote computer</source>
-        <translation>在远程计算机上使用本计算机的麦克风</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="546"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="549"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="552"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="555"/>
-        <source>Printer: Redirection the local printers to the remote computer</source>
-        <translation>打印机：重定向本地打印机到远程计算机上</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="572"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="575"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="578"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="581"/>
-        <source>Clipboard: Redirection the clipboard</source>
-        <translation>剪切板：重定向剪切板</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="588"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="591"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="594"/>
-        <source>Redirect the following selected drives to the remote computer</source>
-        <translation>重定向下列选中的驱动器到远程计算机上</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="597"/>
-        <source>Drive: Redirect the following selected drives to the remote computer</source>
-        <translation>驱动器：重定向下列选中的驱动器到远程计算机上</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="39"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="39"/>
         <source>Name:</source>
         <translation>名称：</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="46"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="49"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="52"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="46"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="49"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="52"/>
         <source>Connecter name</source>
         <translation>连接名称</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="80"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="63"/>
+        <source>Domain:</source>
+        <translation>域名：</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="80"/>
         <source>Show server name</source>
         <translation>显示服务器名</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="129"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="87"/>
+        <source>Only View</source>
+        <translation>仅查看</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="98"/>
+        <source>Reconnect count:</source>
+        <translation>重连接次数：</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="111"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="117"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;0: don&apos;t reconnect&lt;/p&gt;&lt;p&gt;&amp;gt;0: reconnect count&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;0: don&apos;t reconnect&lt;/p&gt;&lt;p&gt;&amp;gt;0: 重连接次数：&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="114"/>
+        <source>Reconnect count</source>
+        <translation>重连接次数</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="129"/>
         <source>Security layer</source>
         <translation>安全层</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="138"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="138"/>
         <source>Enable negotiate</source>
         <translation>允许协商</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="261"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="147"/>
+        <source>RDP</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="154"/>
+        <source>Tls</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="165"/>
+        <source>NLA</source>
+        <translation>网络级身份验证(NLA)</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="172"/>
+        <source>NLA ext</source>
+        <translation>网络级身份验证扩展</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="183"/>
+        <source>RDSTLS</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="190"/>
+        <source>RDSAAD</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="202"/>
+        <source>Tls version</source>
+        <translation>Tls 版本</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="210"/>
+        <source>Tls 1.0</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="217"/>
+        <source>Tls 1.1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="228"/>
+        <source>Tls 1.2</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="235"/>
+        <source>Tls 1.3</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="261"/>
         <source>Display</source>
         <translation>显示</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="382"/>
-        <source>Remote desktop size:</source>
-        <translation>远程桌面尺寸：</translation>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="282"/>
+        <source>Performance</source>
+        <translation>性能</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="401"/>
-        <source>Select size:</source>
-        <translation>选择尺寸：</translation>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="288"/>
+        <source>Choose your connection speed to optimize performance</source>
+        <translation>选择连接速度来优化性能</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="430"/>
-        <source>Use all local monitors for remote sessions</source>
-        <translation>将本地所有监视器用于远程会话</translation>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="298"/>
+        <source>Features related to connection quality:</source>
+        <translation>与连接质量相关的功能：</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="360"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="307"/>
+        <source>Desktop background</source>
+        <translation>桌面背景</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="314"/>
+        <source>Font smoothing</source>
+        <translation>字体平滑</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="325"/>
+        <source>Desktop compositing</source>
+        <translation>桌面合成</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="332"/>
+        <source>Menus and window animations</source>
+        <translation>菜单和窗口动画</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="341"/>
+        <source>Displays the contents of the window when dragging</source>
+        <translation>拖动时显示窗口内容</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="348"/>
+        <source>Visual theme</source>
+        <translation>视觉样式</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="360"/>
         <source>Remote color depth:</source>
         <translation>远程颜色深度：</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="83"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="382"/>
+        <source>Remote desktop size:</source>
+        <translation>远程桌面尺寸：</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="390"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="381"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="441"/>
+        <source>Local screen</source>
+        <translation>本地屏幕</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="401"/>
+        <source>Select size:</source>
+        <translation>选择尺寸：</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="421"/>
+        <source>...</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="430"/>
+        <source>Use all local monitors for remote sessions</source>
+        <translation>将本地所有监视器用于远程会话</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="458"/>
+        <source>Local resource</source>
+        <translation>本地资源</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="479"/>
+        <source>Audio</source>
+        <translation>音频</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="485"/>
+        <source>Play remote audio</source>
+        <translation>播放音频</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="491"/>
+        <source>On this computer</source>
+        <translation>在此计算机上</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="501"/>
+        <source>On remote computer</source>
+        <translation>在远程计算机上</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="511"/>
+        <source>Disable</source>
+        <translation>禁止</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="524"/>
+        <source>Use this computer&apos;s microphone on the remote computer</source>
+        <translation>在远程计算机上使用本计算机的麦克风</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="546"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="549"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="552"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="555"/>
+        <source>Printer: Redirection the local printers to the remote computer</source>
+        <translation>打印机：重定向本地打印机到远程计算机上</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="565"/>
+        <source>Enable local input method(Takes effect after reboot)</source>
+        <translation>允许本地输入法(重启后生效)</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="572"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="575"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="578"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="581"/>
+        <source>Clipboard: Redirection the clipboard</source>
+        <translation>剪切板：重定向剪切板</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="588"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="591"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="594"/>
+        <source>Redirect the following selected drives to the remote computer</source>
+        <translation>重定向下列选中的驱动器到远程计算机上</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="597"/>
+        <source>Drive: Redirect the following selected drives to the remote computer</source>
+        <translation>驱动器：重定向下列选中的驱动器到远程计算机上</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="611"/>
+        <source>Selected:</source>
+        <translation>选择的：</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="618"/>
+        <source>Clear all</source>
+        <translation>清除全部</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="83"/>
         <source>8 bits</source>
         <translation>8 比特</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="84"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="84"/>
         <source>16 bits</source>
         <translation>16 比特</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="85"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="85"/>
         <source>24 bits</source>
         <translation>24 比特</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="86"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="86"/>
         <source>32 bits</source>
         <translation>32 比特</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="108"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="108"/>
         <source>- [sys:&lt;sys&gt;,][dev:&lt;dev&gt;,][format:&lt;format&gt;,][rate:&lt;rate&gt;,][channel:&lt;channel&gt;]
 - sys:winmm- sys:ios
 - sys:mac- sys:opensles- sys:alsa
@@ -644,56 +644,56 @@ Please look at the OpenSSL documentation on how to add a private CA to the store
         <translation></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="123"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="123"/>
         <source>Options for redirection of audio output:
 </source>
         <translation>重定向音频输出的选项:
 </translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="130"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="130"/>
         <source>Options for redirection of audio input:
 </source>
         <translation>重定向音频输入的选项:
 </translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="222"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="222"/>
         <source>Modem(56 kbps)</source>
         <translation>调制解调器(56 kbps)</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="223"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="223"/>
         <source>Broadband low(256 kbps - 2 Mbps)</source>
         <translation>低速宽带(256 kbps - 2 Mbps)</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="224"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="224"/>
         <source>Satellite(2 Mbps - 16 Mbps, High latency)</source>
         <translation>卫星(2 Mbps - 16 Mbps, 高延迟)</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="225"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="225"/>
         <source>Broadband high(2 Mbps - 10 Mbps)</source>
         <translation>高速宽带(2 Mbps - 10 Mbps)</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="226"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="226"/>
         <source>Wan(10 Mbps or higher speed, High latency)</source>
         <translation>广域网(10 Mbps 或更高速度, 高延迟)</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="227"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="227"/>
         <source>Lan(10 Mbps or higher speed)</source>
         <translation>局域网(10 Mbps 或更高速度)</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="228"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="228"/>
         <source>Automatically detect</source>
         <translation>自动检测连接质量</translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="595"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="595"/>
         <source>Selected counts: </source>
         <translation>选择数： </translation>
     </message>

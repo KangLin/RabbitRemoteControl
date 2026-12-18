@@ -9,77 +9,81 @@
         <translation>輸入網址或搜索內容……</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="75"/>
+        <location filename="../../AddressCompleter.cpp" line="77"/>
         <source>↑ (Upper arrow) key: Select previous item</source>
         <translation>↑ (向上光標)鍵：選擇前一個條目</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="69"/>
+        <location filename="../../AddressCompleter.cpp" line="71"/>
         <source>Enter ↲ key: Apply current url</source>
         <translation>Enter ↲ 鍵：應用當前網址</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="66"/>
+        <location filename="../../AddressCompleter.cpp" line="68"/>
         <source>Enter &apos;@&apos; show commands</source>
         <translation>輸入 &apos;@&apos; 顯示命令</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="71"/>
+        <location filename="../../AddressCompleter.cpp" line="69"/>
+        <source>The mouse has to be over the edit box</source>
+        <translation>鼠標必須停留在編輯框之上</translation>
+    </message>
+    <message>
+        <location filename="../../AddressCompleter.cpp" line="73"/>
         <source>Enter ↲ key: Apply current item</source>
         <translation>Enter ↲ 鍵：應用當前條目</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="72"/>
+        <location filename="../../AddressCompleter.cpp" line="74"/>
         <source>Tab ⇆ key: Apply current item</source>
         <translation>Tab ⇆ 鍵：應用當前條目</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="73"/>
+        <location filename="../../AddressCompleter.cpp" line="75"/>
         <source>Esc Key: Exit address completer</source>
         <translation>Esc 鍵：退出</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="74"/>
         <source>Space Key: Exit address completer</source>
-        <translation>空格鍵：退出</translation>
+        <translation type="vanished">空格鍵：退出</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="76"/>
+        <location filename="../../AddressCompleter.cpp" line="78"/>
         <source>↓ (Down arrow) key: Select next item</source>
         <translation>↓ (向下光標)鍵：選擇下一個條目</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="286"/>
+        <location filename="../../AddressCompleter.cpp" line="291"/>
         <source>Search</source>
         <translation>搜索</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="287"/>
+        <location filename="../../AddressCompleter.cpp" line="292"/>
         <source>Setting</source>
         <translation>設置</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="288"/>
+        <location filename="../../AddressCompleter.cpp" line="293"/>
         <source>History</source>
         <translation>歷史</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="289"/>
+        <location filename="../../AddressCompleter.cpp" line="294"/>
         <source>Bookmarks</source>
         <translation>書籤</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="390"/>
+        <location filename="../../AddressCompleter.cpp" line="395"/>
         <source>Search &quot;%1&quot;</source>
         <translation>搜索 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="399"/>
+        <location filename="../../AddressCompleter.cpp" line="404"/>
         <source>Use default search engine</source>
         <translation>使用默認搜索引擎</translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="424"/>
+        <location filename="../../AddressCompleter.cpp" line="429"/>
         <source>Search in %1</source>
         <translation>在 %1 搜索</translation>
     </message>
@@ -131,111 +135,111 @@
     </message>
 </context>
 <context>
-    <name>CDlgSettings</name>
+    <name>CDlgSettingsWebBrowser</name>
     <message>
-        <location filename="../../DlgSettings.ui" line="24"/>
-        <source>General</source>
-        <translation>通用</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="71"/>
-        <source>Download</source>
-        <translation>下載</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="79"/>
-        <source>Download folder:</source>
-        <translation>下載文件夾：</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="102"/>
-        <source>Browser</source>
-        <translation>瀏覽器</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="111"/>
-        <source>Always show the download manager window</source>
-        <translation>始終顯示下載管理器窗口</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="118"/>
-        <location filename="../../DlgSettings.ui" line="121"/>
-        <location filename="../../DlgSettings.ui" line="124"/>
-        <source>Always show the option to choose the download save location.</source>
-        <translation>始終顯示選擇下載保存位置的選項。</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="127"/>
-        <source>Always ask for the download file save location</source>
-        <translation>始終詢問下載文件的保存位置</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="64"/>
-        <source>Clean up the cookie when the program exits</source>
-        <translation>程序退出時清理&#x3000;cookie</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="167"/>
-        <source>New tab url:</source>
-        <translation>新標籤 url:</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="137"/>
-        <source>Open previous windows and tabs</source>
-        <translation>打開之前的窗口和標籤頁</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="45"/>
-        <source>Name:</source>
-        <translation>名稱：</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="144"/>
-        <source>Clean up the HTTP cache when the program exits</source>
-        <translation>程序退出時清理 HTTP 緩存</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="153"/>
-        <source>Home or new window:</source>
-        <translation>主頁或新窗口：</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="57"/>
-        <source>Print completion prompt</source>
-        <translation>打印完成提示</translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="14"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="14"/>
         <source>Set</source>
         <translation>設置</translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.ui" line="179"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="24"/>
+        <source>General</source>
+        <translation>通用</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="45"/>
+        <source>Name:</source>
+        <translation>名稱：</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="57"/>
+        <source>Print completion prompt</source>
+        <translation>打印完成提示</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="64"/>
+        <source>Clean up the cookie when the program exits</source>
+        <translation>程序退出時清理&#x3000;cookie</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="71"/>
+        <source>Download</source>
+        <translation>下載</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="79"/>
+        <source>Download folder:</source>
+        <translation>下載文件夾：</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="102"/>
+        <source>Browser</source>
+        <translation>瀏覽器</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="111"/>
+        <source>Always show the download manager window</source>
+        <translation>始終顯示下載管理器窗口</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="118"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="121"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="124"/>
+        <source>Always show the option to choose the download save location.</source>
+        <translation>始終顯示選擇下載保存位置的選項。</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="127"/>
+        <source>Always ask for the download file save location</source>
+        <translation>始終詢問下載文件的保存位置</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="137"/>
+        <source>Open previous windows and tabs</source>
+        <translation>打開之前的窗口和標籤頁</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="144"/>
+        <source>Clean up the HTTP cache when the program exits</source>
+        <translation>程序退出時清理 HTTP 緩存</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="153"/>
+        <source>Home or new window:</source>
+        <translation>主頁或新窗口：</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="167"/>
+        <source>New tab url:</source>
+        <translation>新標籤 url:</translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="179"/>
         <source>Auto fill user name and password</source>
         <translation>自動填充用戶名和密碼</translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.ui" line="187"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="187"/>
         <source>Search</source>
         <translation>搜索</translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.ui" line="217"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="217"/>
         <source>Add</source>
         <translation>增加</translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.ui" line="227"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="227"/>
         <source>Edit</source>
         <translation>編輯</translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.ui" line="237"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="237"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.cpp" line="129"/>
+        <location filename="../../DlgSettingsWebBrowser.cpp" line="131"/>
         <source>Download folder</source>
         <translation>下載文件夾</translation>
     </message>
@@ -260,7 +264,7 @@
     <message>
         <location filename="../../DlgWebAuth.ui" line="95"/>
         <source>PIN</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../../DlgWebAuth.ui" line="118"/>
@@ -270,7 +274,7 @@
     <message>
         <location filename="../../DlgWebAuth.ui" line="141"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../../DlgWebAuth.cpp" line="97"/>
@@ -285,7 +289,7 @@
     <message>
         <location filename="../../DlgWebAuth.cpp" line="99"/>
         <source>? </source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../../DlgWebAuth.cpp" line="115"/>
@@ -325,7 +329,7 @@
     <message>
         <location filename="../../DlgWebAuth.cpp" line="156"/>
         <source>Set new PIN for your security key</source>
-        <translation>為您的安全密鑰設置新的 PIN 碼</translation>
+        <translation>爲您的安全密鑰設置新的 PIN 碼</translation>
     </message>
     <message>
         <location filename="../../DlgWebAuth.cpp" line="158"/>
@@ -363,11 +367,6 @@
         <translation>與當前 PIN 相同</translation>
     </message>
     <message>
-        <location filename="../../DlgWebAuth.cpp" line="186"/>
-        <source> </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../../DlgWebAuth.cpp" line="187"/>
         <source> attempts remaining</source>
         <translation> 剩餘嘗試次數</translation>
@@ -395,7 +394,7 @@
     <message>
         <location filename="../../DlgWebAuth.cpp" line="233"/>
         <source>The security key is locked because the wrong PIN was entered too many times.To unlock it, remove and reinsert it.</source>
-        <translation>安全密鑰已被鎖定，因為輸入錯誤的PIN碼次數過多。要解鎖，請取出並重新插入它。</translation>
+        <translation>安全密鑰已被鎖定，因爲輸入錯誤的PIN碼次數過多。要解鎖，請取出並重新插入它。</translation>
     </message>
     <message>
         <location filename="../../DlgWebAuth.cpp" line="239"/>
@@ -818,7 +817,7 @@
     <message>
         <location filename="../../FrmDownloadManager.cpp" line="44"/>
         <source>Save as ......</source>
-        <translation>另存為 ……</translation>
+        <translation>另存爲 ……</translation>
     </message>
 </context>
 <context>
@@ -832,7 +831,7 @@
     <message>
         <location filename="../../Extension/FrmExtensionManager.ui" line="20"/>
         <source>toolBar</source>
-        <translation type="unfinished">工具條</translation>
+        <translation>工具條</translation>
     </message>
     <message>
         <location filename="../../Extension/FrmExtensionManager.cpp" line="69"/>
@@ -1837,7 +1836,7 @@ Do you want to reload the page ?</source>
     <message>
         <location filename="../../FrmWebView.cpp" line="333"/>
         <source>If you wish so, you may continue with an unverified certificate. Accepting an unverified certificate mean you may not be connected with the host you tried to connect to.</source>
-        <translation>如果你願意，可以繼續使用未驗證的證書。接受未驗證的證書意味著你可能沒有與你希望連接的主機建立連接。</translation>
+        <translation>如果你願意，可以繼續使用未驗證的證書。接受未驗證的證書意味着你可能沒有與你希望連接的主機建立連接。</translation>
     </message>
     <message>
         <location filename="../../FrmWebView.cpp" line="335"/>

@@ -335,17 +335,17 @@ Some features are limited.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Operate.cpp" line="108"/>
+        <location filename="../../Operate.cpp" line="107"/>
         <source>Set </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Operate.cpp" line="193"/>
+        <location filename="../../Operate.cpp" line="192"/>
         <source>&quot;%1&quot; operations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../Operate.cpp" line="198"/>
+        <location filename="../../Operate.cpp" line="197"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>

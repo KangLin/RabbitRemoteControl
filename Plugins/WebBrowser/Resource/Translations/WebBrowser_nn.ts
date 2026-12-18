@@ -4,7 +4,7 @@
 <context>
     <name>CAddressCompleter</name>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="66"/>
+        <location filename="../../AddressCompleter.cpp" line="68"/>
         <source>Enter &apos;@&apos; show commands</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15,71 +15,71 @@
     </message>
     <message>
         <location filename="../../AddressCompleter.cpp" line="69"/>
-        <source>Enter ↲ key: Apply current url</source>
+        <source>The mouse has to be over the edit box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../AddressCompleter.cpp" line="71"/>
-        <source>Enter ↲ key: Apply current item</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../AddressCompleter.cpp" line="72"/>
-        <source>Tab ⇆ key: Apply current item</source>
+        <source>Enter ↲ key: Apply current url</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../AddressCompleter.cpp" line="73"/>
-        <source>Esc Key: Exit address completer</source>
+        <source>Enter ↲ key: Apply current item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../AddressCompleter.cpp" line="74"/>
-        <source>Space Key: Exit address completer</source>
+        <source>Tab ⇆ key: Apply current item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../AddressCompleter.cpp" line="75"/>
+        <source>Esc Key: Exit address completer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../AddressCompleter.cpp" line="77"/>
         <source>↑ (Upper arrow) key: Select previous item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="76"/>
+        <location filename="../../AddressCompleter.cpp" line="78"/>
         <source>↓ (Down arrow) key: Select next item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="286"/>
+        <location filename="../../AddressCompleter.cpp" line="291"/>
         <source>Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="287"/>
+        <location filename="../../AddressCompleter.cpp" line="292"/>
         <source>Setting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="288"/>
+        <location filename="../../AddressCompleter.cpp" line="293"/>
         <source>History</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="289"/>
+        <location filename="../../AddressCompleter.cpp" line="294"/>
         <source>Bookmarks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="390"/>
+        <location filename="../../AddressCompleter.cpp" line="395"/>
         <source>Search &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="399"/>
+        <location filename="../../AddressCompleter.cpp" line="404"/>
         <source>Use default search engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../AddressCompleter.cpp" line="424"/>
+        <location filename="../../AddressCompleter.cpp" line="429"/>
         <source>Search in %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -131,111 +131,111 @@
     </message>
 </context>
 <context>
-    <name>CDlgSettings</name>
+    <name>CDlgSettingsWebBrowser</name>
     <message>
-        <location filename="../../DlgSettings.ui" line="24"/>
-        <source>General</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="71"/>
-        <source>Download</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="79"/>
-        <source>Download folder:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="102"/>
-        <source>Browser</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="111"/>
-        <source>Always show the download manager window</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="118"/>
-        <location filename="../../DlgSettings.ui" line="121"/>
-        <location filename="../../DlgSettings.ui" line="124"/>
-        <source>Always show the option to choose the download save location.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="127"/>
-        <source>Always ask for the download file save location</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="64"/>
-        <source>Clean up the cookie when the program exits</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="167"/>
-        <source>New tab url:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="137"/>
-        <source>Open previous windows and tabs</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="45"/>
-        <source>Name:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="144"/>
-        <source>Clean up the HTTP cache when the program exits</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="153"/>
-        <source>Home or new window:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="57"/>
-        <source>Print completion prompt</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSettings.ui" line="14"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="14"/>
         <source>Set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.ui" line="179"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="24"/>
+        <source>General</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="45"/>
+        <source>Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="57"/>
+        <source>Print completion prompt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="64"/>
+        <source>Clean up the cookie when the program exits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="71"/>
+        <source>Download</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="79"/>
+        <source>Download folder:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="102"/>
+        <source>Browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="111"/>
+        <source>Always show the download manager window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="118"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="121"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="124"/>
+        <source>Always show the option to choose the download save location.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="127"/>
+        <source>Always ask for the download file save location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="137"/>
+        <source>Open previous windows and tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="144"/>
+        <source>Clean up the HTTP cache when the program exits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="153"/>
+        <source>Home or new window:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="167"/>
+        <source>New tab url:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="179"/>
         <source>Auto fill user name and password</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.ui" line="187"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="187"/>
         <source>Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.ui" line="217"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="217"/>
         <source>Add</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.ui" line="227"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="227"/>
         <source>Edit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.ui" line="237"/>
+        <location filename="../../DlgSettingsWebBrowser.ui" line="237"/>
         <source>Remove</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSettings.cpp" line="129"/>
+        <location filename="../../DlgSettingsWebBrowser.cpp" line="131"/>
         <source>Download folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -360,11 +360,6 @@
     <message>
         <location filename="../../DlgWebAuth.cpp" line="182"/>
         <source>Same as current PIN</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgWebAuth.cpp" line="186"/>
-        <source> </source>
         <translation type="unfinished"></translation>
     </message>
     <message>

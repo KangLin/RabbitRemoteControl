@@ -332,307 +332,307 @@ Please look at the OpenSSL documentation on how to add a private CA to the store
     </message>
 </context>
 <context>
-    <name>CDlgSetFreeRDP</name>
+    <name>CDlgSettingsFreeRDP</name>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="14"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="14"/>
         <source>Set FreeRdp</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="31"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="31"/>
         <source>Server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="87"/>
-        <source>Only View</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="63"/>
-        <source>Domain:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="98"/>
-        <source>Reconnect count:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="111"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="117"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;0: don&apos;t reconnect&lt;/p&gt;&lt;p&gt;&amp;gt;0: reconnect count&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="114"/>
-        <source>Reconnect count</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="147"/>
-        <source>RDP</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="154"/>
-        <source>Tls</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="183"/>
-        <source>RDSTLS</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="165"/>
-        <source>NLA</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="172"/>
-        <source>NLA ext</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="190"/>
-        <source>RDSAAD</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="202"/>
-        <source>Tls version</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="210"/>
-        <source>Tls 1.0</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="217"/>
-        <source>Tls 1.1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="228"/>
-        <source>Tls 1.2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="235"/>
-        <source>Tls 1.3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="390"/>
-        <location filename="../../DlgSetFreeRDP.cpp" line="381"/>
-        <location filename="../../DlgSetFreeRDP.cpp" line="441"/>
-        <source>Local screen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="421"/>
-        <source>...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="282"/>
-        <source>Performance</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="288"/>
-        <source>Choose your connection speed to optimize performance</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="298"/>
-        <source>Features related to connection quality:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="307"/>
-        <source>Desktop background</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="314"/>
-        <source>Font smoothing</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="325"/>
-        <source>Desktop compositing</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="341"/>
-        <source>Displays the contents of the window when dragging</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="348"/>
-        <source>Visual theme</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="458"/>
-        <source>Local resource</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="565"/>
-        <source>Enable local input method(Takes effect after reboot)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="611"/>
-        <source>Selected:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="618"/>
-        <source>Clear all</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="479"/>
-        <source>Audio</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="485"/>
-        <source>Play remote audio</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="491"/>
-        <source>On this computer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="501"/>
-        <source>On remote computer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="511"/>
-        <source>Disable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="524"/>
-        <source>Use this computer&apos;s microphone on the remote computer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="546"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="549"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="552"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="555"/>
-        <source>Printer: Redirection the local printers to the remote computer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="332"/>
-        <source>Menus and window animations</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="572"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="575"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="578"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="581"/>
-        <source>Clipboard: Redirection the clipboard</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="588"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="591"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="594"/>
-        <source>Redirect the following selected drives to the remote computer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="597"/>
-        <source>Drive: Redirect the following selected drives to the remote computer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="39"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="39"/>
         <source>Name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="46"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="49"/>
-        <location filename="../../DlgSetFreeRDP.ui" line="52"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="46"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="49"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="52"/>
         <source>Connecter name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="80"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="63"/>
+        <source>Domain:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="80"/>
         <source>Show server name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="129"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="87"/>
+        <source>Only View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="98"/>
+        <source>Reconnect count:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="111"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="117"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;0: don&apos;t reconnect&lt;/p&gt;&lt;p&gt;&amp;gt;0: reconnect count&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="114"/>
+        <source>Reconnect count</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="129"/>
         <source>Security layer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="138"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="138"/>
         <source>Enable negotiate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="261"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="147"/>
+        <source>RDP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="154"/>
+        <source>Tls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="165"/>
+        <source>NLA</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="172"/>
+        <source>NLA ext</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="183"/>
+        <source>RDSTLS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="190"/>
+        <source>RDSAAD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="202"/>
+        <source>Tls version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="210"/>
+        <source>Tls 1.0</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="217"/>
+        <source>Tls 1.1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="228"/>
+        <source>Tls 1.2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="235"/>
+        <source>Tls 1.3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="261"/>
         <source>Display</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="382"/>
-        <source>Remote desktop size:</source>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="282"/>
+        <source>Performance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="401"/>
-        <source>Select size:</source>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="288"/>
+        <source>Choose your connection speed to optimize performance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="430"/>
-        <source>Use all local monitors for remote sessions</source>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="298"/>
+        <source>Features related to connection quality:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.ui" line="360"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="307"/>
+        <source>Desktop background</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="314"/>
+        <source>Font smoothing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="325"/>
+        <source>Desktop compositing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="332"/>
+        <source>Menus and window animations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="341"/>
+        <source>Displays the contents of the window when dragging</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="348"/>
+        <source>Visual theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="360"/>
         <source>Remote color depth:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="83"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="382"/>
+        <source>Remote desktop size:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="390"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="381"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="441"/>
+        <source>Local screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="401"/>
+        <source>Select size:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="421"/>
+        <source>...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="430"/>
+        <source>Use all local monitors for remote sessions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="458"/>
+        <source>Local resource</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="479"/>
+        <source>Audio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="485"/>
+        <source>Play remote audio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="491"/>
+        <source>On this computer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="501"/>
+        <source>On remote computer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="511"/>
+        <source>Disable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="524"/>
+        <source>Use this computer&apos;s microphone on the remote computer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="546"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="549"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="552"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="555"/>
+        <source>Printer: Redirection the local printers to the remote computer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="565"/>
+        <source>Enable local input method(Takes effect after reboot)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="572"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="575"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="578"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="581"/>
+        <source>Clipboard: Redirection the clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="588"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="591"/>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="594"/>
+        <source>Redirect the following selected drives to the remote computer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="597"/>
+        <source>Drive: Redirect the following selected drives to the remote computer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="611"/>
+        <source>Selected:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.ui" line="618"/>
+        <source>Clear all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="83"/>
         <source>8 bits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="84"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="84"/>
         <source>16 bits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="85"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="85"/>
         <source>24 bits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="86"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="86"/>
         <source>32 bits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="108"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="108"/>
         <source>- [sys:&lt;sys&gt;,][dev:&lt;dev&gt;,][format:&lt;format&gt;,][rate:&lt;rate&gt;,][channel:&lt;channel&gt;]
 - sys:winmm- sys:ios
 - sys:mac- sys:opensles- sys:alsa
@@ -642,54 +642,54 @@ Please look at the OpenSSL documentation on how to add a private CA to the store
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="123"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="123"/>
         <source>Options for redirection of audio output:
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="130"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="130"/>
         <source>Options for redirection of audio input:
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="222"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="222"/>
         <source>Modem(56 kbps)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="223"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="223"/>
         <source>Broadband low(256 kbps - 2 Mbps)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="224"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="224"/>
         <source>Satellite(2 Mbps - 16 Mbps, High latency)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="225"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="225"/>
         <source>Broadband high(2 Mbps - 10 Mbps)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="226"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="226"/>
         <source>Wan(10 Mbps or higher speed, High latency)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="227"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="227"/>
         <source>Lan(10 Mbps or higher speed)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="228"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="228"/>
         <source>Automatically detect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../DlgSetFreeRDP.cpp" line="595"/>
+        <location filename="../../DlgSettingsFreeRDP.cpp" line="595"/>
         <source>Selected counts: </source>
         <translation type="unfinished"></translation>
     </message>

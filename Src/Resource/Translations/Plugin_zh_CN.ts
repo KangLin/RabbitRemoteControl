@@ -493,17 +493,17 @@ Some features are limited.
         <translation>描述：</translation>
     </message>
     <message>
-        <location filename="../../Operate.cpp" line="108"/>
+        <location filename="../../Operate.cpp" line="107"/>
         <source>Set </source>
         <translation>设置 </translation>
     </message>
     <message>
-        <location filename="../../Operate.cpp" line="193"/>
+        <location filename="../../Operate.cpp" line="192"/>
         <source>&quot;%1&quot; operations</source>
         <translation>&quot;%1&quot;的操作</translation>
     </message>
     <message>
-        <location filename="../../Operate.cpp" line="198"/>
+        <location filename="../../Operate.cpp" line="197"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>

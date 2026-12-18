@@ -183,7 +183,7 @@ void CDlgWebAuth::setupCollectPinUI()
         break;
     }
     if (!errorDetails.isEmpty()) {
-        errorDetails += tr(" ") + QString::number(pinRequestInfo.remainingAttempts)
+        errorDetails += " " + QString::number(pinRequestInfo.remainingAttempts)
                 + tr(" attempts remaining");
     }
     ui->m_pinEntryErrorLabel->setText(errorDetails);
