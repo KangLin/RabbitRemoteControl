@@ -1,0 +1,1663 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>玉兔远程控制: CClipboardMimeData类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="app.ico"/></td>
+  <td id="projectalign">
+   <div id="projectname">玉兔远程控制<span id="projectnumber">&#160;0.1.0-bate18</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-slots">Public 槽</a> &#124;
+<a href="#signals">信号</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-attribs">静态 Public 属性</a> &#124;
+<a href="#pro-methods">Protected 成员函数</a> &#124;
+<a href="#pri-slots">Private 槽</a> &#124;
+<a href="#pri-methods">Private 成员函数</a> &#124;
+<a href="#pri-attribs">Private 属性</a> &#124;
+<a href="classCClipboardMimeData-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">CClipboardMimeData类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+类 CClipboardMimeData 继承关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="classCClipboardMimeData__inherit__graph.png" border="0" usemap="#aCClipboardMimeData_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
+<map name="aCClipboardMimeData_inherit__map" id="aCClipboardMimeData_inherit__map">
+<area shape="rect" title=" " alt="" coords="5,81,166,109"/>
+<area shape="rect" title=" " alt="" coords="36,5,135,33"/>
+<area shape="poly" title=" " alt="" coords="87,47,88,82,83,80,84,51"/>
+</map>
+<center><span class="legend">[<a href="graph_legend.html">图例</a>]</span></center></div>
+<div class="dynheader">
+CClipboardMimeData 的协作图:</div>
+<div class="dyncontent">
+<div class="center"><img src="classCClipboardMimeData__coll__graph.png" border="0" usemap="#aCClipboardMimeData_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="aCClipboardMimeData_coll__map" id="aCClipboardMimeData_coll__map">
+<area shape="rect" title=" " alt="" coords="5,81,166,109"/>
+<area shape="rect" title=" " alt="" coords="36,5,135,33"/>
+<area shape="poly" title=" " alt="" coords="87,47,88,82,83,80,84,51"/>
+</map>
+<center><span class="legend">[<a href="graph_legend.html">图例</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:_5FFORMAT" id="r__5FFORMAT"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCClipboardMimeData_1_1__FORMAT.html">_FORMAT</a></td></tr>
+<tr class="memitem:_5FCliprdrFileStream" id="r__5FCliprdrFileStream"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structCClipboardMimeData_1_1__CliprdrFileStream.html">_CliprdrFileStream</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-slots" class="groupheader"><a id="pub-slots" name="pub-slots"></a>
+Public 槽</h2></td></tr>
+<tr class="memitem:a06331772a29d412a3f9eb15a81a2893d" id="r_a06331772a29d412a3f9eb15a81a2893d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a06331772a29d412a3f9eb15a81a2893d">slotServerFormatData</a> (const BYTE *pData, UINT32 nLen, UINT32 id, QString szMimeType)</td></tr>
+<tr class="memdesc:a06331772a29d412a3f9eb15a81a2893d"><td class="mdescLeft">&#160;</td><td class="mdescRight">if(pData == nullptr &amp;&amp; nLen == 0) is Notify clipboard program has exited  <br /></td></tr>
+<tr class="memitem:adc5097cf20235ffe063ae32e9061a232" id="r_adc5097cf20235ffe063ae32e9061a232"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adc5097cf20235ffe063ae32e9061a232">slotServerFileContentsRespose</a> (UINT32 streamId, QByteArray &amp;data)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
+信号</h2></td></tr>
+<tr class="memitem:a900a7a17f7fd944cd466fa4d1356fe7b" id="r_a900a7a17f7fd944cd466fa4d1356fe7b"><td class="memItemLeft"><a id="a900a7a17f7fd944cd466fa4d1356fe7b" name="a900a7a17f7fd944cd466fa4d1356fe7b"></a>
+void&#160;</td><td class="memItemRight"><b>sigSendDataRequest</b> (CliprdrClientContext *context, UINT32 formatId, QString szMimeType) const</td></tr>
+<tr class="memitem:aa252bafd72aba35517c7acfa6e7f6a23" id="r_aa252bafd72aba35517c7acfa6e7f6a23"><td class="memItemLeft"><a id="aa252bafd72aba35517c7acfa6e7f6a23" name="aa252bafd72aba35517c7acfa6e7f6a23"></a>
+void&#160;</td><td class="memItemRight"><b>sigContinue</b> ()</td></tr>
+<tr class="memitem:a30b65cc473b4076b89fe31b6af1b82ec" id="r_a30b65cc473b4076b89fe31b6af1b82ec"><td class="memItemLeft"><a id="a30b65cc473b4076b89fe31b6af1b82ec" name="a30b65cc473b4076b89fe31b6af1b82ec"></a>
+void&#160;</td><td class="memItemRight"><b>sigRequestFileFromServer</b> (const QString &amp;mimetype, const QString &amp;valueName, const void *pData, const UINT32 nLen) const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a4623a37d5848a8952efa058929de29a9" id="r_a4623a37d5848a8952efa058929de29a9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4623a37d5848a8952efa058929de29a9">CClipboardMimeData</a> (CliprdrClientContext *pContext)</td></tr>
+<tr class="memitem:a67baf4dcec89fb55a16903ec196abe8d" id="r_a67baf4dcec89fb55a16903ec196abe8d"><td class="memItemLeft">const QString&#160;</td><td class="memItemRight"><a class="el" href="#a67baf4dcec89fb55a16903ec196abe8d">GetId</a> () const</td></tr>
+<tr class="memitem:ae15311aa029323c24b6d27d6a2f7b826" id="r_ae15311aa029323c24b6d27d6a2f7b826"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae15311aa029323c24b6d27d6a2f7b826">SetFormat</a> (const CLIPRDR_FORMAT_LIST *pList)</td></tr>
+<tr class="memitem:a68f1484b94377f5ccf9ebd72ae299208" id="r_a68f1484b94377f5ccf9ebd72ae299208"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a68f1484b94377f5ccf9ebd72ae299208">hasFormat</a> (const QString &amp;mimetype) const override</td></tr>
+<tr class="memitem:ab0cd23c414d4e89675ce1d011ee90d34" id="r_ab0cd23c414d4e89675ce1d011ee90d34"><td class="memItemLeft">virtual QStringList&#160;</td><td class="memItemRight"><a class="el" href="#ab0cd23c414d4e89675ce1d011ee90d34">formats</a> () const override</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+静态 Public 属性</h2></td></tr>
+<tr class="memitem:af61adc5cf362b36a61d3d60d66ee164c" id="r_af61adc5cf362b36a61d3d60d66ee164c"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af61adc5cf362b36a61d3d60d66ee164c">MimeTextPlain</a> = &quot;text/plain&quot;</td></tr>
+<tr class="memitem:aa4a832822ad71bd97c22bba95fcbdeed" id="r_aa4a832822ad71bd97c22bba95fcbdeed"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa4a832822ad71bd97c22bba95fcbdeed">MimeTextUtf8</a> = CClipboardMimeData::MimeTextPlain + &quot;;charset=utf-8&quot;</td></tr>
+<tr class="memitem:ac4dc14f42c117113424890629fd1fc6e" id="r_ac4dc14f42c117113424890629fd1fc6e"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac4dc14f42c117113424890629fd1fc6e">MimeBmp</a> = &quot;image/bmp&quot;</td></tr>
+<tr class="memitem:a9a289c3d370704be907ba5ec6fa90a76" id="r_a9a289c3d370704be907ba5ec6fa90a76"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9a289c3d370704be907ba5ec6fa90a76">MimeXBmp</a> = &quot;image/x-bmp&quot;</td></tr>
+<tr class="memitem:a76b613037695bc4f8d9b9ab30f9f087b" id="r_a76b613037695bc4f8d9b9ab30f9f087b"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a76b613037695bc4f8d9b9ab30f9f087b">MimeXMsBmp</a> = &quot;image/x-MS-bmp&quot;</td></tr>
+<tr class="memitem:ad16166b3497fcd3297218d07f621b821" id="r_ad16166b3497fcd3297218d07f621b821"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad16166b3497fcd3297218d07f621b821">MimeXWinBitmap</a> = &quot;image/x-win-bitmap&quot;</td></tr>
+<tr class="memitem:a62d6f022a6918f370400a3d539a4e6a0" id="r_a62d6f022a6918f370400a3d539a4e6a0"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a62d6f022a6918f370400a3d539a4e6a0">MimeJxl</a> = &quot;image/jxl&quot;</td></tr>
+<tr class="memitem:a55e396fe62cf86c255281d988de3b16a" id="r_a55e396fe62cf86c255281d988de3b16a"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a55e396fe62cf86c255281d988de3b16a">MimeAvif</a> = &quot;image/avif&quot;</td></tr>
+<tr class="memitem:a5f232da04dd009acb7a680b87fd4ada7" id="r_a5f232da04dd009acb7a680b87fd4ada7"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a5f232da04dd009acb7a680b87fd4ada7">MimePng</a> = &quot;image/png&quot;</td></tr>
+<tr class="memitem:abd1fac6756244e395598fa3fe4038eec" id="r_abd1fac6756244e395598fa3fe4038eec"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#abd1fac6756244e395598fa3fe4038eec">MimeWebp</a> = &quot;image/webp&quot;</td></tr>
+<tr class="memitem:a18546bdd070c97a9df35b1cf2014ccdf" id="r_a18546bdd070c97a9df35b1cf2014ccdf"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a18546bdd070c97a9df35b1cf2014ccdf">MimeJpeg</a> = &quot;image/jpeg&quot;</td></tr>
+<tr class="memitem:a7c32c2bf0bcc2f3e873fb15c7a893f37" id="r_a7c32c2bf0bcc2f3e873fb15c7a893f37"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7c32c2bf0bcc2f3e873fb15c7a893f37">MimeTiff</a> = &quot;image/tiff&quot;</td></tr>
+<tr class="memitem:a70c9d681364cfb5a57a5c49de0e16bff" id="r_a70c9d681364cfb5a57a5c49de0e16bff"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a70c9d681364cfb5a57a5c49de0e16bff">MimeQtImage</a> = &quot;application/x-qt-image&quot;</td></tr>
+<tr class="memitem:a95ec7db46def55b09c30d927cf299e28" id="r_a95ec7db46def55b09c30d927cf299e28"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a95ec7db46def55b09c30d927cf299e28">MimeUriList</a> = &quot;text/uri-list&quot;</td></tr>
+<tr class="memitem:aa91129565ab7a50ce6365100db17ea2c" id="r_aa91129565ab7a50ce6365100db17ea2c"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa91129565ab7a50ce6365100db17ea2c">MimeGnomeCopyiedFiles</a> = &quot;x-special/gnome-copied-files&quot;</td></tr>
+<tr class="memitem:aae0700518dbba8f3aa45174d6b487794" id="r_aae0700518dbba8f3aa45174d6b487794"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aae0700518dbba8f3aa45174d6b487794">MimeMateCopyiedFiles</a> = &quot;x-special/mate-copied-files&quot;</td></tr>
+<tr class="memitem:a9b42f3f0cf70b51b2d3c6fd880efe2e2" id="r_a9b42f3f0cf70b51b2d3c6fd880efe2e2"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9b42f3f0cf70b51b2d3c6fd880efe2e2">TypeFileGroupDescriptorW</a> = &quot;FileGroupDescriptorW&quot;</td></tr>
+<tr class="memitem:a5123443a8cb370c25025266c36c25ca3" id="r_a5123443a8cb370c25025266c36c25ca3"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a5123443a8cb370c25025266c36c25ca3">TypeFileGroupDescriptor</a> = &quot;FileGroupDescriptor&quot;</td></tr>
+<tr class="memitem:a65a145a62d7531cf6aff91efa0557265" id="r_a65a145a62d7531cf6aff91efa0557265"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a65a145a62d7531cf6aff91efa0557265">MimeQtFileGroupDescriptorW</a> =&quot;application/x-qt-windows-mime;value=\&quot;FileGroupDescriptorW\&quot;&quot;</td></tr>
+<tr class="memitem:ad5f45eca6b1d81c12b5229fb08ad27ea" id="r_ad5f45eca6b1d81c12b5229fb08ad27ea"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad5f45eca6b1d81c12b5229fb08ad27ea">MimeHtml</a> = &quot;text/html&quot;</td></tr>
+<tr class="memitem:a1444f8102a598fe38399f04dc6f9480a" id="r_a1444f8102a598fe38399f04dc6f9480a"><td class="memItemLeft">static const QString &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a1444f8102a598fe38399f04dc6f9480a">TypeHtmlFormat</a> = &quot;HTML Format&quot;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected 成员函数</h2></td></tr>
+<tr class="memitem:ac7d870ddc8c26598605e250fae76d8cf" id="r_ac7d870ddc8c26598605e250fae76d8cf"><td class="memItemLeft">virtual QVariant&#160;</td><td class="memItemRight"><a class="el" href="#ac7d870ddc8c26598605e250fae76d8cf">retrieveData</a> (const QString &amp;mimeType, QMetaType preferredType) const override</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-slots" class="groupheader"><a id="pri-slots" name="pri-slots"></a>
+Private 槽</h2></td></tr>
+<tr class="memitem:ad78505cbc8320ded33f099a1f4a6b2bd" id="r_ad78505cbc8320ded33f099a1f4a6b2bd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad78505cbc8320ded33f099a1f4a6b2bd">slotRequestFileFromServer</a> (const QString &amp;mimeType, const QString &amp;valueName, const void *pData, const UINT32 nLen)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private 成员函数</h2></td></tr>
+<tr class="memitem:a4c862355e165256f4879971028875a02" id="r_a4c862355e165256f4879971028875a02"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a4c862355e165256f4879971028875a02">AddFormat</a> (UINT32 id, const char *name)</td></tr>
+<tr class="memitem:aba6f94b1ccb661a30a189d52a01eb1f1" id="r_aba6f94b1ccb661a30a189d52a01eb1f1"><td class="memItemLeft">UINT32&#160;</td><td class="memItemRight"><a class="el" href="#aba6f94b1ccb661a30a189d52a01eb1f1">GetIDFromMime</a> (const QString &amp;szMime) const</td></tr>
+<tr class="memitem:add13d848b523a64722a14eccecd02ddb" id="r_add13d848b523a64722a14eccecd02ddb"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#add13d848b523a64722a14eccecd02ddb">isText</a> (QString mimeType, bool bRegular=true) const</td></tr>
+<tr class="memitem:aed07e5a674a47762aadb9bb7e2f84822" id="r_aed07e5a674a47762aadb9bb7e2f84822"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aed07e5a674a47762aadb9bb7e2f84822">isHtml</a> (QString mimeType, bool bRegular=true) const</td></tr>
+<tr class="memitem:a1e32ea7730c6c9eb712bc2e2a895b840" id="r_a1e32ea7730c6c9eb712bc2e2a895b840"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1e32ea7730c6c9eb712bc2e2a895b840">isImage</a> (QString mimeType, bool bRegular=true) const</td></tr>
+<tr class="memitem:a389f93937dad1101063abfa4b7109e6b" id="r_a389f93937dad1101063abfa4b7109e6b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a389f93937dad1101063abfa4b7109e6b">isBitmap</a> (QString mimeType) const</td></tr>
+<tr class="memitem:ac66ed3dda7066904c89540f996d75473" id="r_ac66ed3dda7066904c89540f996d75473"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac66ed3dda7066904c89540f996d75473">isUrls</a> (QString mimeType, bool bRegular=true) const</td></tr>
+<tr class="memitem:a45310089e6b09ea6968821315cb6fcbe" id="r_a45310089e6b09ea6968821315cb6fcbe"><td class="memItemLeft">const QStringList&#160;</td><td class="memItemRight"><a class="el" href="#a45310089e6b09ea6968821315cb6fcbe">GetMimeImage</a> ()</td></tr>
+<tr class="memitem:afeb6948c92e44d9bd9bff7d3ef47e5a8" id="r_afeb6948c92e44d9bd9bff7d3ef47e5a8"><td class="memItemLeft">const QStringList&#160;</td><td class="memItemRight"><a class="el" href="#afeb6948c92e44d9bd9bff7d3ef47e5a8">GetMimeText</a> ()</td></tr>
+<tr class="memitem:a7ad380b02ab392e685d1d34a8e2b5c8c" id="r_a7ad380b02ab392e685d1d34a8e2b5c8c"><td class="memItemLeft">const QStringList&#160;</td><td class="memItemRight"><a class="el" href="#a7ad380b02ab392e685d1d34a8e2b5c8c">GetMimeHtml</a> ()</td></tr>
+<tr class="memitem:a90d690778de7714a32cd0252cfe17e4e" id="r_a90d690778de7714a32cd0252cfe17e4e"><td class="memItemLeft">const QStringList&#160;</td><td class="memItemRight"><a class="el" href="#a90d690778de7714a32cd0252cfe17e4e">GetMimeFile</a> ()</td></tr>
+<tr class="memitem:a56d4482976aad339fe1de063b1d286e8" id="r_a56d4482976aad339fe1de063b1d286e8"><td class="memItemLeft">UINT&#160;</td><td class="memItemRight"><a class="el" href="#a56d4482976aad339fe1de063b1d286e8">sendRequestFilecontents</a> (UINT32 listIndex, UINT32 dwFlags, DWORD nPositionHigh, DWORD nPositionLow, UINT32 cbRequested)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Private 属性</h2></td></tr>
+<tr class="memitem:afe96d67d4e7a65ff7590c5fca6626877" id="r_afe96d67d4e7a65ff7590c5fca6626877"><td class="memItemLeft">friend&#160;</td><td class="memItemRight"><a class="el" href="#afe96d67d4e7a65ff7590c5fca6626877">CClipboardFreeRDP</a></td></tr>
+<tr class="memitem:ad06fe07de352555d70883ac2ac6b7681" id="r_ad06fe07de352555d70883ac2ac6b7681"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="#ad06fe07de352555d70883ac2ac6b7681">m_szId</a></td></tr>
+<tr class="memitem:a9b138a27256190804bb63c0c88cd9078" id="r_a9b138a27256190804bb63c0c88cd9078"><td class="memItemLeft">CliprdrClientContext *&#160;</td><td class="memItemRight"><a class="el" href="#a9b138a27256190804bb63c0c88cd9078">m_pContext</a></td></tr>
+<tr class="memitem:a71eee96d49d779ae3e4d4256a5ae0bba" id="r_a71eee96d49d779ae3e4d4256a5ae0bba"><td class="memItemLeft">wClipboard *&#160;</td><td class="memItemRight"><a class="el" href="#a71eee96d49d779ae3e4d4256a5ae0bba">m_pClipboard</a></td></tr>
+<tr class="memitem:a63c0645fe46177d768afe9c20a55928e" id="r_a63c0645fe46177d768afe9c20a55928e"><td class="memItemLeft">QVector&lt; <a class="el" href="structCClipboardMimeData_1_1__FORMAT.html">_FORMAT</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a63c0645fe46177d768afe9c20a55928e">m_Formats</a></td></tr>
+<tr class="memitem:a1f5a2d875f9593e7285006d75063fb77" id="r_a1f5a2d875f9593e7285006d75063fb77"><td class="memItemLeft">QStringList&#160;</td><td class="memItemRight"><a class="el" href="#a1f5a2d875f9593e7285006d75063fb77">m_lstFormats</a></td></tr>
+<tr class="memitem:a3186ecc04caaaeeaec4470eb92359aae" id="r_a3186ecc04caaaeeaec4470eb92359aae"><td class="memItemLeft">QVariant&#160;</td><td class="memItemRight"><a class="el" href="#a3186ecc04caaaeeaec4470eb92359aae">m_Variant</a></td></tr>
+<tr class="memitem:a837a5e2901c87eb424bc528c95b04e5a" id="r_a837a5e2901c87eb424bc528c95b04e5a"><td class="memItemLeft">QVariant&#160;</td><td class="memItemRight"><a class="el" href="#a837a5e2901c87eb424bc528c95b04e5a">m_gnomeFiles</a></td></tr>
+<tr class="memitem:a251841c32851fe2421ec66e06294babd" id="r_a251841c32851fe2421ec66e06294babd"><td class="memItemLeft">QVariant&#160;</td><td class="memItemRight"><a class="el" href="#a251841c32851fe2421ec66e06294babd">m_uriFiles</a></td></tr>
+<tr class="memitem:a76baff50e6beef7a56b7a34fabe0d254" id="r_a76baff50e6beef7a56b7a34fabe0d254"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a76baff50e6beef7a56b7a34fabe0d254">m_bExit</a></td></tr>
+<tr class="memitem:a3a133236531f0a79be702b232bcf3caf" id="r_a3a133236531f0a79be702b232bcf3caf"><td class="memItemLeft">QMap&lt; UINT32, QSharedPointer&lt; <a class="el" href="structCClipboardMimeData_1_1__CliprdrFileStream.html">_CliprdrFileStream</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3a133236531f0a79be702b232bcf3caf">m_Stream</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock">
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00018">18</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a4623a37d5848a8952efa058929de29a9" name="a4623a37d5848a8952efa058929de29a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4623a37d5848a8952efa058929de29a9">&#9670;&#160;</a></span>CClipboardMimeData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">CClipboardMimeData::CClipboardMimeData </td>
+          <td>(</td>
+          <td class="paramtype">CliprdrClientContext *</td>          <td class="paramname"><span class="paramname"><em>pContext</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00109">109</a> 行定义.</p>
+
+</div>
+</div>
+<a id="adf2508a48dc993be5cfd5fbef014cea0" name="adf2508a48dc993be5cfd5fbef014cea0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf2508a48dc993be5cfd5fbef014cea0">&#9670;&#160;</a></span>~CClipboardMimeData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">CClipboardMimeData::~CClipboardMimeData </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00136">136</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a4c862355e165256f4879971028875a02" name="a4c862355e165256f4879971028875a02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c862355e165256f4879971028875a02">&#9670;&#160;</a></span>AddFormat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int CClipboardMimeData::AddFormat </td>
+          <td>(</td>
+          <td class="paramtype">UINT32</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00149">149</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab0cd23c414d4e89675ce1d011ee90d34" name="ab0cd23c414d4e89675ce1d011ee90d34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0cd23c414d4e89675ce1d011ee90d34">&#9670;&#160;</a></span>formats()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QStringList CClipboardMimeData::formats </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00281">281</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a67baf4dcec89fb55a16903ec196abe8d" name="a67baf4dcec89fb55a16903ec196abe8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67baf4dcec89fb55a16903ec196abe8d">&#9670;&#160;</a></span>GetId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString CClipboardMimeData::GetId </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00144">144</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aba6f94b1ccb661a30a189d52a01eb1f1" name="aba6f94b1ccb661a30a189d52a01eb1f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba6f94b1ccb661a30a189d52a01eb1f1">&#9670;&#160;</a></span>GetIDFromMime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">UINT32 CClipboardMimeData::GetIDFromMime </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>szMime</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00611">611</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a90d690778de7714a32cd0252cfe17e4e" name="a90d690778de7714a32cd0252cfe17e4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90d690778de7714a32cd0252cfe17e4e">&#9670;&#160;</a></span>GetMimeFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QStringList CClipboardMimeData::GetMimeFile </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00605">605</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a7ad380b02ab392e685d1d34a8e2b5c8c" name="a7ad380b02ab392e685d1d34a8e2b5c8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ad380b02ab392e685d1d34a8e2b5c8c">&#9670;&#160;</a></span>GetMimeHtml()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QStringList CClipboardMimeData::GetMimeHtml </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00578">578</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a45310089e6b09ea6968821315cb6fcbe" name="a45310089e6b09ea6968821315cb6fcbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45310089e6b09ea6968821315cb6fcbe">&#9670;&#160;</a></span>GetMimeImage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QStringList CClipboardMimeData::GetMimeImage </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00583">583</a> 行定义.</p>
+
+</div>
+</div>
+<a id="afeb6948c92e44d9bd9bff7d3ef47e5a8" name="afeb6948c92e44d9bd9bff7d3ef47e5a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afeb6948c92e44d9bd9bff7d3ef47e5a8">&#9670;&#160;</a></span>GetMimeText()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QStringList CClipboardMimeData::GetMimeText </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00573">573</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a68f1484b94377f5ccf9ebd72ae299208" name="a68f1484b94377f5ccf9ebd72ae299208"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68f1484b94377f5ccf9ebd72ae299208">&#9670;&#160;</a></span>hasFormat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CClipboardMimeData::hasFormat </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>mimetype</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00272">272</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a389f93937dad1101063abfa4b7109e6b" name="a389f93937dad1101063abfa4b7109e6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a389f93937dad1101063abfa4b7109e6b">&#9670;&#160;</a></span>isBitmap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CClipboardMimeData::isBitmap </td>
+          <td>(</td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>mimeType</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00528">528</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aed07e5a674a47762aadb9bb7e2f84822" name="aed07e5a674a47762aadb9bb7e2f84822"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed07e5a674a47762aadb9bb7e2f84822">&#9670;&#160;</a></span>isHtml()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CClipboardMimeData::isHtml </td>
+          <td>(</td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>mimeType</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>bRegular</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00502">502</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1e32ea7730c6c9eb712bc2e2a895b840" name="a1e32ea7730c6c9eb712bc2e2a895b840"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e32ea7730c6c9eb712bc2e2a895b840">&#9670;&#160;</a></span>isImage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CClipboardMimeData::isImage </td>
+          <td>(</td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>mimeType</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>bRegular</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00542">542</a> 行定义.</p>
+
+</div>
+</div>
+<a id="add13d848b523a64722a14eccecd02ddb" name="add13d848b523a64722a14eccecd02ddb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add13d848b523a64722a14eccecd02ddb">&#9670;&#160;</a></span>isText()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CClipboardMimeData::isText </td>
+          <td>(</td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>mimeType</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>bRegular</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00481">481</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ac66ed3dda7066904c89540f996d75473" name="ac66ed3dda7066904c89540f996d75473"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac66ed3dda7066904c89540f996d75473">&#9670;&#160;</a></span>isUrls()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CClipboardMimeData::isUrls </td>
+          <td>(</td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>mimeType</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>bRegular</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00512">512</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ac7d870ddc8c26598605e250fae76d8cf" name="ac7d870ddc8c26598605e250fae76d8cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7d870ddc8c26598605e250fae76d8cf">&#9670;&#160;</a></span>retrieveData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QVariant CClipboardMimeData::retrieveData </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>mimeType</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">QMetaType</td>          <td class="paramname"><span class="paramname"><em>preferredType</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00289">289</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a56d4482976aad339fe1de063b1d286e8" name="a56d4482976aad339fe1de063b1d286e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56d4482976aad339fe1de063b1d286e8">&#9670;&#160;</a></span>sendRequestFilecontents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">UINT CClipboardMimeData::sendRequestFilecontents </td>
+          <td>(</td>
+          <td class="paramtype">UINT32</td>          <td class="paramname"><span class="paramname"><em>listIndex</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">UINT32</td>          <td class="paramname"><span class="paramname"><em>dwFlags</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DWORD</td>          <td class="paramname"><span class="paramname"><em>nPositionHigh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DWORD</td>          <td class="paramname"><span class="paramname"><em>nPositionLow</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">UINT32</td>          <td class="paramname"><span class="paramname"><em>cbRequested</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00822">822</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae15311aa029323c24b6d27d6a2f7b826" name="ae15311aa029323c24b6d27d6a2f7b826"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae15311aa029323c24b6d27d6a2f7b826">&#9670;&#160;</a></span>SetFormat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int CClipboardMimeData::SetFormat </td>
+          <td>(</td>
+          <td class="paramtype">const CLIPRDR_FORMAT_LIST *</td>          <td class="paramname"><span class="paramname"><em>pList</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00176">176</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad78505cbc8320ded33f099a1f4a6b2bd" name="ad78505cbc8320ded33f099a1f4a6b2bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad78505cbc8320ded33f099a1f4a6b2bd">&#9670;&#160;</a></span>slotRequestFileFromServer</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void CClipboardMimeData::slotRequestFileFromServer </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>mimeType</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>valueName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>pData</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const UINT32</td>          <td class="paramname"><span class="paramname"><em>nLen</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00668">668</a> 行定义.</p>
+
+</div>
+</div>
+<a id="adc5097cf20235ffe063ae32e9061a232" name="adc5097cf20235ffe063ae32e9061a232"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc5097cf20235ffe063ae32e9061a232">&#9670;&#160;</a></span>slotServerFileContentsRespose</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void CClipboardMimeData::slotServerFileContentsRespose </td>
+          <td>(</td>
+          <td class="paramtype">UINT32</td>          <td class="paramname"><span class="paramname"><em>streamId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">QByteArray &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00872">872</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a06331772a29d412a3f9eb15a81a2893d" name="a06331772a29d412a3f9eb15a81a2893d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06331772a29d412a3f9eb15a81a2893d">&#9670;&#160;</a></span>slotServerFormatData</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void CClipboardMimeData::slotServerFormatData </td>
+          <td>(</td>
+          <td class="paramtype">const BYTE *</td>          <td class="paramname"><span class="paramname"><em>pData</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">UINT32</td>          <td class="paramname"><span class="paramname"><em>nLen</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">UINT32</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>szMimeType</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>if(pData == nullptr &amp;&amp; nLen == 0) is Notify clipboard program has exited </p>
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a> 第 <a class="el" href="ClipboardMimeData_8cpp_source.html#l00343">343</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">类成员变量说明</h2>
+<a id="afe96d67d4e7a65ff7590c5fca6626877" name="afe96d67d4e7a65ff7590c5fca6626877"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe96d67d4e7a65ff7590c5fca6626877">&#9670;&#160;</a></span>CClipboardFreeRDP</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend CClipboardMimeData::CClipboardFreeRDP</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00105">105</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a76baff50e6beef7a56b7a34fabe0d254" name="a76baff50e6beef7a56b7a34fabe0d254"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76baff50e6beef7a56b7a34fabe0d254">&#9670;&#160;</a></span>m_bExit</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CClipboardMimeData::m_bExit</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00122">122</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a63c0645fe46177d768afe9c20a55928e" name="a63c0645fe46177d768afe9c20a55928e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63c0645fe46177d768afe9c20a55928e">&#9670;&#160;</a></span>m_Formats</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QVector&lt;<a class="el" href="structCClipboardMimeData_1_1__FORMAT.html">_FORMAT</a>&gt; CClipboardMimeData::m_Formats</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00116">116</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a837a5e2901c87eb424bc528c95b04e5a" name="a837a5e2901c87eb424bc528c95b04e5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a837a5e2901c87eb424bc528c95b04e5a">&#9670;&#160;</a></span>m_gnomeFiles</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QVariant CClipboardMimeData::m_gnomeFiles</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00120">120</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1f5a2d875f9593e7285006d75063fb77" name="a1f5a2d875f9593e7285006d75063fb77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f5a2d875f9593e7285006d75063fb77">&#9670;&#160;</a></span>m_lstFormats</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QStringList CClipboardMimeData::m_lstFormats</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00117">117</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a71eee96d49d779ae3e4d4256a5ae0bba" name="a71eee96d49d779ae3e4d4256a5ae0bba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71eee96d49d779ae3e4d4256a5ae0bba">&#9670;&#160;</a></span>m_pClipboard</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wClipboard* CClipboardMimeData::m_pClipboard</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00110">110</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9b138a27256190804bb63c0c88cd9078" name="a9b138a27256190804bb63c0c88cd9078"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b138a27256190804bb63c0c88cd9078">&#9670;&#160;</a></span>m_pContext</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">CliprdrClientContext* CClipboardMimeData::m_pContext</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00109">109</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a3a133236531f0a79be702b232bcf3caf" name="a3a133236531f0a79be702b232bcf3caf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a133236531f0a79be702b232bcf3caf">&#9670;&#160;</a></span>m_Stream</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QMap&lt;UINT32, QSharedPointer&lt;<a class="el" href="structCClipboardMimeData_1_1__CliprdrFileStream.html">_CliprdrFileStream</a>&gt; &gt; CClipboardMimeData::m_Stream</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00131">131</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad06fe07de352555d70883ac2ac6b7681" name="ad06fe07de352555d70883ac2ac6b7681"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad06fe07de352555d70883ac2ac6b7681">&#9670;&#160;</a></span>m_szId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QString CClipboardMimeData::m_szId</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00107">107</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a251841c32851fe2421ec66e06294babd" name="a251841c32851fe2421ec66e06294babd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a251841c32851fe2421ec66e06294babd">&#9670;&#160;</a></span>m_uriFiles</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QVariant CClipboardMimeData::m_uriFiles</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00121">121</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a3186ecc04caaaeeaec4470eb92359aae" name="a3186ecc04caaaeeaec4470eb92359aae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3186ecc04caaaeeaec4470eb92359aae">&#9670;&#160;</a></span>m_Variant</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QVariant CClipboardMimeData::m_Variant</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00119">119</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a55e396fe62cf86c255281d988de3b16a" name="a55e396fe62cf86c255281d988de3b16a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55e396fe62cf86c255281d988de3b16a">&#9670;&#160;</a></span>MimeAvif</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeAvif = &quot;image/avif&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00037">37</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ac4dc14f42c117113424890629fd1fc6e" name="ac4dc14f42c117113424890629fd1fc6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4dc14f42c117113424890629fd1fc6e">&#9670;&#160;</a></span>MimeBmp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeBmp = &quot;image/bmp&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00032">32</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa91129565ab7a50ce6365100db17ea2c" name="aa91129565ab7a50ce6365100db17ea2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa91129565ab7a50ce6365100db17ea2c">&#9670;&#160;</a></span>MimeGnomeCopyiedFiles</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeGnomeCopyiedFiles = &quot;x-special/gnome-copied-files&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00045">45</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad5f45eca6b1d81c12b5229fb08ad27ea" name="ad5f45eca6b1d81c12b5229fb08ad27ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5f45eca6b1d81c12b5229fb08ad27ea">&#9670;&#160;</a></span>MimeHtml</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeHtml = &quot;text/html&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00051">51</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a18546bdd070c97a9df35b1cf2014ccdf" name="a18546bdd070c97a9df35b1cf2014ccdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18546bdd070c97a9df35b1cf2014ccdf">&#9670;&#160;</a></span>MimeJpeg</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeJpeg = &quot;image/jpeg&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00040">40</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a62d6f022a6918f370400a3d539a4e6a0" name="a62d6f022a6918f370400a3d539a4e6a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62d6f022a6918f370400a3d539a4e6a0">&#9670;&#160;</a></span>MimeJxl</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeJxl = &quot;image/jxl&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00036">36</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aae0700518dbba8f3aa45174d6b487794" name="aae0700518dbba8f3aa45174d6b487794"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae0700518dbba8f3aa45174d6b487794">&#9670;&#160;</a></span>MimeMateCopyiedFiles</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeMateCopyiedFiles = &quot;x-special/mate-copied-files&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00046">46</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a5f232da04dd009acb7a680b87fd4ada7" name="a5f232da04dd009acb7a680b87fd4ada7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f232da04dd009acb7a680b87fd4ada7">&#9670;&#160;</a></span>MimePng</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimePng = &quot;image/png&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00038">38</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a65a145a62d7531cf6aff91efa0557265" name="a65a145a62d7531cf6aff91efa0557265"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65a145a62d7531cf6aff91efa0557265">&#9670;&#160;</a></span>MimeQtFileGroupDescriptorW</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeQtFileGroupDescriptorW =&quot;application/x-qt-windows-mime;value=\&quot;FileGroupDescriptorW\&quot;&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00049">49</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a70c9d681364cfb5a57a5c49de0e16bff" name="a70c9d681364cfb5a57a5c49de0e16bff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70c9d681364cfb5a57a5c49de0e16bff">&#9670;&#160;</a></span>MimeQtImage</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeQtImage = &quot;application/x-qt-image&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00042">42</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af61adc5cf362b36a61d3d60d66ee164c" name="af61adc5cf362b36a61d3d60d66ee164c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af61adc5cf362b36a61d3d60d66ee164c">&#9670;&#160;</a></span>MimeTextPlain</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeTextPlain = &quot;text/plain&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00029">29</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa4a832822ad71bd97c22bba95fcbdeed" name="aa4a832822ad71bd97c22bba95fcbdeed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4a832822ad71bd97c22bba95fcbdeed">&#9670;&#160;</a></span>MimeTextUtf8</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeTextUtf8 = CClipboardMimeData::MimeTextPlain + &quot;;charset=utf-8&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00030">30</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a7c32c2bf0bcc2f3e873fb15c7a893f37" name="a7c32c2bf0bcc2f3e873fb15c7a893f37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c32c2bf0bcc2f3e873fb15c7a893f37">&#9670;&#160;</a></span>MimeTiff</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeTiff = &quot;image/tiff&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00041">41</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a95ec7db46def55b09c30d927cf299e28" name="a95ec7db46def55b09c30d927cf299e28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95ec7db46def55b09c30d927cf299e28">&#9670;&#160;</a></span>MimeUriList</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeUriList = &quot;text/uri-list&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00044">44</a> 行定义.</p>
+
+</div>
+</div>
+<a id="abd1fac6756244e395598fa3fe4038eec" name="abd1fac6756244e395598fa3fe4038eec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd1fac6756244e395598fa3fe4038eec">&#9670;&#160;</a></span>MimeWebp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeWebp = &quot;image/webp&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00039">39</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9a289c3d370704be907ba5ec6fa90a76" name="a9a289c3d370704be907ba5ec6fa90a76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a289c3d370704be907ba5ec6fa90a76">&#9670;&#160;</a></span>MimeXBmp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeXBmp = &quot;image/x-bmp&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00033">33</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a76b613037695bc4f8d9b9ab30f9f087b" name="a76b613037695bc4f8d9b9ab30f9f087b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76b613037695bc4f8d9b9ab30f9f087b">&#9670;&#160;</a></span>MimeXMsBmp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeXMsBmp = &quot;image/x-MS-bmp&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00034">34</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad16166b3497fcd3297218d07f621b821" name="ad16166b3497fcd3297218d07f621b821"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad16166b3497fcd3297218d07f621b821">&#9670;&#160;</a></span>MimeXWinBitmap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::MimeXWinBitmap = &quot;image/x-win-bitmap&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00035">35</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a5123443a8cb370c25025266c36c25ca3" name="a5123443a8cb370c25025266c36c25ca3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5123443a8cb370c25025266c36c25ca3">&#9670;&#160;</a></span>TypeFileGroupDescriptor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::TypeFileGroupDescriptor = &quot;FileGroupDescriptor&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00048">48</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9b42f3f0cf70b51b2d3c6fd880efe2e2" name="a9b42f3f0cf70b51b2d3c6fd880efe2e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b42f3f0cf70b51b2d3c6fd880efe2e2">&#9670;&#160;</a></span>TypeFileGroupDescriptorW</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::TypeFileGroupDescriptorW = &quot;FileGroupDescriptorW&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00047">47</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1444f8102a598fe38399f04dc6f9480a" name="a1444f8102a598fe38399f04dc6f9480a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1444f8102a598fe38399f04dc6f9480a">&#9670;&#160;</a></span>TypeHtmlFormat</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const QString &amp; CClipboardMimeData::TypeHtmlFormat = &quot;HTML Format&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a> 第 <a class="el" href="ClipboardMimeData_8h_source.html#l00052">52</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>/home/runner/work/RabbitRemoteControl/RabbitRemoteControl/Plugins/FreeRDP/Client/<a class="el" href="ClipboardMimeData_8h_source.html">ClipboardMimeData.h</a></li>
+<li>/home/runner/work/RabbitRemoteControl/RabbitRemoteControl/Plugins/FreeRDP/Client/<a class="el" href="ClipboardMimeData_8cpp_source.html">ClipboardMimeData.cpp</a></li>
+</ul>
+</div><!-- contents -->
+<!-- HTML footer for doxygen 1.8.16-->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer">
+<a href="mailto:kl222@126.com" >作者：康林 (kl222@126.com) </a>
+<p/>
+<a href="https://github.com/KangLin/LunarCalendar">版权所有(c) 康林工作室 保留所有权力</a>
+</address>
+</body>
+</html>
