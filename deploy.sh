@@ -442,7 +442,7 @@ push_remote_repository() {
 
         # Push commits and tags
         git push origin "$VERSION"
-        git push origin HEAD
+        #git push origin HEAD
 
         echo_success "Push to remote repository successfully!"
     fi
