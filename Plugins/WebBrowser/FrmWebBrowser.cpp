@@ -39,7 +39,7 @@
 #include "AutoCompleteLineEdit.h"
 #include "FrmBookmark.h"
 #include "FrmAddBookmark.h"
-#include "DlgSettings.h"
+#include "DlgSettingsWebBrowser.h"
 #include "ParameterGlobal.h"
 #include "ProtocolManager.h"
 #include "FrmWebBrowser.h"
@@ -180,7 +180,7 @@ CFrmWebBrowser::CFrmWebBrowser(CParameterWebBrowser *pPara,
     check = connect(pAddressCompleter, &CAddressCompleter::sigCommand,
                     this, [&](const QString& cmd) {
         if(cmd.startsWith("@setting")) {
-            CDlgSettings dlg(GetProfile(), m_pPara);
+            CDlgSettingsWebBrowser dlg(GetProfile(), m_pPara);
             RC_SHOW_WINDOW(&dlg);
         } else if(cmd.startsWith("@history")) {
             slotHistory();

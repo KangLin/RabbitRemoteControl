@@ -1,7 +1,7 @@
 // Author: Kang Lin <kl222@126.com>
 
 #include <QLoggingCategory>
-#include <DlgSettings.h>
+#include "DlgSettingsWebBrowser.h"
 #include "Plugin.h"
 #include "ParameterGlobal.h"
 #include "OperateWebBrowser.h"
@@ -69,7 +69,7 @@ QDialog *COperateWebBrowser::OnOpenDialogSettings(QWidget *parent)
 {
     qDebug(log) << Q_FUNC_INFO;
     Q_ASSERT(m_pWeb);
-    return new CDlgSettings(m_pWeb->GetProfile(), &m_Parameter, parent);
+    return new CDlgSettingsWebBrowser(m_pWeb->GetProfile(), &m_Parameter, parent);
 }
 
 int COperateWebBrowser::Initial()

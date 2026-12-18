@@ -34,7 +34,7 @@ set(WebBrowser_SOURCE_FILES
     FrmWebView.cpp
     FrmDownload.cpp
     FrmDownloadManager.cpp
-    DlgSettings.cpp
+    DlgSettingsWebBrowser.cpp
     ParameterWebBrowser.cpp
     FrmPopup.cpp
     PasswordStore.cpp
@@ -59,7 +59,7 @@ set(WebBrowser_HEADER_FILES
     FrmWebView.h
     FrmDownload.h
     FrmDownloadManager.h
-    DlgSettings.h
+    DlgSettingsWebBrowser.h
     ParameterWebBrowser.h
     FrmPopup.h
     PasswordStore.h
@@ -79,7 +79,7 @@ set(WebBrowser_HEADER_FILES
     )
 set(WebBrowser_UI_FILES
     FrmDownload.ui
-    DlgSettings.ui
+    DlgSettingsWebBrowser.ui
     History/FrmHistory.ui
     Bookmark/FrmBookmark.ui
     Bookmark/FrmAddBookmark.ui

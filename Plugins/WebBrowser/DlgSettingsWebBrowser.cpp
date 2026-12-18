@@ -8,15 +8,15 @@
     #include "FrmExtensionStore.h"
 #endif
 #include "FrmWebBrowser.h"
-#include "DlgSettings.h"
-#include "ui_DlgSettings.h"
+#include "DlgSettingsWebBrowser.h"
+#include "ui_DlgSettingsWebBrowser.h"
 
 static Q_LOGGING_CATEGORY(log, "WebBrowser.Parameter")
-CDlgSettings::CDlgSettings(QWebEngineProfile *pProfile,
+CDlgSettingsWebBrowser::CDlgSettingsWebBrowser(QWebEngineProfile *pProfile,
                            CParameterWebBrowser *para,
                            QWidget *parent)
     : QDialog(parent)
-    , ui(new Ui::CDlgSettings)
+    , ui(new Ui::CDlgSettingsWebBrowser)
     , m_pPara(para)
     , m_pSearchModel(nullptr)
     , m_pRecordUI(nullptr)
@@ -77,12 +77,12 @@ CDlgSettings::CDlgSettings(QWebEngineProfile *pProfile,
 #endif
 }
 
-CDlgSettings::~CDlgSettings()
+CDlgSettingsWebBrowser::~CDlgSettingsWebBrowser()
 {
     delete ui;
 }
 
-void CDlgSettings::accept()
+void CDlgSettingsWebBrowser::accept()
 {
     m_pPara->SetName(ui->leName->text());
     m_pPara->SetHomeUrl(ui->leHomeUrl->text());
@@ -117,13 +117,13 @@ void CDlgSettings::accept()
     QDialog::accept();
 }
 
-void CDlgSettings::on_leHomeUrl_editingFinished()
+void CDlgSettingsWebBrowser::on_leHomeUrl_editingFinished()
 {
     if(ui->leTabUrl->text().isEmpty())
         ui->leTabUrl->setText(ui->leHomeUrl->text());
 }
 
-void CDlgSettings::on_pbDownloadFolder_clicked()
+void CDlgSettingsWebBrowser::on_pbDownloadFolder_clicked()
 {
     QString szDir = ui->leDownloadFolder->text();
     if(szDir.isEmpty())

@@ -1,5 +1,7 @@
 // Author: Kang Lin <kl222@126.com>
+
 #pragma once
+
 #include <QDialog>
 #include <QStandardItemModel>
 #include <QWebEngineProfile>
@@ -10,29 +12,26 @@
 
 class CFrmWebBrowser;
 namespace Ui {
-class CDlgSettings;
+class CDlgSettingsWebBrowser;
 }
 
-class CDlgSettings : public QDialog
+class CDlgSettingsWebBrowser : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit CDlgSettings(QWebEngineProfile* pProfile,
+    explicit CDlgSettingsWebBrowser(QWebEngineProfile* pProfile,
                           CParameterWebBrowser* para,
                           QWidget *parent = nullptr);
-    ~CDlgSettings();
+    ~CDlgSettingsWebBrowser();
 
-public slots:
+public Q_SLOTS:
     virtual void accept() override;
-
-private slots:
     void on_leHomeUrl_editingFinished();
-
     void on_pbDownloadFolder_clicked();
 
 private:
-    Ui::CDlgSettings *ui;
+    Ui::CDlgSettingsWebBrowser *ui;
     CParameterWebBrowser* m_pPara;
     QStandardItemModel* m_pSearchModel;
     CParameterRecordUI* m_pRecordUI;
