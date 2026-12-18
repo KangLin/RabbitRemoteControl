@@ -60,6 +60,8 @@ void ShowMessageInSplashScreen(const QString &szMsg)
 #endif
             }
             RC_SHOW_WINDOW(pSplashScreen);
+            pSplashScreen->activateWindow();
+            pSplashScreen->raise();
             QPixmap pixmap;
             QIcon icon = QIcon::fromTheme("rabbitremotecontrol_splashscreen");
             if(!icon.isNull())
@@ -80,8 +82,6 @@ void ShowMessageInSplashScreen(const QString &szMsg)
     pSplashScreen->showMessage(
         szTitle + szMsg, Qt::AlignCenter,
         pSplashScreen->palette().color(QPalette::WindowText));
-    pSplashScreen->activateWindow();
-    pSplashScreen->raise();
     QCoreApplication::processEvents(QEventLoop::AllEvents, 50);
 }
 
