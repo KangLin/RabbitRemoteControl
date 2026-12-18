@@ -2,7 +2,7 @@
 
 #include "OperateFreeRDP.h"
 #include "BackendFreeRDP.h"
-#include "DlgSetFreeRDP.h"
+#include "DlgSettingsFreeRDP.h"
 #include <QInputDialog>
 #include <QLoggingCategory>
 
@@ -50,7 +50,7 @@ int COperateFreeRDP::Clean()
 
 QDialog* COperateFreeRDP::OnOpenDialogSettings(QWidget *parent)
 {
-    return new CDlgSetFreeRDP(&m_ParameterFreeRdp, parent);
+    return new CDlgSettingsFreeRDP(&m_ParameterFreeRdp, parent);
 }
 
 CBackend *COperateFreeRDP::InstanceBackend()

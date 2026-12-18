@@ -12,16 +12,16 @@
 #include "ParameterFreeRDP.h"
 
 namespace Ui {
-class CDlgSetFreeRDP;
+class CDlgSettingsFreeRDP;
 }
 
-class CDlgSetFreeRDP : public QDialog
+class CDlgSettingsFreeRDP : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit CDlgSetFreeRDP(CParameterFreeRDP* pSettings, QWidget *parent = nullptr);
-    ~CDlgSetFreeRDP();
+    explicit CDlgSettingsFreeRDP(CParameterFreeRDP* pSettings, QWidget *parent = nullptr);
+    ~CDlgSettingsFreeRDP();
 
 public Q_SLOTS:
     // QDialog interface
@@ -56,7 +56,7 @@ private:
     int ShowDriveSelected(int counts);
 
 private:
-    Ui::CDlgSetFreeRDP *ui;
+    Ui::CDlgSettingsFreeRDP *ui;
     CParameterFreeRDP* m_pSettings;
     QFileSystemModel* m_pFileModel;
 

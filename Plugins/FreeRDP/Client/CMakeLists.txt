@@ -11,7 +11,7 @@ SET(FreeRDP_SOURCE_FILES
     PluginFreeRDP.cpp
     BackendFreeRDP.cpp
     OperateFreeRDP.cpp
-    DlgSetFreeRDP.cpp
+    DlgSettingsFreeRDP.cpp
     ConvertKeyCode.cpp
     CursorFreeRDP.cpp
     ClipboardFreeRDP.cpp
@@ -25,7 +25,7 @@ SET(FreeRDP_HEADER_FILES
     PluginFreeRDP.h
     BackendFreeRDP.h
     OperateFreeRDP.h
-    DlgSetFreeRDP.h
+    DlgSettingsFreeRDP.h
     ConvertKeyCode.h
     CursorFreeRDP.h
     ClipboardFreeRDP.h
@@ -35,7 +35,7 @@ SET(FreeRDP_HEADER_FILES
     )
 
 SET(FreeRDP_UI_FILES
-    DlgSetFreeRDP.ui
+    DlgSettingsFreeRDP.ui
     DlgGetUserPasswordFreeRDP.ui
     DlgDesktopSize.ui
     )

@@ -22,14 +22,14 @@
 #include "freerdp/version.h"
 
 #include "ParameterNetUI.h"
-#include "ui_DlgSetFreeRDP.h"
-#include "DlgSetFreeRDP.h"
+#include "ui_DlgSettingsFreeRDP.h"
+#include "DlgSettingsFreeRDP.h"
 
 static Q_LOGGING_CATEGORY(log, "FreeRDP.Parameter.Dlg")
 
-CDlgSetFreeRDP::CDlgSetFreeRDP(CParameterFreeRDP *pSettings, QWidget *parent) :
+CDlgSettingsFreeRDP::CDlgSettingsFreeRDP(CParameterFreeRDP *pSettings, QWidget *parent) :
     QDialog(parent)
-    , ui(new Ui::CDlgSetFreeRDP)
+    , ui(new Ui::CDlgSettingsFreeRDP)
     , m_pSettings(pSettings)
     , m_pFileModel(nullptr)
     , m_pProxyUI(nullptr)
@@ -230,13 +230,13 @@ CDlgSetFreeRDP::CDlgSetFreeRDP(CParameterFreeRDP *pSettings, QWidget *parent) :
 
 }
 
-CDlgSetFreeRDP::~CDlgSetFreeRDP()
+CDlgSettingsFreeRDP::~CDlgSettingsFreeRDP()
 {
     delete ui;
 }
 
 // [Check validity and accept]
-void CDlgSetFreeRDP::accept()
+void CDlgSettingsFreeRDP::accept()
 {
     int nRet = 0;
 
@@ -372,7 +372,7 @@ void CDlgSetFreeRDP::accept()
 }
 // [Check validity and accept]
 
-void CDlgSetFreeRDP::on_rbLocalScreen_clicked(bool checked)
+void CDlgSettingsFreeRDP::on_rbLocalScreen_clicked(bool checked)
 {
     if(!checked) return;
     int width = GetScreenGeometry().width();
@@ -384,7 +384,7 @@ void CDlgSetFreeRDP::on_rbLocalScreen_clicked(bool checked)
     ui->cbDesktopSize->setCurrentText(curSize);
 }
 
-QRect CDlgSetFreeRDP::GetScreenGeometry()
+QRect CDlgSettingsFreeRDP::GetScreenGeometry()
 {
     QRect r;
     QScreen* pScreen = QApplication::primaryScreen();
@@ -412,7 +412,7 @@ QRect CDlgSetFreeRDP::GetScreenGeometry()
     return r;
 }
 
-int CDlgSetFreeRDP::UpdateDesktopSize()
+int CDlgSettingsFreeRDP::UpdateDesktopSize()
 {
     ui->cbDesktopSize->clear();
     QStringList lstDesktopSizes;
@@ -444,7 +444,7 @@ int CDlgSetFreeRDP::UpdateDesktopSize()
     return 0;
 }
 
-int CDlgSetFreeRDP::InsertDesktopSize(QString szSize)
+int CDlgSettingsFreeRDP::InsertDesktopSize(QString szSize)
 {
     int w, h;
     int nIndex = szSize.indexOf("×");
@@ -460,7 +460,7 @@ int CDlgSetFreeRDP::InsertDesktopSize(QString szSize)
     return InsertDesktopSize(w, h);
 }
 
-int CDlgSetFreeRDP::InsertDesktopSize(int width, int height)
+int CDlgSettingsFreeRDP::InsertDesktopSize(int width, int height)
 {
     QString curSize = QString::number(width) + "×" + QString::number(height);
     if(ui->cbDesktopSize->findText(curSize) > -1)
@@ -523,24 +523,24 @@ int CDlgSetFreeRDP::InsertDesktopSize(int width, int height)
 }
 
 
-void CDlgSetFreeRDP::on_rbAudioDisable_toggled(bool checked)
+void CDlgSettingsFreeRDP::on_rbAudioDisable_toggled(bool checked)
 {
     ui->leRdpSnd->setEnabled(!checked);
 }
 
-void CDlgSetFreeRDP::on_rbAudioLocal_toggled(bool checked)
+void CDlgSettingsFreeRDP::on_rbAudioLocal_toggled(bool checked)
 {
     ui->leRdpSnd->setEnabled(checked);
 }
 
-void CDlgSetFreeRDP::on_rbAudioRemote_toggled(bool checked)
+void CDlgSettingsFreeRDP::on_rbAudioRemote_toggled(bool checked)
 {
     ui->leRdpSnd->setEnabled(!checked);
     ui->leAudin->setEnabled(!checked);
     ui->cbAudin->setEnabled(!checked);
 }
 
-bool CDlgSetFreeRDP::HasAudioOutput()
+bool CDlgSettingsFreeRDP::HasAudioOutput()
 {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     auto d = QMediaDevices::defaultAudioOutput();
@@ -550,7 +550,7 @@ bool CDlgSetFreeRDP::HasAudioOutput()
 #endif
 }
 
-bool CDlgSetFreeRDP::HasAudioInput()
+bool CDlgSettingsFreeRDP::HasAudioInput()
 {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     auto d = QMediaDevices::defaultAudioInput();
@@ -560,7 +560,7 @@ bool CDlgSetFreeRDP::HasAudioInput()
 #endif
 }
 
-void CDlgSetFreeRDP::on_pbSizeEdit_clicked()
+void CDlgSettingsFreeRDP::on_pbSizeEdit_clicked()
 {
     CDlgDesktopSize dlg;
     QStringList lstSize;
@@ -577,31 +577,31 @@ void CDlgSetFreeRDP::on_pbSizeEdit_clicked()
     }
 }
 
-void CDlgSetFreeRDP::on_pbDriveClearAll_clicked()
+void CDlgSettingsFreeRDP::on_pbDriveClearAll_clicked()
 {
     ui->tvDrive->clearSelection();
     ShowDriveSelected(0);
 }
 
-void CDlgSetFreeRDP::slotSelectionChanged(const QItemSelection &selected,
+void CDlgSettingsFreeRDP::slotSelectionChanged(const QItemSelection &selected,
                                           const QItemSelection &deselected)
 {
     QModelIndexList s = ui->tvDrive->selectionModel()->selectedRows(0);
     ShowDriveSelected(s.size());
 }
 
-int CDlgSetFreeRDP::ShowDriveSelected(int counts)
+int CDlgSettingsFreeRDP::ShowDriveSelected(int counts)
 {
     ui->lbDriveSelected->setText(tr("Selected counts: ") + QString::number(counts));
     return 0;
 }
 
-void CDlgSetFreeRDP::on_cbAllMonitor_stateChanged(int arg1)
+void CDlgSettingsFreeRDP::on_cbAllMonitor_stateChanged(int arg1)
 {
     on_rbLocalScreen_clicked(true);
 }
 
-void CDlgSetFreeRDP::on_cbSecurityEnable_stateChanged(int arg1)
+void CDlgSettingsFreeRDP::on_cbSecurityEnable_stateChanged(int arg1)
 {
     if(m_pButtonGroup) {
         m_pButtonGroup->deleteLater();
@@ -618,7 +618,7 @@ void CDlgSetFreeRDP::on_cbSecurityEnable_stateChanged(int arg1)
     }
 }
 
-void CDlgSetFreeRDP::on_cbConnectType_currentIndexChanged(int index)
+void CDlgSettingsFreeRDP::on_cbConnectType_currentIndexChanged(int index)
 {
     UINT32 type = ui->cbConnectType->itemData(index).toUInt();
     if(0 >= type || CONNECTION_TYPE_AUTODETECT < type)
@@ -645,7 +645,7 @@ void CDlgSetFreeRDP::on_cbConnectType_currentIndexChanged(int index)
     ui->cbDesktopCompositing->setEnabled(!(CONNECTION_TYPE_AUTODETECT == type));
 }
 
-void CDlgSetFreeRDP::InsertView(QWidget* pView, int pos)
+void CDlgSettingsFreeRDP::InsertView(QWidget* pView, int pos)
 {
     QString szMsg;
     if(!pView) return;
@@ -660,7 +660,7 @@ void CDlgSetFreeRDP::InsertView(QWidget* pView, int pos)
             + "Or the class derived from CParameterUI";
         qCritical(log) << szMsg;
     }
-    Q_ASSERT_X(check, "CDlgSetFreeRDP", szMsg.toStdString().c_str());
+    Q_ASSERT_X(check, "CDlgSettingsFreeRDP", szMsg.toStdString().c_str());
     // [connect accepted to slotAccept of widget]
 
     bool bScroll = false;
@@ -685,7 +685,7 @@ void CDlgSetFreeRDP::InsertView(QWidget* pView, int pos)
 
 }
 
-void CDlgSetFreeRDP::AddViewers(const QList<QWidget *> &wViewer)
+void CDlgSettingsFreeRDP::AddViewers(const QList<QWidget *> &wViewer)
 {
     int nWidth = 0;
     int nHeigth = 0;
