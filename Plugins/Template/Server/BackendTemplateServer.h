@@ -11,7 +11,7 @@ class CBackendTemplateServer : public CBackendServer
 public:
     explicit CBackendTemplateServer(
         COperateTemplateServer *pOperate = nullptr, bool bStopSignal = true);
-    virtual ~CBackendTemplateServer();
+    virtual ~CBackendTemplateServer() override;
 
 public Q_SLOTS:
     void slotDisconnect(const QString& szIp, const quint16 port) override;

@@ -15,7 +15,7 @@ class CPluginTemplateDesktop : public CPlugin
 
 public:
     explicit CPluginTemplateDesktop(QObject *parent = nullptr);
-    virtual ~CPluginTemplateDesktop();
+    virtual ~CPluginTemplateDesktop() override;
 
     // CPlugin interface
 public:

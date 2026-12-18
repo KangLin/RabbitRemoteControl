@@ -9,7 +9,7 @@ class CBackendTemplateQtEvent : public CBackend
     Q_OBJECT
 public:
     explicit CBackendTemplateQtEvent(COperateTemplateQtEvent *pOperate = nullptr, bool bStopSignal = true);
-    virtual ~CBackendTemplateQtEvent();
+    virtual ~CBackendTemplateQtEvent() override;
 
     virtual int WakeUp() override;
 

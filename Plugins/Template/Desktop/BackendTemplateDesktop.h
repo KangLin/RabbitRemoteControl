@@ -10,7 +10,7 @@ class CBackendTemplateDesktop : public CBackendDesktop
     Q_OBJECT
 public:
     explicit CBackendTemplateDesktop(COperateTemplateDesktop *pOperate = nullptr);
-    virtual ~CBackendTemplateDesktop();
+    virtual ~CBackendTemplateDesktop() override;
 
     virtual int WakeUp() override;
 

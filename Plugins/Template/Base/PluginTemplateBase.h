@@ -15,7 +15,7 @@ class CPluginTemplateBase : public CPlugin
 
 public:
     explicit CPluginTemplateBase(QObject *parent = nullptr);
-    virtual ~CPluginTemplateBase();
+    virtual ~CPluginTemplateBase() override;
 
     // CPlugin interface
 public:

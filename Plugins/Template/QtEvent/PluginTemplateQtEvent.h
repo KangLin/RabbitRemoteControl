@@ -19,7 +19,7 @@ class CPluginTemplateQtEvent : public CPluginBackendThread
 
 public:
     explicit CPluginTemplateQtEvent(QObject *parent = nullptr);
-    virtual ~CPluginTemplateQtEvent();
+    virtual ~CPluginTemplateQtEvent() override;
 
     // CPlugin interface
 public:

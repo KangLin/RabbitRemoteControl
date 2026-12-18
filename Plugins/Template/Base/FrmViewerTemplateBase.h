@@ -13,7 +13,7 @@ class CFrmViewerTemplateBase : public QWidget
 
 public:
     explicit CFrmViewerTemplateBase(QWidget *parent = nullptr);
-    ~CFrmViewerTemplateBase();
+    virtual ~CFrmViewerTemplateBase();
 
 private:
     Ui::CFrmViewerTemplateBase *ui;

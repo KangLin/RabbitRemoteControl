@@ -10,7 +10,7 @@ class COperateTemplateServer : public COperateServer
     Q_OBJECT
 public:
     explicit COperateTemplateServer(CPlugin *plugin);
-    virtual ~COperateTemplateServer();
+    virtual ~COperateTemplateServer() override;
 
     /*!
      * \brief Get parameter

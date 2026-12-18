@@ -15,7 +15,7 @@ class CPluginTemplateServer : public CPlugin
 
 public:
     explicit CPluginTemplateServer(QObject *parent = nullptr);
-    virtual ~CPluginTemplateServer();
+    virtual ~CPluginTemplateServer() override;
 
 public:
     virtual const TYPE Type() const override;

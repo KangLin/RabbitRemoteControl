@@ -9,7 +9,7 @@ class CBackendTemplateBase : public CBackend
     Q_OBJECT
 public:
     explicit CBackendTemplateBase(COperateTemplateBase *pOperate = nullptr, bool bStopSignal = true);
-    virtual ~CBackendTemplateBase();
+    virtual ~CBackendTemplateBase() override;
 
     virtual int WakeUp() override;
 

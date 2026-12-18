@@ -39,7 +39,7 @@ class PLUGIN_EXPORT CBackendDesktop : public CBackend
     Q_OBJECT
 public:
     explicit CBackendDesktop(COperateDesktop *pOperate = nullptr);
-    virtual ~CBackendDesktop();
+    virtual ~CBackendDesktop() override;
 
 public Q_SLOTS:
 #if HAVE_QT6_RECORD

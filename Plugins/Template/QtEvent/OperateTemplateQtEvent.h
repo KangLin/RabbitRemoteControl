@@ -16,7 +16,7 @@ class COperateTemplateQtEvent : public COperate
     Q_OBJECT
 public:
     COperateTemplateQtEvent(CPlugin *plugin);
-    virtual ~COperateTemplateQtEvent();
+    virtual ~COperateTemplateQtEvent() override;
 
     /*!
      * \brief Get parameter

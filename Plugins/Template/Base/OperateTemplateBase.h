@@ -13,7 +13,7 @@ class COperateTemplateBase : public COperate
     Q_OBJECT
 public:
     COperateTemplateBase(CPlugin *plugin);
-    virtual ~COperateTemplateBase();
+    virtual ~COperateTemplateBase() override;
 
     /*!
      * \brief Get parameter

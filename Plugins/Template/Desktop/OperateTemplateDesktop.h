@@ -10,7 +10,7 @@ class COperateTemplateDesktop : public COperateDesktop
     Q_OBJECT
 public:
     COperateTemplateDesktop(CPlugin *plugin);
-    virtual ~COperateTemplateDesktop();
+    virtual ~COperateTemplateDesktop() override;
 
 private:
     CParameterTemplateDesktop* m_pPara;
