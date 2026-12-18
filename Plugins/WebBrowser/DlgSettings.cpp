@@ -19,6 +19,8 @@ CDlgSettings::CDlgSettings(QWebEngineProfile *pProfile,
     , ui(new Ui::CDlgSettings)
     , m_pPara(para)
     , m_pSearchModel(nullptr)
+    , m_pRecordUI(nullptr)
+    , m_pMediaDevices(nullptr)
 {
     Q_ASSERT(pProfile);
     Q_ASSERT(m_pPara);

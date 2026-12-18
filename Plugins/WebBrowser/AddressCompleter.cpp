@@ -10,6 +10,7 @@
 #include <QScrollBar>
 #include <QLoggingCategory>
 #include <algorithm>
+#include "FrmWebView.h"
 #include "AddressCompleter.h"
 #include "AutoCompleteLineEdit.h"
 #include "HistoryDatabase.h"
@@ -63,15 +64,16 @@ CAddressCompleter::CAddressCompleter(CHistoryDatabase *db, QWidget *parent)
     , m_pDatabase(db)
     , m_bIsWayland(false)
 {
-    m_szEnter = tr("Enter '@' show commands") + "; "
-                + tr("Enter a website URL or search content ......");
-    m_szLineEditToolTip = m_szEnter  + "\n\n"
+    m_szEnter = tr("Enter a website URL or search content ......") + "\n"
+                + tr("Enter '@' show commands") + "\n"
+                + tr("The mouse has to be over the edit box") ;
+    m_szLineEditToolTip = m_szEnter  + "\n"
                           + tr("Enter ↲ key: Apply current url");
 
     m_szListWidgetToolTip += tr("Enter ↲ key: Apply current item") + "\n";
     m_szListWidgetToolTip += tr("Tab ⇆ key: Apply current item") + "\n";
     m_szListWidgetToolTip += tr("Esc Key: Exit address completer") + "\n";
-    m_szListWidgetToolTip += tr("Space Key: Exit address completer") + "\n";
+    //m_szListWidgetToolTip += tr("Space Key: Exit address completer") + "\n";
     m_szListWidgetToolTip += tr("↑ (Upper arrow) key: Select previous item") + "\n";
     m_szListWidgetToolTip += tr("↓ (Down arrow) key: Select next item");
 
@@ -155,9 +157,9 @@ void CAddressCompleter::attachToLineEdit(QLineEdit *lineEdit)
         m_szOldLineEditToolTip = m_pLineEdit->toolTip();
         m_pLineEdit->setToolTip(m_szLineEditToolTip);
         m_pLineEdit->installEventFilter(this);
-        connect(m_pLineEdit, &QLineEdit::textEdited,
+        bool check = connect(m_pLineEdit, &QLineEdit::textEdited,
                 this, &CAddressCompleter::onTextChanged);
-
+        Q_ASSERT(check);
         // 设置提示文本
         m_pLineEdit->setPlaceholderText(m_szEnter);
     }
@@ -206,11 +208,11 @@ bool CAddressCompleter::eventFilter(QObject *watched, QEvent *event)
             case Qt::Key_Escape:
                 hideCompleter();
                 break;
-            case Qt::Key_Space:
-                if(m_pLineEdit->text().startsWith('@'))
-                    break;
-                hideCompleter();
-                return true;
+            // case Qt::Key_Space:
+            //     if(m_pLineEdit->text().startsWith('@'))
+            //         break;
+            //     hideCompleter();
+            //     return true;
             case Qt::Key_Tab:
                 if (m_isCompleterVisible && m_currentSelectedIndex >= 0) {
                     selectCurrentItem();
@@ -223,10 +225,13 @@ bool CAddressCompleter::eventFilter(QObject *watched, QEvent *event)
         case QEvent::FocusOut:
             // 延迟隐藏
             QTimer::singleShot(100, this, [this]() {
-                //qDebug(log) << "lineedit focus out";
-                if (!underMouse() && m_pListWidget && !m_pListWidget->underMouse()) {
-                    hideCompleter();
-                }
+                qDebug(log) << "Lineedit focus out";
+                if(m_pLineEdit->underMouse() || underMouse())
+                    return;
+                if(m_pListWidget && m_pListWidget->underMouse())
+                    return;
+                qDebug(log) << "Hide completer because of lineedit focus out ";
+                hideCompleter();
             });
             break;
         default:

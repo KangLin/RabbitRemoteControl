@@ -14,8 +14,7 @@
 class CHistoryDatabase;
 
 /*!
- * \~chinese 浏览器的地址栏自动完成功能
- * \~english Browser address bar autocomplete feature
+ * \brief Address item
  */
 class CAddressCompleterItem : public QWidget
 {
@@ -37,6 +36,10 @@ private:
     QLabel *m_urlLabel;
 };
 
+/*!
+ * \~chinese 浏览器的地址栏自动完成功能
+ * \~english Browser address bar autocomplete feature
+ */
 class CAddressCompleter : public QWidget
 {
     Q_OBJECT

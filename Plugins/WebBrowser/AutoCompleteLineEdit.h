@@ -8,6 +8,10 @@
 #include <QFocusEvent>
 #include <QTimer>
 
+/*!
+ * \brief Auto complete line edit
+ * \see CAddressCompleter
+ */
 class CAutoCompleteLineEdit : public QLineEdit
 {
     Q_OBJECT

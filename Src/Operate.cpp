@@ -98,8 +98,7 @@ int COperate::OpenDialogSettings(QWidget *parent)
 {
     int nRet = QDialog::Accepted;
     QDialog* p = OnOpenDialogSettings(parent);
-    if(p)
-    {
+    if(p) {
         // The dialog is closed when the connect is close.
         bool check = connect(this, SIGNAL(sigFinished()),
                              p, SLOT(reject()));
