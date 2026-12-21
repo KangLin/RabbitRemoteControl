@@ -711,8 +711,10 @@ function install_freerdp() {
           -DWITH_CLIENT_SDL=OFF \
           -DWITH_KRB5=OFF \
           -DWITH_MANPAGES=OFF \
-          -DWITH_WAYLAND=OFF
+          -DWITH_WAYLAND=OFF \
+          -DWITH_INTERNAL_MD4=ON
           # See: https://github.com/FreeRDP/FreeRDP/discussions/11139
+          # See: https://openssl.ac.cn/docs/man3.3/man7/ossl-guide-migration.html
           #-DWITH_INTERNAL_MD4=ON
         cmake --build . --config Release --parallel $(nproc)
         cmake --install . --config Release

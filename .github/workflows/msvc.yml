@@ -462,6 +462,7 @@ jobs:
             -DENABLE_UPDATE_TRANSLATIONS=ON ^
             -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ^
             -DBUILD_APP=ON ^
+            -DWITH_INTERNAL_MD4=ON ^
             -DBUILD_FREERDP=ON ^
             -DPCAP_ROOT=${{env.INSTALL_DIR}}/npcap ^
             -DPacket_ROOT=${{env.INSTALL_DIR}}/npcap ^

@@ -165,7 +165,8 @@ parts:
       - -DWITH_PROXY_MODULES=OFF
       - -DCMAKE_VERBOSE_MAKEFILE=OFF
       # See: https://github.com/FreeRDP/FreeRDP/discussions/11139
-      #- -DWITH_INTERNAL_MD4=ON
+      # See: https://openssl.ac.cn/docs/man3.3/man7/ossl-guide-migration.html
+      - -DWITH_INTERNAL_MD4=ON
     stage:
       - -usr/share
       - -usr/bin
