@@ -52,7 +52,7 @@ jobs:
       TOOLS_DIR:   ${{github.workspace}}/.cache/tools
       INSTALL_DIR: ${{github.workspace}}/.cache/install_${{matrix.os}}
       qt_modules: "qtscxml qtmultimedia qtserialport qt5compat qtwebsockets qtpositioning qtwebchannel qtwebengine qtspeech qtvirtualkeyboard"
-      VCPKGGITCOMMITID: 22b162da8acb1595bf4caba130314d5ef276f79f
+      VCPKGGITCOMMITID: 93b43bed9b476f9a4d0b49137cb3f419073f2dfe
       VCPKG_TARGET_TRIPLET: ${{matrix.VCPKG_TARGET_TRIPLET}}
       VCPKG_DEFAULT_TRIPLET: ${{matrix.VCPKG_TARGET_TRIPLET}}
       VCPKG_MANIFEST_FEATURES: "freerdp-server;vnc;terminal;filetransfer"
