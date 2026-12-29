@@ -34,22 +34,22 @@ CPluginFreeRDP::CPluginFreeRDP(QObject *parent)
             switch(msg->Level)
             {
             case WLOG_TRACE:
-                qDebug(LoggerFreeRDPTrace) /*<< msg->PrefixString */ << msg->TextString;
+                qDebug(LoggerFreeRDPTrace) << msg->PrefixString << msg->TextString;
                 break;
             case WLOG_DEBUG:
-                qDebug(LoggerFreeRDP) /*<< msg->PrefixString */ << msg->TextString;
+                qDebug(LoggerFreeRDP) << msg->PrefixString << msg->TextString;
                 break;
             case WLOG_INFO:
-                qInfo(LoggerFreeRDP) /*<< msg->PrefixString*/ << msg->TextString;
+                qInfo(LoggerFreeRDP) << msg->PrefixString << msg->TextString;
                 break;
             case WLOG_WARN:
-                qWarning(LoggerFreeRDP) /*<< msg->PrefixString */<< msg->TextString;
+                qWarning(LoggerFreeRDP) << msg->PrefixString<< msg->TextString;
             case WLOG_ERROR:
-                qCritical(LoggerFreeRDP) /*<< msg->PrefixString*/ << msg->TextString;
+                qCritical(LoggerFreeRDP) << msg->PrefixString << msg->TextString;
                 break;
             case WLOG_FATAL:
             case WLOG_OFF:
-                qCritical(LoggerFreeRDPFatal) /*<< msg->PrefixString*/ << msg->TextString;
+                qCritical(LoggerFreeRDPFatal) << msg->PrefixString << msg->TextString;
                 break;
             default:
                 break;
