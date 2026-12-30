@@ -50,7 +50,7 @@ jobs:
             VCPKG_TARGET_TRIPLET: arm64-windows
             VCPKG_PLATFORM_TOOLSET: v143
             BUILD_TYPE: Release
-            qt_version: 6.10.3
+            qt_version: 6.13.0
             qt_arch: win64_msvc2022_arm64
             qt_modules: qt5compat qtimageformats qtmultimedia qtpositioning qtscxml qtserialport qtwebchannel qtwebsockets qtspeech qtvirtualkeyboard
             os: windows-11-arm
@@ -59,7 +59,7 @@ jobs:
             CMAKE_GENERATOR_PLATFORM: Win32
             VCPKG_TARGET_TRIPLET: x86-windows
             VCPKG_PLATFORM_TOOLSET: v143
-            VCPKG_OVERLAY_PORTS: "vcpkg/ports"
+            #VCPKG_OVERLAY_PORTS: "vcpkg/ports"
             BUILD_TYPE: Release
             #VCPKG_MANIFEST_FEATURES: "ffmpeg"
             qt_version: 5.15.2
@@ -77,11 +77,11 @@ jobs:
       SOURCE_DIR:  ${{github.workspace}}\.cache\source
       TOOLS_DIR:   ${{github.workspace}}\.cache\tools
       INSTALL_DIR: ${{github.workspace}}\.cache\install
-      VCPKGGITCOMMITID: 22b162da8acb1595bf4caba130314d5ef276f79f
+      VCPKGGITCOMMITID: 5b8ceba742fd2e081353562aa736febf128e939e
       VCPKG_TARGET_TRIPLET: ${{matrix.VCPKG_TARGET_TRIPLET}}
       VCPKG_DEFAULT_TRIPLET: ${{matrix.VCPKG_TARGET_TRIPLET}}
       VCPKG_PLATFORM_TOOLSET: ${{matrix.VCPKG_PLATFORM_TOOLSET}}
-      VCPKG_OVERLAY_PORTS: "${{github.workspace}}/${{matrix.VCPKG_OVERLAY_PORTS}}"
+      #VCPKG_OVERLAY_PORTS: "${{github.workspace}}/${{matrix.VCPKG_OVERLAY_PORTS}}"
       VCPKG_MANIFEST_FEATURES: "freerdp;freerdp-server;vnc;terminal;filetransfer;database;${{matrix.VCPKG_MANIFEST_FEATURES}}"
       VCPKG_INSTALLED_DIR: ${{github.workspace}}\.cache\install
       CMAKE_GENERATOR: ${{matrix.CMAKE_GENERATOR}}
@@ -365,7 +365,7 @@ jobs:
         if: ${{ matrix.qt_version != '5.15.2' }}
         run: |
           IF NOT EXIST ${{env.INSTALL_DIR}}/lib/cmake/Qt6Keychain (
-              git clone -b 0.15.0 "https://github.com/frankosterfeld/qtkeychain.git"
+              git clone -b 0.18.0 "https://github.com/frankosterfeld/qtkeychain.git"
               cd qtkeychain
               cmake -E make_directory build
               cd build

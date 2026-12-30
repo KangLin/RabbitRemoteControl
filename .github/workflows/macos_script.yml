@@ -43,7 +43,7 @@ jobs:
       TOOLS_DIR:   ${{github.workspace}}/.cache/tools
       INSTALL_DIR: ${{github.workspace}}/.cache/install_${{matrix.os}}
       qt_modules: ${{matrix.qt_modules}}
-      VCPKGGITCOMMITID: c72a20fe8c964763f33e833e6d9f6cc058fc5936
+      VCPKGGITCOMMITID: 5b8ceba742fd2e081353562aa736febf128e939e
       VCPKG_TARGET_TRIPLET: ${{matrix.VCPKG_TARGET_TRIPLET}}
       VCPKG_DEFAULT_TRIPLET: ${{matrix.VCPKG_TARGET_TRIPLET}}
       #VCPKG_MANIFEST_FEATURES: "freerdp;vnc;wol"

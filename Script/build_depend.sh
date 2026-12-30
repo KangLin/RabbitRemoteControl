@@ -873,7 +873,7 @@ function install_qtkeychain() {
     pushd "$SOURCE_DIR"
     if [ ! -d ${INSTALL_DIR}/${LIB_PATH}/cmake/Qt6Keychain ]; then
         if [ ! -d qtkeychain ]; then
-            git clone -b 0.15.0 --depth=1 https://github.com/frankosterfeld/qtkeychain.git
+            git clone -b 0.18.0 --depth=1 https://github.com/frankosterfeld/qtkeychain.git
         fi
         cmake -E make_directory $BUILD_DEPEND_DIR/qtkeychain
         pushd $BUILD_DEPEND_DIR/qtkeychain

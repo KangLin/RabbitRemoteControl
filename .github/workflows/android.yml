@@ -19,14 +19,14 @@ jobs:
             VCPKG_TARGET_TRIPLET: arm64-android
             ANDROID_ABI: arm64-v8a
             arch: arm64
-            qt_version: 6.12.0
+            qt_version: 6.13.0
             BUILD_TYPE: Release
 
           - qt_arch: android_x86_64
             VCPKG_TARGET_TRIPLET: x64-android
             ANDROID_ABI: x86_64
             arch: x86_64
-            qt_version: 6.12.0
+            qt_version: 6.13.0
             BUILD_TYPE: Release
 
           - qt_arch: android_arm64_v8a
@@ -279,7 +279,7 @@ jobs:
               cd ${{env.SOURCE_DIR}}/tigervnc
               cmake -E make_directory build
               cd build
-              cmake .. \
+              cmake .. -GNinja \
                   -DCMAKE_BUILD_TYPE=${{ matrix.BUILD_TYPE }} \
                   -DCMAKE_INSTALL_PREFIX=${{ env.INSTALL_DIR }} \
                   -DCMAKE_PREFIX_PATH=${{env.INSTALL_DIR}}/lib/cmake \
@@ -287,7 +287,6 @@ jobs:
                   -DCMAKE_VERBOSE_MAKEFILE=ON \
                   -DCMAKE_TOOLCHAIN_FILE=${{env.VCPKG_ROOT}}/scripts/buildsystems/vcpkg.cmake \
                   -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE=${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake \
-                  -GNinja \
                   -DVCPKG_VERBOSE=ON \
                   -DVCPKG_TRACE_FIND_PACKAGE=ON \
                   -DVCPKG_TARGET_TRIPLET=${{matrix.VCPKG_TARGET_TRIPLET}} \
@@ -370,8 +369,8 @@ jobs:
                   -DQT_HOST_PATH=${QT_ROOT_DIR}/../gcc_64 \
                   -DQt6LinguistTools_DIR=${QT_ROOT_DIR}/../gcc_64/lib/cmake/Qt6LinguistTools \
                   -DCMAKE_PREFIX_PATH=${QT_ROOT_DIR}:${{env.INSTALL_DIR}}/lib/cmake
-              cmake --build .  --config ${{matrix.BUILD_TYPE}}
-              cmake --build .  --config ${{matrix.BUILD_TYPE}} --target install
+              cmake --build . --config ${{matrix.BUILD_TYPE}}
+              cmake --build . --config ${{matrix.BUILD_TYPE}} --target install
           fi
 
       - name: build qtkeychain
@@ -379,7 +378,7 @@ jobs:
         working-directory: ${{env.SOURCE_DIR}}
         run: |
           if [ ! -d ${{env.INSTALL_DIR}}/lib/cmake/Qt6Keychain ]; then
-            git clone -b 0.15.0 https://github.com/frankosterfeld/qtkeychain.git
+            git clone -b 0.18.0 https://github.com/frankosterfeld/qtkeychain.git
             cd qtkeychain
             cmake -E make_directory build
             cd build
@@ -431,6 +430,7 @@ jobs:
           sudo chmod 777 ${QT_ROOT_DIR}/bin/qt-cmake
           ${QT_ROOT_DIR}/bin/qt-cmake .. \
               -GNinja \
+              -DCMAKE_MAKE_PROGRAM=ninja \
               -DCMARK_SHARED=OFF \
               -DCMARK_TESTS=OFF \
               -DCMARK_STATIC=ON \
