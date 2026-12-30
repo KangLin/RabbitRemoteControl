@@ -144,7 +144,7 @@ FunctionEnd
 Function InstallNpcap
     ; NOTE: 如果要修改版本号，需要同时修改 .github\workflows\msvc.yml 中相应的版本
     ; 优先使用随包携带的安装程序
-    IfFileExists "$OUTDIR\bin\npcap-1.87.exe" 0 checkSilent
+    IfFileExists "$OUTDIR\bin\npcap-1.90.exe" 0 checkSilent
     IfSilent SilentExecNpcap ExecNpcap
 
 checkSilent:
@@ -153,18 +153,18 @@ checkSilent:
 
     MessageBox MB_YESNO|MB_ICONQUESTION "$(LANG_DOWNLOAD_NPCAP)" IDYES Download IDNO ExitNpcap
     Download:
-    NSISdl::download "https://npcap.com/dist/npcap-1.87.exe" "$OUTDIR\bin\npcap-1.87.exe"
+    NSISdl::download "https://npcap.com/dist/npcap-1.90.exe" "$OUTDIR\bin\npcap-1.90.exe"
     Pop $R0 ;Get the return value
       StrCmp $R0 "success" ExecNpcap
         IfSilent ExitNpcap
         ExecShell "open" "https://npcap.com/#download"
-        MessageBox MB_OK "Download npcap-1.87.exe failed: $R0. Please install npcap manually from https://npcap.com/#download"
+        MessageBox MB_OK "Download npcap-1.90.exe failed: $R0. Please install npcap manually from https://npcap.com/#download"
         Goto ExitNpcap
 ExecNpcap:
-    ExecShell "" '"$OUTDIR\bin\npcap-1.87.exe"' "/winpcap_mode=enforced /dot11_support=yes /loopback_support=no /admin_only=no" SW_SHOWMAXIMIZED
+    ExecShell "" '"$OUTDIR\bin\npcap-1.90.exe"' "/winpcap_mode=enforced /dot11_support=yes /loopback_support=no /admin_only=no" SW_SHOWMAXIMIZED
     Goto ExitNpcap
 SilentExecNpcap:
-    ExecWait '"$OUTDIR\bin\npcap-1.87.exe" /S /winpcap_mode=enforced /dot11_support=yes /loopback_support=no /admin_only=no' $0
+    ExecWait '"$OUTDIR\bin\npcap-1.90.exe" /S /winpcap_mode=enforced /dot11_support=yes /loopback_support=no /admin_only=no' $0
     DetailPrint "npcap install returned $0"
 ExitNpcap:
 FunctionEnd
