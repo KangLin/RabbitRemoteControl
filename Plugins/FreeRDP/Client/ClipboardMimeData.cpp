@@ -65,6 +65,7 @@ const QString& CClipboardMimeData::MimeMateCopyiedFiles = "x-special/mate-copied
  */
 const QString& CClipboardMimeData::TypeFileGroupDescriptorW = "FileGroupDescriptorW";
 const QString& CClipboardMimeData::TypeFileGroupDescriptor = "FileGroupDescriptor";
+const QString& CClipboardMimeData::TypeFileContents = "FileContents";
 /*
  *      6. Qt in Windows:
  */
@@ -322,7 +323,7 @@ QVariant CClipboardMimeData::retrieveData(
     QEventLoop loop;
     connect(this, SIGNAL(sigContinue()), &loop, SLOT(quit()), Qt::DirectConnection);
     loop.exec();
-    qDebug(log) << "retrieveData end";
+    qDebug(log) << "retrieveData end" << id << mimeType;
     // Objecte destruct
     if(m_bExit)
         return QVariant();

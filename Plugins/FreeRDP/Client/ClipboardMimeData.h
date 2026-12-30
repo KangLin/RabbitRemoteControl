@@ -46,6 +46,7 @@ public:
     static const QString& MimeMateCopyiedFiles;
     static const QString& TypeFileGroupDescriptorW;
     static const QString& TypeFileGroupDescriptor;
+    static const QString& TypeFileContents;
     static const QString& MimeQtFileGroupDescriptorW;
 
     static const QString& MimeHtml;

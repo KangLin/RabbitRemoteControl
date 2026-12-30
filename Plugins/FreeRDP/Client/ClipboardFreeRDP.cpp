@@ -276,15 +276,20 @@ UINT CClipboardFreeRDP::SendClientFormatList(CliprdrClientContext *context)
         //qDebug(log) << "clipboard->mimeData is null";
         return CHANNEL_RC_OK;
     }
+
     auto formartNames = pData->formats();
     QVector<UINT32> formatIds;
 
     if(pData->hasUrls()) {
         if(!formartNames.contains(CClipboardMimeData::TypeFileGroupDescriptorW))
             formartNames << CClipboardMimeData::TypeFileGroupDescriptorW;
-        //formartNames << "FileContents";
+#if defined(Q_OS_WIN)
+        if(!formartNames.contains(CClipboardMimeData::TypeFileContents))
+            formartNames << CClipboardMimeData::TypeFileContents;
+#else
         if(!formartNames.contains(CClipboardMimeData::MimeUriList))
             formartNames << CClipboardMimeData::MimeUriList;
+#endif
     }
     if(pData->hasImage()) {
         if(!formatIds.contains(CF_BITMAP)) {
@@ -348,6 +353,7 @@ UINT CClipboardFreeRDP::SendClientFormatList(CliprdrClientContext *context)
     }
 
 #if HAVE_FREERDP_FILE_INTERFACE
+    cliprdr_file_context_clear(pThis->m_pFileContext);
     if (cliprdr_file_context_notify_new_client_format_list(pThis->m_pFileContext) != CHANNEL_RC_OK) {
         return ERROR_INTERNAL_ERROR;
     }
@@ -640,6 +646,7 @@ UINT CClipboardFreeRDP::cbServerFormatList(
     }
 
 #if HAVE_FREERDP_FILE_INTERFACE
+    cliprdr_file_context_clear(pThis->m_pFileContext);
     nRet = cliprdr_file_context_notify_new_server_format_list(pThis->m_pFileContext);
     if (nRet != CHANNEL_RC_OK)
         return nRet;
